@@ -25,7 +25,7 @@
   },
   {
     "name": "Binary Converter",
-    "description": "Text to binary and back on a front panel of lamps and switches, with decimal, hex and octal readouts for any number.",
+    "description": "Translate text to binary and back on a front panel of lamps and switches, with decimal, hex and octal readouts for whole numbers up to 32 bits.",
     "url": "https://tools.muhammadhassaanjaved.com/binary-converter/",
     "icon": "text",
     "category": "text",
@@ -265,7 +265,7 @@
   },
   {
     "name": "Morse Code Converter",
-    "description": "Text to Morse and back on a telegraph desk; Play taps the message out on a straight key at real Morse timing.",
+    "description": "Translate text to Morse and back on a telegraph desk. Play taps the message out on a straight key at real Morse timing.",
     "url": "https://tools.muhammadhassaanjaved.com/morse-code-converter/",
     "icon": "text",
     "category": "text",

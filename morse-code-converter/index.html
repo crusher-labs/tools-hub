@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morse Code Converter - Text to Morse and Morse to Text, Played Aloud</title>
+    <title>Morse Code Translator and Converter with Audio Playback</title>
     <!-- SEO-META-START -->
-    <meta name="description" content="Convert text to Morse code and Morse back to text on a telegraph desk: type the telegram, read the tape, and press Play to hear the key tap it out at real Morse timing with adjustable speed and tone. Full alphabet, digits and punctuation. Nothing uploaded.">
+    <meta name="description" content="Translate text to Morse code and Morse code to text, then press Play to hear it at real Morse timing. Set the speed and tone. Free, runs in your browser.">
     <meta name="theme-color" content="#1c1611">
     <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/morse-code-converter/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
-    <meta property="og:title" content="Morse Code Converter - Web Utility Tools by CRUSHER">
-    <meta property="og:description" content="Convert text to Morse code and Morse back to text on a telegraph desk: type the telegram, read the tape, and press Play to hear the key tap it out at real Morse timing with adjustable speed and tone. Full alphabet, digits and punctuation. Nothing uploaded.">
+    <meta property="og:title" content="Morse Code Translator and Converter - Web Utility Tools by CRUSHER">
+    <meta property="og:description" content="Translate text to Morse code and Morse code to text, then press Play to hear it at real Morse timing. Set the speed and tone. Free, runs in your browser.">
     <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/morse-code-converter/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Morse Code Converter - Web Utility Tools by CRUSHER">
-    <meta name="twitter:description" content="Convert text to Morse code and Morse back to text on a telegraph desk: type the telegram, read the tape, and press Play to hear the key tap it out at real Morse timing with adjustable speed and tone. Full alphabet, digits and punctuation. Nothing uploaded.">
-    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/morse-code-converter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the Morse Code Converter tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/morse-code-converter/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the Morse Code Converter tool page"><!-- OG-IMAGE-END -->
+    <meta name="twitter:title" content="Morse Code Translator and Converter - Web Utility Tools by CRUSHER">
+    <meta name="twitter:description" content="Translate text to Morse code and Morse code to text, then press Play to hear it at real Morse timing. Set the speed and tone. Free, runs in your browser.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/morse-code-converter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the Morse Code Translator and Converter tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/morse-code-converter/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the Morse Code Translator and Converter tool page"><!-- OG-IMAGE-END -->
     <!-- SEO-META-END -->
     <link rel="icon" href="data:,">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
@@ -110,7 +110,7 @@
       "@id": "https://tools.muhammadhassaanjaved.com/morse-code-converter/#app",
       "name": "Morse Code Converter",
       "url": "https://tools.muhammadhassaanjaved.com/morse-code-converter/",
-      "description": "Text to Morse and back on a telegraph desk; Play taps the message out on a straight key at real Morse timing.",
+      "description": "Translate text to Morse and back on a telegraph desk. Play taps the message out on a straight key at real Morse timing.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
@@ -159,10 +159,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I decode Morse I have received?",
+          "name": "How do I translate Morse code to English?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Type or paste it into the Morse line on the form: dots and dashes (underscores and bullets work too), one space between letters, a slash or three spaces between words. The message line fills in; unknown groups show as #."
+            "text": "Type or paste it into the Morse line on the form: dots and dashes (underscores and bullets work too), one space between letters, a slash or three spaces between words. The message line fills in, and groups it does not know show as #. It turns signals into letters and does not translate one language into another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is SOS in Morse code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three dots, three dashes, three dots. Type SOS on the message line to see it on the tape, then press Play to hear it with the usual gap between letters. On the air it goes out as one unbroken run, so put a space between the letters to decode it here."
           }
         },
         {
@@ -170,7 +178,7 @@
           "name": "What characters are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A to Z, 0 to 9 and . , ? ' ! / ( ) & : ; = + - _ \" $ @. Accented letters are converted to their plain form; anything else is skipped and counted under the form."
+            "text": "A to Z, 0 to 9 and . , ? ' ! / ( ) & : ; = + - _ \" $ @. Accented letters are converted to their plain form. Anything else is skipped and counted under the form."
           }
         },
         {
@@ -200,8 +208,8 @@
 
     <main>
       <p class="kicker">Telegraph office · straight key · sounder</p>
-      <h1>Morse Code Converter</h1>
-      <p class="lede">Type the telegram and the tape fills with dots and dashes; paste Morse on the tape and the telegram is written out. Press Play and the key taps it out at real Morse timing.</p>
+      <h1>Morse Code Translator and Converter</h1>
+      <p class="lede">Translate text to Morse code and Morse back to text. Type on either line of the telegram and the other one fills in, then press Play to hear the key tap it out at real Morse timing.</p>
       <div class="blank">
         <div class="head"><div><h2>Telegram</h2><small>Send the following message, subject to the terms on back, which are hereby agreed to</small></div><div class="cls"><b>Class of service</b>Straight key · sounder</div></div>
         <div class="boxes"><div>No. of words<i id="words">0</i></div><div>Check<i id="check">0 chars</i></div><div>Time filed<i id="filed"></i></div><div>Received at<i>your browser</i></div></div>
@@ -236,14 +244,15 @@
       </div>
       <details class="alpha"><summary>The Morse alphabet</summary><div id="table" class="grid"></div></details>
       <section class="notes">
-        <h2>Text to Morse, Morse to text</h2>
-        <p>International Morse code writes every letter, digit and common punctuation mark as a pattern of short and long signals: dots and dashes on paper, dits and dahs by ear. This page converts both ways as you type. Letters are separated by a space and words by a slash, the usual written form, and the tape below the form draws the same message the way a Morse register inked it.</p>
+        <h2>How the Morse code translator works</h2>
+        <p>International Morse code writes every letter, digit and common punctuation mark as a pattern of short and long signals: dots and dashes on paper, dits and dahs by ear. This page translates both ways as you type. Letters are separated by a space and words by a slash, the usual written form, and the tape below the form draws the same message the way a Morse register inked it.</p>
         <h3>Timing</h3>
-        <p>Everything is measured in dots. A dash is three dots long, the gap inside a letter is one dot, the gap between letters three and between words seven. Speed is set in words per minute using the standard word PARIS, so at 15 wpm a dot lasts 80 milliseconds. Play uses those exact ratios; the key presses and the sounder lamp flashes with each element.</p>
+        <p>Everything is measured in dots. A dash is three dots long, the gap inside a letter is one dot, the gap between letters three and between words seven. Speed is set in words per minute using the standard word PARIS, so at 15 wpm a dot lasts 80 milliseconds. Play uses those exact ratios. The key presses and the sounder lamp flashes with each element.</p>
         <h3>Why a telegraph desk</h3>
         <p>Morse was made for the wire. An operator wrote the message on a telegram blank, sent it with a straight key, and the office at the other end heard it on a sounder and wrote it down. The first public message, "What hath God wrought", went from Washington to Baltimore in 1844.</p>
-        <details><summary>How do I decode Morse I have received?</summary><p>Type or paste it into the Morse line on the form: dots and dashes (underscores and bullets work too), one space between letters, a slash or three spaces between words. The message line fills in; unknown groups show as #.</p></details>
-        <details><summary>What characters are supported?</summary><p>A to Z, 0 to 9 and . , ? ' ! / ( ) &amp; : ; = + - _ " $ @. Accented letters are converted to their plain form; anything else is skipped and counted under the form.</p></details>
+        <details><summary>How do I translate Morse code to English?</summary><p>Type or paste it into the Morse line on the form: dots and dashes (underscores and bullets work too), one space between letters, a slash or three spaces between words. The message line fills in, and groups it does not know show as #. It turns signals into letters and does not translate one language into another.</p></details>
+        <details><summary>What is SOS in Morse code?</summary><p>Three dots, three dashes, three dots. Type SOS on the message line to see it on the tape, then press Play to hear it with the usual gap between letters. On the air it goes out as one unbroken run, so put a space between the letters to decode it here.</p></details>
+        <details><summary>What characters are supported?</summary><p>A to Z, 0 to 9 and . , ? ' ! / ( ) &amp; : ; = + - _ " $ @. Accented letters are converted to their plain form. Anything else is skipped and counted under the form.</p></details>
         <details><summary>Why does Play need a click?</summary><p>Browsers only allow sound after you interact with the page. Press Play once and it will keep working.</p></details>
         <details><summary>Is anything uploaded?</summary><p>No. The whole desk runs in your browser, sound included.</p></details>
       </section>
