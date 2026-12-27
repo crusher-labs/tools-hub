@@ -300,7 +300,8 @@ const pressGroup = (sel, onPick) => document.querySelectorAll(sel).forEach(b => 
       const words = t ? t.split(/\s+/).length : 0;
       $('words').textContent = String(words);
       $('check').textContent = t.length + ' chars';
-      meta.textContent = (source === 'text' && skipped ? skipped + (skipped === 1 ? ' character has' : ' characters have') + ' no Morse and was skipped. ' : '') + (morse.value.trim() ? morse.value.trim().split(/\s*\/\s*|\s{3,}|\n+/).filter((w) => w.trim()).length + ' words on the tape' : '');
+      const onTape = morse.value.trim().split(/\s*\/\s*|\s{3,}|\n+/).filter((w) => w.trim()).length;
+      meta.textContent = (source === 'text' && skipped ? skipped + (skipped === 1 ? ' character has no Morse and was' : ' characters have no Morse and were') + ' skipped. ' : '') + (onTape ? onTape + (onTape === 1 ? ' word' : ' words') + ' on the tape' : '');
     }
     text.addEventListener('input', () => { source = 'text'; morse.value = encode(text.value); drawTape(morse.value); stats(); });
     morse.addEventListener('input', () => { source = 'morse'; skipped = 0; text.value = decode(morse.value); drawTape(morse.value); stats(); });

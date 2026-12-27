@@ -229,7 +229,7 @@
         <section class="sec">
           <div class="sec-h"><h2>Data · binary to text</h2><div class="row2"><span class="bit">read as</span><button type="button" class="key b" data-b="auto" aria-pressed="true">Auto</button><button type="button" class="key b" data-b="bin" aria-pressed="false">Binary</button><button type="button" class="key b" data-b="hex" aria-pressed="false">Hex</button><button type="button" class="key b" data-b="dec" aria-pressed="false">Decimal</button></div></div>
           <textarea id="bin-in" class="in mono" spellcheck="false" placeholder="01001000 01101001   or   0x48 0x69   or   72 105" aria-label="Binary, hex or decimal bytes to convert to text"></textarea>
-          <div class="row2" style="margin-top:10px"><input id="txt-out" class="in" type="text" readonly placeholder="Decoded text" aria-label="Decoded text"><button type="button" class="key" id="copy-txt">Copy</button></div>
+          <div class="row2" style="margin-top:10px"><textarea id="txt-out" class="in" readonly placeholder="Decoded text" aria-label="Decoded text"></textarea><button type="button" class="key" id="copy-txt">Copy</button></div>
           <p id="bin-meta" class="more"></p>
         </section>
       </div>
@@ -325,7 +325,7 @@ const pressGroup = (sel, onPick) => document.querySelectorAll(sel).forEach(b => 
     let bytes = new Uint8Array(0), chars = [];
     function analyze(text) { bytes = enc.encode(text); chars = []; let pos = 0; for (const ch of text) { const n = enc.encode(ch).length; chars.push({ ch, start: pos, len: n }); pos += n; } }
     function renderRows(note) {
-      clear(rows); let shown = 0, multi = false;
+      clear(rows); let shown = 0; const multi = chars.some((c) => c.len > 1);
       outer: for (const c of chars) {
         for (let k = 0; k < c.len; k++) {
           if (shown >= LIMIT) break outer;
@@ -347,7 +347,6 @@ const pressGroup = (sel, onPick) => document.querySelectorAll(sel).forEach(b => 
           r.appendChild(h('span', null, b.toString(16).toUpperCase().padStart(2, '0'), 'd'));
           r.appendChild(h('span', null, b.toString(8).padStart(3, '0'), 'd o'));
           rows.appendChild(r); shown++;
-          if (c.len > 1) multi = true;
         }
       }
       setSt('utf', multi);
@@ -356,8 +355,9 @@ const pressGroup = (sel, onPick) => document.querySelectorAll(sel).forEach(b => 
     function flip(bi, bit) {
       bytes[bi] ^= (1 << bit);
       const text = dec.decode(bytes), back = enc.encode(text);
+      const broken = back.length !== bytes.length || back.some((v, i) => v !== bytes[i]);
       txt.value = text; analyze(text);
-      renderRows(back.length !== bytes.length || back.some((v, i) => v !== bytes[i]) ? 'That byte no longer forms valid UTF-8, so the text shows a replacement character and the lamps follow the text.' : '');
+      renderRows(broken ? 'That byte no longer forms valid UTF-8, so the text shows a replacement character and the lamps follow the text.' : '');
     }
     txt.addEventListener('input', () => { analyze(txt.value); renderRows(); });
     const join = (fn) => Array.from(bytes, fn).join(' ');
@@ -388,7 +388,7 @@ const pressGroup = (sel, onPick) => document.querySelectorAll(sel).forEach(b => 
       let str, note = '';
       try { str = new TextDecoder('utf-8', { fatal: true }).decode(r.bytes); } catch (e) { str = dec.decode(r.bytes); note = ' · not valid UTF-8, shown with replacement characters'; }
       txtOut.value = str;
-      binMeta.textContent = r.bytes.length ? r.bytes.length + ' bytes read as ' + ({ bin: 'binary', hex: 'hex', dec: 'decimal' })[r.mode] + note : '';
+      binMeta.textContent = r.bytes.length ? r.bytes.length + (r.bytes.length === 1 ? ' byte' : ' bytes') + ' read as ' + ({ bin: 'binary', hex: 'hex', dec: 'decimal' })[r.mode] + note : '';
     }
     binIn.addEventListener('input', decodeIn);
     pressGroup('.b', (b) => { readAs = b.dataset.b; decodeIn(); });
