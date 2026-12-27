@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Post-deploy smoke test: hits every URL in the sitemap (hub, 37 tools, the
+// Post-deploy smoke test: hits every URL in the sitemap (hub, every tool, the
 // compress-to-KB size pages) and verifies HTTP 200, expected title, SEO-META
 // block, key meta tags, the share card image, the hub's kit pin, reachable sitemap.xml + robots.txt,
 // and that repo notes and build files are not published.

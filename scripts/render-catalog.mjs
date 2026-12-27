@@ -76,6 +76,11 @@ if (html.includes(START)) {
   html = html.replace(empty, '<div id="hub-sections" class="hub-sections">\n            ' + block + '\n        </div>');
 }
 
+// The tool count in the hub's top line follows the catalog.
+const countLine = /<\/svg>\d+ tools<\/span>/;
+if (!countLine.test(html)) throw new Error('cannot find the tool count in the hub top line');
+html = html.replace(countLine, `</svg>${tools.length} tools</span>`);
+
 writeFileSync(INDEX, html);
 const cardCount = (block.match(/class="crusher-tool-card hub-card"/g) || []).length;
 console.log(`[render-catalog] ${cardCount} static tool links across ${parts.length} sections written into index.html`);
