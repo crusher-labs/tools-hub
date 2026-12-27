@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-world="eye-chart">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small Text Generator - Tiny, Superscript and Subscript</title>
+    <!-- SEO-META-START -->
+    <meta name="description" content="Make tiny text to copy and paste: small caps, superscript, subscript and Discord small text. It names the letters that stay full size. Free.">
+    <meta name="theme-color" content="#15211e">
+    <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/small-text-generator/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
+    <meta property="og:title" content="Small Text Generator - Web Utility Tools by CRUSHER">
+    <meta property="og:description" content="Make tiny text to copy and paste: small caps, superscript, subscript and Discord small text. It names the letters that stay full size. Free.">
+    <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/small-text-generator/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Small Text Generator - Web Utility Tools by CRUSHER">
+    <meta name="twitter:description" content="Make tiny text to copy and paste: small caps, superscript, subscript and Discord small text. It names the letters that stay full size. Free.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/small-text-generator/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the Small Text Generator tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/small-text-generator/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the Small Text Generator tool page"><!-- OG-IMAGE-END -->
+    <!-- SEO-META-END -->
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&family=Public+Sans:wght@400;600;700&display=swap">
+    <style>
+
+    :root { --room:#15211e; --wall:#1b2a26; --lit:#fbfdf6; --ink:#10201c; --muted:#4d5f59; --green:#00753a; --red:#c2122b; --text:#e6efe9; --dim:#b7c8bf; --glyphs:Calibri, 'Segoe UI', 'Lucida Grande', 'Helvetica Neue', Roboto, sans-serif; }
+    * { box-sizing:border-box; }
+    html { background:var(--room); }
+    body { margin:0; min-height:100vh; color:var(--text); font-family:'Public Sans', system-ui, sans-serif;
+      background:radial-gradient(900px 760px at 66% 380px, #38544c 0, #223630 45%, transparent 100%) no-repeat, var(--room); }
+    main { max-width:1120px; margin:0 auto; padding:36px 24px 60px; }
+    .room { display:grid; grid-template-columns:minmax(min-content,370px) minmax(0,1fr); gap:0 44px; grid-template-rows:auto 1fr; align-items:start; }
+    h1 { margin:0; font-family:'Arvo', Rockwell, Georgia, serif; font-weight:700; font-size:clamp(33px, 4vw, 46px); line-height:1.08; letter-spacing:-.01em; text-wrap:balance; }
+    .lede { margin:14px 0 22px; font-size:16.5px; line-height:1.55; color:var(--dim); }
+
+    /* The slip the visitor fills in. */
+    .slip { contain:inline-size; background:#dfeae4; color:var(--ink); padding:14px 16px 18px; border-top:9px solid #8fb3a4; box-shadow:0 12px 26px rgba(0,0,0,.4); }
+    .slip label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
+    .slip textarea { display:block; width:100%; min-height:190px; max-height:420px; resize:vertical; field-sizing:content; padding:10px 12px; border:1.5px solid var(--ink); border-radius:0; background:var(--lit); color:var(--ink); font:19px/1.45 'Public Sans', system-ui, sans-serif; }
+    .slip textarea::placeholder { color:var(--muted); opacity:1; }
+    :focus-visible { outline:3px solid #7fd6b2; outline-offset:2px; }
+    .slip :focus-visible, .chart :focus-visible, .near :focus-visible { outline-color:var(--green); }
+
+    /* The chart in its lit cabinet. */
+    .cabinet { grid-column:2; grid-row:1 / span 2; padding:13px; background:#0a0f0d; border-radius:6px; box-shadow:0 0 0 1px #33433d, 0 0 90px 12px rgba(214,255,236,.20), 0 26px 50px rgba(0,0,0,.55); }
+    .chart { background:radial-gradient(120% 90% at 50% 30%, #ffffff 0, var(--lit) 60%, #e9efe4 100%) var(--lit); color:var(--ink); padding:20px 24px 14px; }
+    .big { display:grid; grid-template-columns:52px minmax(0,1fr) 52px; align-items:center; font-family:'Arvo', Rockwell, Georgia, serif; font-weight:700; line-height:1; text-align:center; }
+    .big b { font-weight:700; white-space:nowrap; }
+    .big i, .big u { font:600 12px 'Public Sans', sans-serif; color:var(--muted); text-decoration:none; }
+    .big i { text-align:left; } .big u { text-align:right; }
+    .big.l1 b { font-size:126px; } .big.l2 b { font-size:76px; letter-spacing:.42em; margin-right:-.42em; } .big.l3 b { font-size:50px; letter-spacing:.5em; margin-right:-.5em; }
+    .big + .big { margin-top:12px; }
+
+    .lines { list-style:none; margin:16px 0 0; padding:0; }
+    .lines li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; column-gap:0; align-items:center; padding:8px 0 0; }
+    .lines li > i { grid-row:1 / span 2; font:600 12px 'Public Sans', sans-serif; color:var(--muted); }
+    .nm { grid-column:2; padding-right:14px; text-align:center; font-size:13px; font-weight:700; color:var(--muted); }
+    .tx { grid-column:2; margin:0; padding-right:14px; min-height:1.3em; font-family:var(--glyphs); font-size:31px; line-height:1.25; text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; }
+    [data-style="super"] .tx, [data-style="sub"] .tx { font-size:37px; line-height:1.1; }
+    [data-style="super"] .tx { position:relative; top:6px; }
+    [data-style="sub"] .tx { position:relative; top:-5px; }
+    .long .tx, .long .nm { text-align:start; }
+    .long .tx { max-height:220px; overflow-y:auto; }
+    [data-style="discord"] .tx { font-size:21px; line-height:1.4; }
+    .cp { grid-column:3; grid-row:1 / span 2; min-width:84px; min-height:44px; padding:0 8px; border:2px solid var(--ink); border-radius:0; background:var(--ink); color:var(--lit); font:700 15px 'Public Sans', system-ui, sans-serif; cursor:pointer; }
+    .cp:hover { background:transparent; color:var(--ink); }
+    .copied .cp { background:var(--green); border-color:var(--green); color:#fff; }
+    .bar { grid-column:1 / -1; height:5px; margin-top:7px; background:var(--green); }
+    .part .bar { background:repeating-linear-gradient(90deg, var(--red) 0 16px, transparent 16px 21px); }
+    .why { grid-column:1 / -1; margin:5px 0 3px; text-align:center; font-size:14px; line-height:1.4; color:var(--ink); overflow-wrap:anywhere; }
+    .part .why { color:var(--red); font-weight:600; }
+    .why:empty { display:none; }
+    .key { margin:18px 0 0; font-size:14.5px; line-height:1.55; color:var(--dim); }
+    .key b { display:inline-block; width:34px; height:5px; margin-right:9px; vertical-align:middle; background:#2fae74; } .key .r { background:repeating-linear-gradient(90deg, #f0566b 0 8px, transparent 8px 13px); }
+    .key span { display:block; }
+
+    /* The hand-held card for reading up close. */
+    .near { margin-top:44px; background:var(--lit); color:var(--ink); padding:26px 30px 28px; border-radius:10px; box-shadow:0 14px 34px rgba(0,0,0,.4); }
+    h2 { margin:0; font-family:'Arvo', Rockwell, Georgia, serif; font-weight:700; font-size:25px; line-height:1.2; text-wrap:balance; }
+    .near > p { margin:8px 0 0; font-size:15.5px; line-height:1.6; max-width:74ch; }
+    .near dl { margin:18px 0 0; display:grid; grid-template-columns:210px minmax(0,1fr); }
+    .near dt, .near dd { margin:0; padding:11px 0; border-top:1.5px solid #c9d4cc; }
+    .near dt { font-weight:700; font-size:14.5px; line-height:1.45; }
+    .near dd { font-family:var(--glyphs); font-size:30px; line-height:1.3; word-spacing:.22em; }
+    .near dd.c { font-size:25px; }
+    .near dd.up small { margin-top:-9px; }
+    .near dd.dn { padding-top:2px; }
+    .near dd small { display:block; font:14px/1.45 'Public Sans', sans-serif; word-spacing:0; color:var(--muted); }
+
+    .talk { margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:14px 48px; }
+    .talk p { margin:10px 0 0; font-size:16px; line-height:1.65; color:#cfddd5; }
+    .talk a { color:#a8e6cb; }
+    .faq { grid-column:1 / -1; margin-top:16px; border-top:1px solid #4c635a; }
+    .faq details { border-bottom:1px solid #4c635a; }
+    .faq summary { cursor:pointer; padding:13px 0; font-weight:700; font-size:16px; }
+    .faq details p { margin:0 0 15px; max-width:74ch; }
+    .foot { margin-top:26px; font-size:13.5px; line-height:1.6; color:var(--dim); display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 22px; }
+    .foot a { color:var(--text); padding:3px 0; }
+    .tool-feedback { margin-top:18px; font-size:14px; color:var(--text); }
+    .tool-feedback summary::before { color:#7fd6b2; }
+    .vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .hint { margin:8px 0 0; font-size:14px; line-height:1.45; font-weight:600; color:#a30f24; } .hint:empty { display:none; }
+    @media (forced-colors: active) { .bar, .key b { height:0; border-top:5px solid; } .part .bar, .key .r { border-top-style:dashed; } [data-style] .tx { top:0 !important; line-height:1.5 !important; } }
+    @media (max-width: 860px) {
+      body { background:linear-gradient(#223630, var(--room) 900px) no-repeat, var(--room); }
+      main { padding:13px 12px 40px; }
+      .room { grid-template-columns:minmax(0,1fr); grid-template-rows:none; gap:11px; }
+      .cabinet { grid-column:1; grid-row:auto; }
+      .key { margin:0 4px; font-size:14px; }
+      h1 { font-size:28px; }
+      .lede { margin:5px 0 9px; font-size:15px; line-height:1.4; } .lede span { display:none; }
+      .slip { padding:6px 10px 10px; border-top-width:5px; }
+      .slip label { margin-bottom:3px; }
+      .slip textarea { min-height:52px; }
+      .cabinet { padding:7px; }
+      .chart { padding:8px 11px 12px; }
+      .lines li { grid-template-columns:42px minmax(0,1fr) auto; }
+      .cp { min-width:76px; }
+      .big { grid-template-columns:42px minmax(0,1fr) 42px; }
+      .big.l1 b { font-size:44px; } .big.l2 b { font-size:28px; } .big.l3 b { font-size:19px; }
+      .big + .big { margin-top:3px; }
+      .big i, .big u, .lines li > i { font-size:11px; }
+      .lines { margin-top:4px; }
+      .tx { font-size:28px; }
+      .tx, .nm { padding-right:10px; }
+      [data-style="super"] .tx, [data-style="sub"] .tx { font-size:33px; }
+      .near { margin-top:28px; padding:18px 16px 20px; }
+      .near dl { grid-template-columns:minmax(0,1fr); }
+      .near dt { padding-bottom:0; } .near dd { border-top:none; padding-top:2px; font-size:27px; word-spacing:.1em; } .near dd.c { font-size:24px; } .near dd.dn { padding-top:0; }
+      .talk { margin-top:30px; grid-template-columns:minmax(0,1fr); gap:24px; }
+      .faq { margin-top:0; }
+      .foot a { padding:8px 0; }
+    }
+    .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
+    .tool-feedback summary::-webkit-details-marker { display:none; }
+    .tool-feedback summary::before { content:'+'; font-weight:700; }
+    .tool-feedback[open] summary::before { content:'\2212'; }
+    .tool-feedback form { display:grid; gap:10px; margin-top:12px; max-width:520px; }
+    .tool-feedback label { display:grid; gap:4px; font-size:12px; }
+    .tool-feedback textarea, .tool-feedback input[type="email"] { font:14px/1.5 inherit; padding:9px 11px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback button { justify-self:start; padding:8px 16px; font:600 13px inherit; cursor:pointer; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback-honey { position:absolute; left:-9999px; top:-9999px; opacity:0; pointer-events:none; }
+    #tool-feedback-status { margin:0; min-height:1.2em; font-size:13px; }
+    #tool-feedback-status[data-kind="error"] { color:#ffb4a8; }
+    </style>
+<!-- JSONLD-START (generated by scripts/apply-jsonld.mjs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tools.muhammadhassaanjaved.com/small-text-generator/#app",
+      "name": "Small Text Generator",
+      "url": "https://tools.muhammadhassaanjaved.com/small-text-generator/",
+      "description": "Tiny text to copy and paste: small caps, superscript, subscript and Discord small text, and it names the letters that stay full size.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://tools.muhammadhassaanjaved.com/#website"
+      },
+      "screenshot": "https://tools.muhammadhassaanjaved.com/small-text-generator/og.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web Utility Tools",
+          "item": "https://tools.muhammadhassaanjaved.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Text Generator",
+          "item": "https://tools.muhammadhassaanjaved.com/small-text-generator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tools.muhammadhassaanjaved.com/small-text-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I write small text on Discord?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start the line with -# and a space. Discord then shows the whole line small and grey. It only works at the very start of a line, and the last line of the chart writes it for you. For one small word inside a sentence, copy the superscript or the small caps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I type a small 2, as in m² or H₂O?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type the 2 in the box and copy it from the superscript line for m², or from the subscript line for H₂O. All ten numbers exist in both, together with the plus, minus and equals signs and round brackets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does small text look uneven?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The characters come from different parts of Unicode and each font draws them on its own terms, so some sit a little higher or look a little heavier than their neighbours. The same text can look more even on another phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does small text use more characters on X?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. X counts most of these letters as two characters and some, such as ², ³ and ʰ, as one. A post of 280 characters has room for roughly 140 to 170 small letters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can everybody read it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A device without a font for a character shows a box in its place, and a screen reader may skip these letters or read them one by one. Keep anything important in normal letters, and leave links, @names and #tags plain so they still work."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- JSONLD-END -->
+</head>
+<body>
+
+    <main>
+      <div class="room">
+        <div class="desk">
+          <h1>Small Text Generator</h1>
+          <p class="lede">Type once, then copy the line you want<span>: small caps, superscript, subscript or Discord's small line</span>.</p>
+          <div class="slip">
+            <label for="st-in">Your text</label>
+            <textarea id="st-in" rows="2" maxlength="2000" placeholder="Type or paste your text" autocomplete="off" dir="auto" aria-describedby="st-note"></textarea>
+            <p id="st-note" class="hint" role="status"></p>
+            <noscript><p class="hint">This page needs JavaScript to change your text.</p></noscript>
+          </div>
+        </div>
+        <div class="cabinet"><div class="chart">
+          <div aria-hidden="true" id="st-big">
+            <div class="big l1"><i>20/200</i><b>T</b><u>1</u></div>
+            <div class="big l2"><i>20/100</i><b>IN</b><u>2</u></div>
+            <div class="big l3"><i>20/70</i><b>YTE</b><u>3</u></div>
+          </div>
+          <ol id="st-list" class="lines">
+            <li data-style="caps"><i aria-hidden="true">20/50</i><span class="nm">Small caps</span><p class="tx" dir="auto">ᴛɪɴʏ ᴛᴇxᴛ</p><button type="button" class="cp" aria-describedby="why-caps" aria-label="Copy small caps">Copy</button><span class="bar"></span><p class="why" id="why-caps"></p></li>
+            <li data-style="super"><i aria-hidden="true">20/40</i><span class="nm">Superscript</span><p class="tx" dir="auto">ᵀⁱⁿʸ ᵗᵉˣᵗ</p><button type="button" class="cp" aria-describedby="why-super" aria-label="Copy superscript">Copy</button><span class="bar"></span><p class="why" id="why-super"></p></li>
+            <li data-style="sub" class="part"><i aria-hidden="true">20/30</i><span class="nm">Subscript</span><p class="tx" dir="auto">ₜᵢₙy ₜₑₓₜ</p><button type="button" class="cp" aria-describedby="why-sub" aria-label="Copy subscript">Copy</button><span class="bar"></span><p class="why" id="why-sub">No subscript here for y, full size instead. T becomes lowercase.</p></li>
+            <li data-style="mixed"><i aria-hidden="true">20/25</i><span class="nm">Capitals and small caps</span><p class="tx" dir="auto">Tɪɴʏ ᴛᴇxᴛ</p><button type="button" class="cp" aria-describedby="why-mixed" aria-label="Copy capitals and small caps">Copy</button><span class="bar"></span><p class="why" id="why-mixed"></p></li>
+            <li data-style="discord"><i aria-hidden="true">20/20</i><span class="nm">Discord small line</span><p class="tx" dir="ltr">-# Tiny text</p><button type="button" class="cp" aria-describedby="why-discord" aria-label="Copy Discord small line">Copy</button><span class="bar"></span><p class="why" id="why-discord"></p></li>
+          </ol>
+          <p id="st-said" class="vh" role="status"></p>
+        </div></div>
+        <p class="key"><span><b></b>Solid green: no letters missing.</span> <span><b class="r"></b>Broken red: some letters stay full size.</span></p>
+      </div>
+
+      <section class="near">
+        <h2>Small letters, numbers and signs</h2>
+        <p>Need one character, such as the 2 in m² or the n in xⁿ? Select it here and copy it.</p>
+        <dl>
+          <dt>Small caps</dt><dd class="c">ᴀ ʙ ᴄ ᴅ ᴇ ꜰ ɢ ʜ ɪ ᴊ ᴋ ʟ ᴍ ɴ ᴏ ᴘ ǫ ʀ ꜱ ᴛ ᴜ ᴠ ᴡ x ʏ ᴢ<small>The q is a look-alike (ǫ), because the real small capital q only joined Unicode in 2018. The x is the ordinary letter, which has the same shape.</small></dd>
+          <dt>Superscript letters</dt><dd class="up">ᵃ ᵇ ᶜ ᵈ ᵉ ᶠ ᵍ ʰ ⁱ ʲ ᵏ ˡ ᵐ ⁿ ᵒ ᵖ ʳ ˢ ᵗ ᵘ ᵛ ʷ ˣ ʸ ᶻ<small>q is left out.</small></dd>
+          <dt>Superscript capitals</dt><dd class="up">ᴬ ᴮ ᴰ ᴱ ᴳ ᴴ ᴵ ᴶ ᴷ ᴸ ᴹ ᴺ ᴼ ᴾ ᴿ ᵀ ᵁ ⱽ ᵂ<small>C, F, Q, S, X, Y and Z are left out.</small></dd>
+          <dt>Superscript numbers and signs</dt><dd class="up">⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁻ ⁼ ⁽ ⁾</dd>
+          <dt>Subscript letters</dt><dd class="dn">ₐ ₑ ₕ ᵢ ⱼ ₖ ₗ ₘ ₙ ₒ ₚ ᵣ ₛ ₜ ᵤ ᵥ ₓ<small>b, c, d, f, g, q, w, y and z are left out.</small></dd>
+          <dt>Subscript numbers and signs</dt><dd class="dn">₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ₊ ₋ ₌ ₍ ₎</dd>
+        </dl>
+      </section>
+
+      <div class="talk">
+        <section>
+          <h2>Small text, not a small font</h2>
+          <p>Small caps are capital shapes at the height of a small letter. Superscript sits high, like the 2 in m². Subscript sits low, like the 2 in H₂O. Each one is a separate character in Unicode, the list of characters that phones and computers share.</p>
+          <p>That is why the text stays tiny when you paste it into an Instagram bio, a Discord name, a TikTok caption or a post on X, where you cannot pick a font size. For heavier lettering there is a page for <a href="https://tools.muhammadhassaanjaved.com/bold-text-generator/">bold text</a>, and the <a href="https://tools.muhammadhassaanjaved.com/fancy-text-generator/">fancy text page</a> has 27 styles.</p>
+        </section>
+        <section>
+          <h2>The letters that are missing</h2>
+          <p>These characters were added mostly for phonetics and mathematics, so the sets have holes. Unicode has no subscript b, c, d, f, g or q, no subscript capitals, and no superscript X, Y or Z.</p>
+          <p>A few more were added only in recent years: superscript q, C, F, Q and S, and subscript w, y and z. Many devices have no font for them and would show a box, so this page leaves them out.</p>
+          <p>Where a capital is missing, the chart uses the small lowercase letter. Where that is missing too, the letter stays as you typed it, the bar turns red and the line names it.</p>
+        </section>
+        <div class="faq">
+          <details><summary>How do I write small text on Discord?</summary><p>Start the line with -# and a space. Discord then shows the whole line small and grey. It only works at the very start of a line, and the last line of the chart writes it for you. For one small word inside a sentence, copy the superscript or the small caps.</p></details>
+          <details><summary>How do I type a small 2, as in m² or H₂O?</summary><p>Type the 2 in the box and copy it from the superscript line for m², or from the subscript line for H₂O. All ten numbers exist in both, together with the plus, minus and equals signs and round brackets.</p></details>
+          <details><summary>Why does small text look uneven?</summary><p>The characters come from different parts of Unicode and each font draws them on its own terms, so some sit a little higher or look a little heavier than their neighbours. The same text can look more even on another phone.</p></details>
+          <details><summary>Does small text use more characters on X?</summary><p>Yes. X counts most of these letters as two characters and some, such as ², ³ and ʰ, as one. A post of 280 characters has room for roughly 140 to 170 small letters.</p></details>
+          <details><summary>Can everybody read it?</summary><p>No. A device without a font for a character shows a box in its place, and a screen reader may skip these letters or read them one by one. Keep anything important in normal letters, and leave links, @names and #tags plain so they still work.</p></details>
+        </div>
+      </div>
+      <div class="foot"><span>Set in Arvo and Public Sans. The chart is for show and tests nobody's eyes.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/bold-text-generator/">Bold Text Generator</a><a href="https://tools.muhammadhassaanjaved.com/fancy-text-generator/">Fancy Text Generator</a><a href="https://tools.muhammadhassaanjaved.com/invisible-character/">Invisible Character</a></div><!-- RELATED-TOOLS-END -->
+      <details class="tool-feedback ">
+      <summary>Suggest an improvement</summary>
+      <form id="tool-feedback-form" novalidate>
+        <label><span>What could be better?</span><textarea name="improvement" rows="3" required maxlength="2000" placeholder="Tell me what is missing or what could work better"></textarea></label>
+        <label><span>Your email (optional, only if you want a reply)</span><input type="email" name="replyto" maxlength="200" placeholder="your@email.com"></label>
+        <input type="text" name="botcheck" class="tool-feedback-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send</button>
+        <p id="tool-feedback-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    </main>
+    <script>
+    const SAMPLE = 'Tiny text';
+    const input = document.getElementById('st-in'), list = document.getElementById('st-list'), said = document.getElementById('st-said'), note = document.getElementById('st-note'), big = [...document.querySelectorAll('#st-big b')];
+
+    const pairs = (keys, glyphs) => { const g = [...glyphs]; return Object.fromEntries([...keys].map((k, i) => [k, g[i]])); };
+    const CAPS = pairs('abcdefghijklmnopqrstuvwxyz', 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ');
+    const SUPER = pairs('abcdefghijklmnoprstuvwxyzABDEGHIJKLMNOPRTUVW0123456789+-=()', 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾');
+    const SUB = pairs('aehijklmnoprstuvx0123456789+-=()', 'ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎');
+    SUPER['\u2212'] = SUPER['-']; SUB['\u2212'] = SUB['-'];
+
+    // Pasted text that is small already: the letters made here, and Unicode's other superscripts, subscripts and small capitals.
+    const MADE = new Set([CAPS, SUPER, SUB].flatMap(Object.values));
+    const isSmall = ch => MADE.has(ch) || /[\u00AA\u00BA\u00B2\u00B3\u00B9\u02B0-\u02B8\u02E0-\u02E4\u1D00-\u1D6A\u1D78\u1D9B-\u1DBF\u2070-\u209C\u2C7C\u2C7D\uA7AF\uA7F1-\uA7F4\uA7F8\uA7F9\u{10780}-\u{107BA}]/u.test(ch);
+
+    // Turns one plain letter, number or sign into its small form. Returns null when there is none.
+    const small = (table, ch) => table[ch] || table[ch.toLowerCase()] || null;
+    // Keycap emoji (a digit with U+20E3) are left alone. An accented letter becomes the small letter plus its accent.
+    const PIECES = /[0-9]\uFE0F?\u20E3|\p{L}|\p{N}|[-+=()\u2212]/gu;
+    const run = (text, table, keepCapitals) => {
+      const stay = new Set(), lower = new Set();
+      const out = text.replace(PIECES, p => {
+        if (p.includes('\u20E3')) return p;
+        const parts = /^[A-Za-z]\p{M}+$/u.test(p.normalize('NFD')) ? p.normalize('NFD') : p, ch = String.fromCodePoint(parts.codePointAt(0)), marks = parts.slice(ch.length);
+        if (keepCapitals && /[A-Z]/.test(ch)) return p;
+        const s = small(table, ch);
+        if (s) { if (table !== CAPS && /[A-Z]/.test(ch) && !table[ch]) lower.add(ch); return s + marks; }
+        if (/[\p{L}\p{N}]/u.test(ch) && !isSmall(ch) && !/\p{Extended_Pictographic}/u.test(ch)) stay.add(p);
+        return p;
+      });
+      const names = [...stay].filter(c => !/^[0-9]$/.test(c));
+      if (names.length < stay.size) names.push('numbers');
+      return { out, stay: names, lower: [...lower] };
+    };
+    const some = a => a.slice(0, 12).join(', ') + (a.length > 12 ? ' and ' + (a.length - 12) + ' more' : '');
+    const why = (kind, r) => [r.stay.length ? 'No ' + kind + ' here for ' + some(r.stay) + ', full size instead.' : '', r.lower.length ? some(r.lower) + (r.lower.length > 1 ? ' become' : ' becomes') + ' lowercase.' : ''].filter(Boolean).join(' ');
+
+    const STYLES = {
+      caps: t => { const r = run(t, CAPS); return { ...r, why: why('small caps', r) }; },
+      super: t => { const r = run(t, SUPER); return { ...r, why: why('superscript', r) }; },
+      sub: t => { const r = run(t, SUB); return { ...r, why: why('subscript', r) }; },
+      mixed: t => { const r = run(t, CAPS, true); return { ...r, why: why('small caps', r) }; },
+      discord: t => ({ out: t.split('\n').map(l => l.trim() ? '-# ' + l.trim() : l).join('\n'), stay: [], why: '' })
+    };
+    const rows = [...list.children].map(li => ({ li, tx: li.querySelector('.tx'), why: li.querySelector('.why'), btn: li.querySelector('.cp'), nm: li.querySelector('.nm'), name: li.querySelector('.nm').textContent, make: STYLES[li.dataset.style] }));
+
+    const text = () => input.value.trim() ? input.value : SAMPLE;
+    // Lines 1 to 3 of the chart: one, two and three of the visitor's own letters.
+    const pyramid = t => {
+      const own = (t.normalize('NFD').toUpperCase().match(/[A-Z0-9]/g) || [...'EFPTOZ']).join('');
+      const six = own.repeat(6).slice(0, 6);
+      [six.slice(0, 1), six.slice(1, 3), six.slice(3, 6)].forEach((s, i) => { big[i].textContent = s; });
+    };
+    const calm = () => rows.forEach(r => { clearTimeout(r.t); r.li.classList.remove('copied'); r.btn.textContent = 'Copy'; if (r.nm.textContent !== r.name) r.nm.textContent = r.name; });
+    const render = () => {
+      const t = text();
+      calm();
+      rows.forEach(r => { const o = r.make(t); r.tx.textContent = o.out; r.why.textContent = o.why; r.li.classList.toggle('part', o.stay.length > 0); });
+      const limit = t.length >= input.maxLength - 1 ? 'The box holds 2,000 characters. Anything longer is cut.' : '';
+      if (note.textContent !== limit) note.textContent = limit;
+      pyramid(t);
+      list.classList.toggle('long', t.length > 60 || t.includes('\n'));
+    };
+    rows.forEach(r => r.btn.addEventListener('click', async () => {
+      said.textContent = '';
+      let ok = true;
+      try { await navigator.clipboard.writeText(r.make(text()).out); } catch (e) { ok = false; }
+      calm();
+      if (ok) {
+        r.li.classList.add('copied'); r.btn.textContent = 'Copied'; said.textContent = r.name + ' copied';
+        r.t = setTimeout(calm, 1800);
+      } else {
+        getSelection().selectAllChildren(r.tx);
+        r.btn.textContent = 'Selected'; said.textContent = r.nm.textContent = 'Copying is blocked here. The text is selected, so copy it by hand.';
+        r.t = setTimeout(calm, 6000);
+      }
+    }));
+    input.addEventListener('input', render);
+    render();
+
+(function() {
+  const KEY = '30e570c5-aeeb-439d-8a8a-bd2516a5dc5d';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const form = document.getElementById('tool-feedback-form');
+  const status = document.getElementById('tool-feedback-status');
+  if (!form || !status) return;
+  const toolName = (document.title || 'tool').trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    fd.set('access_key', KEY);
+    fd.set('subject', '[' + toolName + '] Improvement suggestion');
+    fd.set('from_name', toolName);
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending';
+    status.textContent = ''; delete status.dataset.kind;
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if (data.success) { form.reset(); status.textContent = 'Thanks, your suggestion is in.'; status.dataset.kind = 'ok'; }
+      else { status.textContent = data.message || 'Sorry, that did not go through. Try again later?'; status.dataset.kind = 'error'; }
+    } catch (err) { status.textContent = 'Network error. Try again?'; status.dataset.kind = 'error'; }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  });
+})();
+    </script>
+</body>
+</html>

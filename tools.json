@@ -150,9 +150,33 @@
     "icon": "case",
     "category": "text",
     "related": [
-      "zalgo-text-generator",
-      "invisible-character",
-      "text-to-handwriting"
+      "bold-text-generator",
+      "small-text-generator",
+      "zalgo-text-generator"
+    ]
+  },
+  {
+    "name": "Bold Text Generator",
+    "description": "Bold letters to copy and paste into Instagram, TikTok, LinkedIn or X: eight bold styles, from sans to cursive and gothic.",
+    "url": "https://tools.muhammadhassaanjaved.com/bold-text-generator/",
+    "icon": "case",
+    "category": "text",
+    "related": [
+      "fancy-text-generator",
+      "small-text-generator",
+      "case-converter"
+    ]
+  },
+  {
+    "name": "Small Text Generator",
+    "description": "Tiny text to copy and paste: small caps, superscript, subscript and Discord small text, and it names the letters that stay full size.",
+    "url": "https://tools.muhammadhassaanjaved.com/small-text-generator/",
+    "icon": "case",
+    "category": "text",
+    "related": [
+      "bold-text-generator",
+      "fancy-text-generator",
+      "invisible-character"
     ]
   },
   {
@@ -162,7 +186,7 @@
     "icon": "text",
     "category": "text",
     "related": [
-      "fancy-text-generator",
+      "small-text-generator",
       "zalgo-text-generator",
       "discord-timestamp-generator"
     ]
