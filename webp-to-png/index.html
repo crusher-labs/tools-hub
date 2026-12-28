@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-world="light-table" data-opens="webp">
+<html lang="en" data-world="light-table" data-opens="webp" data-makes="png">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Public+Sans:wght@400;600;700&display=swap">
     <style>
-    /* CONVERTER-CSS-START: the same on svg-to-png and webp-to-png (npm run build copies it) */
+    /* CONVERTER-CSS-START: the same on every converter page (npm run build copies it from svg-to-png) */
     :root { --lit:#fbfdff; --edge:#e3eaf0; --metal:#c9cfd4; --ink:#1a1e23; --muted:#4a545e; --print:#b80f2a; --slip:#fff5d6; --line:#d9c48c; --card:#f5f1e8; --band:#475569; }
     * { box-sizing:border-box; }
     html { background:var(--edge); }
@@ -103,7 +103,7 @@
     .one .name { font-size:16px; } .one .facts { font-size:15px; }
     .one .act { max-width:460px; }
 
-    /* The loupe: the finished PNG at four times the preview. */
+    /* The loupe: the finished picture at four times the preview. */
     .loupe { position:absolute; z-index:2; width:158px; height:158px; margin:-79px 0 0 -79px; border-radius:50%; background:#15181b; box-shadow:0 0 0 1px #000, 0 2px 0 1px rgba(255,255,255,.18) inset, 0 12px 22px rgba(20,30,45,.45); pointer-events:none; }
     .glass { position:absolute; inset:11px; border-radius:50%; overflow:hidden; background:conic-gradient(#e6ecf1 25%, #fff 0 50%, #e6ecf1 0 75%, #fff 0) 0 0 / 18px 18px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.5); }
     .glass b { position:absolute; inset:0; background-repeat:no-repeat; }
@@ -145,6 +145,22 @@
       .faq { margin-top:0; }
       .foot a { padding:8px 0; }
     }
+
+    /* The JPG page. A JPG lets nothing shine through, so here the pictures are paper prints on the lab's trimming mat. */
+    [data-makes="jpg"] body { --edge:#e4e2dc; background:#e4e2dc; }
+    [data-makes="jpg"] .rail { background:repeating-linear-gradient(90deg, #57616a 0 1px, transparent 1px 50px) 0 100% / 100% 13px no-repeat, repeating-linear-gradient(90deg, #7b858d 0 1px, transparent 1px 10px) 0 100% / 100% 7px no-repeat, linear-gradient(180deg, #f1f3f4 0, var(--metal) 60%, #bcc3c9 100%); }
+    [data-makes="jpg"] .rail div { padding-bottom:26px; }
+    [data-makes="jpg"] .table { padding:20px 24px 28px; border-radius:10px; color:#fff; box-shadow:0 0 0 1px #12382f, 0 14px 26px -10px rgba(20,40,35,.55);
+      background:linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px) 11px 11px / 190px 190px, linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px) 11px 11px / 190px 190px, linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px) 11px 11px / 38px 38px, linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px) 11px 11px / 38px 38px, #1d5547; }
+    [data-makes="jpg"] .table :focus-visible { outline-color:#fff; }
+    [data-makes="jpg"] .table .plain { border-color:#fff; color:#fff; background:#1d5547; } [data-makes="jpg"] .table .plain:hover { background:#fff; color:var(--ink); }
+    [data-makes="jpg"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:26px 22px; }
+    [data-makes="jpg"] .mount { flex:none; display:flex; flex-direction:column; color:var(--ink); background:#fff; border-radius:1px; padding:14px 14px 9px; box-shadow:0 1px 1px rgba(0,0,0,.4), 0 14px 20px -8px rgba(0,0,0,.6); }
+    [data-makes="jpg"] .mount header { order:1; margin:auto 0 0; padding:7px 1px 0; border-radius:0; background:none; color:var(--band); } [data-makes="jpg"] .facts { padding-bottom:8px; } [data-makes="jpg"] .mount header::before { content:''; flex:0 0 100%; margin-bottom:6px; border-top:1px solid #d5d5cf; }
+    [data-makes="jpg"] .gate { border-radius:0; box-shadow:0 0 0 1px rgba(0,0,0,.13); } [data-makes="jpg"] .gate.solid, [data-makes="jpg"] .solid .glass { background:#fff; } [data-makes="jpg"] .gate .wait { border-radius:0; color:var(--ink); }
+    [data-makes="jpg"] .get { background:#ffd54a; color:var(--ink); } [data-makes="jpg"] .get:hover { background:#ffe58f; }
+    [data-makes="jpg"] .act .out { border-color:#fff; }
+    @media (max-width: 860px) { [data-makes="jpg"] .rail div { padding-bottom:20px; } [data-makes="jpg"] .table { padding:12px 12px 18px; } [data-makes="jpg"] .mount { padding:9px 9px 6px; } [data-makes="jpg"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:18px 12px; } [data-makes="jpg"] .slides:not(.one) .get { flex-basis:auto; } [data-makes="jpg"] .mount header em { display:none; } }
     .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
     .tool-feedback summary::-webkit-details-marker { display:none; }
     .tool-feedback summary::before { content:'+'; font-weight:700; }
@@ -302,7 +318,7 @@
             </div>
           </fieldset>
         </form>
-        <section aria-label="Your pictures">
+        <section class="table" aria-label="Your pictures">
           <div class="tray" id="tray">
             <p id="said" role="status"></p>
             <button type="button" class="plain" id="zip" hidden>Download all (ZIP)</button>
@@ -321,7 +337,7 @@
         <div>
           <h2>What changes in the PNG</h2>
           <p>The picture keeps its size in pixels and its transparent areas. Saving as PNG leaves out no more detail, but it cannot bring back what the WebP had already dropped.</p>
-          <p>Expect a larger file, for photos often many times larger. If a photo has to stay small, make a JPG with the <a href="https://tools.muhammadhassaanjaved.com/image-compressor/">image compressor</a> instead. For drawings and logos there is an <a href="https://tools.muhammadhassaanjaved.com/svg-to-png/">SVG to PNG</a> page.</p>
+          <p>Expect a larger file, for photos often many times larger. If a photo has to stay small, use <a href="https://tools.muhammadhassaanjaved.com/webp-to-jpg/">WebP to JPG</a> instead. For drawings and logos there is an <a href="https://tools.muhammadhassaanjaved.com/svg-to-png/">SVG to PNG</a> page.</p>
         </div>
         <div class="faq">
           <details><summary>Can I convert many WebP files at once?</summary><p>Yes, up to 100. Choose or drop them together, then press "Download all (ZIP)". Very large photos take longer and need more memory.</p></details>
@@ -332,7 +348,7 @@
           <details><summary>Are my files uploaded?</summary><p>No. The PNG is made by your own browser, and the files stay on your device.</p></details>
         </div>
       </section>
-      <div class="foot"><span>Set in Michroma and Public Sans.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/svg-to-png/">SVG to PNG Converter</a><a href="https://tools.muhammadhassaanjaved.com/image-compressor/">Image Compressor</a><a href="https://tools.muhammadhassaanjaved.com/compress-image-to-kb/">Compress Image to KB</a></div><!-- RELATED-TOOLS-END -->
+      <div class="foot"><span>Set in Michroma and Public Sans.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/webp-to-jpg/">WebP to JPG Converter</a><a href="https://tools.muhammadhassaanjaved.com/svg-to-png/">SVG to PNG Converter</a><a href="https://tools.muhammadhassaanjaved.com/image-compressor/">Image Compressor</a></div><!-- RELATED-TOOLS-END -->
       <details class="tool-feedback ">
       <summary>Suggest an improvement</summary>
       <form id="tool-feedback-form" novalidate>
@@ -345,9 +361,11 @@
     </details>
     </main>
     <script>
-    /* CONVERTER-JS-START: the same on svg-to-png and webp-to-png (npm run build copies it) */
+    /* CONVERTER-JS-START: the same on every converter page (npm run build copies it from svg-to-png) */
     const $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg', MAX_FILES = 100;
+    // The page says what it makes. A JPG has a quality and no transparency.
+    const JPG = document.documentElement.dataset.makes === 'jpg', OUT = JPG ? 'JPG' : 'PNG', EXT = '.' + OUT.toLowerCase();
     const list = $('slides'), said = $('said'), wide = $('w'), high = $('h');
     const items = [];
     let size = { by: 'long', px: 2048 }, busy = false, reading = 0, showingSample = false;
@@ -437,9 +455,14 @@
       return [s.w * k, s.h * k];
     };
     const whole = pair => pair.map(n => Math.max(1, Math.round(n)));
-    const ground = () => { const v = document.querySelector('input[name="bg"]:checked').value; return v === 'white' ? '#ffffff' : v === 'color' ? $('bgc').value : ''; };
+    const ticked = name => document.querySelector('input[name="' + name + '"]:checked')?.value;
+    const ground = () => { const v = ticked('bg'); return v === 'color' ? $('bgc').value : v === 'black' ? '#000000' : v === 'white' || JPG ? '#ffffff' : ''; };
     // What a slide should be right now. One plan is used from start to end, so a change halfway cannot mix two settings.
-    const planOf = it => { const bg = ground(), [w, h] = it.svg ? whole(target(it.svg)) : [0, 0]; return { bg, w, h, key: [bg, w, h].join('|') }; };
+    const planOf = it => {
+      if (JPG && it.kind === 'JPG') return { keep: true, key: 'as it is' };
+      const bg = ground(), q = JPG ? +ticked('q') || 90 : 0, [w, h] = it.svg ? whole(target(it.svg)) : [0, 0]; return { bg, w, h, q, key: [bg, w, h, q].join('|') };
+    };
+    // The key names the settings behind the file a slide holds now. It is set together with that file and never before.
     const stale = it => it.key !== planOf(it).key;
     const open = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = no; i.src = src; });
     const fail = m => Object.assign(new Error(m), { plain: true });
@@ -457,7 +480,7 @@
     };
     const shrink = (from, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(from, 0, 0, w, h); return c; };
     const LOCKED = 'This SVG holds web page content, which this browser will not save as a picture.';
-    const png = c => new Promise((yes, no) => { try { c.toBlob(yes, 'image/png'); } catch (e) { no(fail(LOCKED)); } });
+    const save = (c, q = 90) => new Promise((yes, no) => { try { c.toBlob(yes, JPG ? 'image/jpeg' : 'image/png', q / 100); } catch (e) { no(fail(LOCKED)); } });
 
     // How much there is to see: the sum of all differences between neighboring dots of a small copy.
     const detail = img => {
@@ -471,7 +494,7 @@
       const first = await seen(s.root), end = atEnd(s.root), last = await seen(end); let what = 'its first moment';
       if (last > first * 1.05) { s.root = end; what = 'the end of the animation'; }
       else if (!first) { let most = 0, best; for (const t of [.35, .8, 1.55, 3.1]) { const r = during(s.root, t), n = await seen(r); if (n > most) { most = n; best = r; } } if (best) { s.root = best; what = 'one moment of it'; } }
-      s.notes.push('This drawing moves. The PNG shows ' + what + '.');
+      s.notes.push('This drawing moves. The ' + OUT + ' shows ' + what + '.');
     };
 
     const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
@@ -501,31 +524,43 @@
     // Looks at every pixel, so even one small clear corner counts.
     const hasClear = c => { const x = c.getContext('2d'); for (let y = 0; y < c.height; y += 512) { const d = x.getImageData(0, y, c.width, Math.min(512, c.height - y)).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; } return false; };
 
+    // Browsers cannot show the very largest pictures, and a full tray of large ones eats memory, so those slides show a smaller copy.
+    const copies = async (from, w, h, done) => {
+      const copy = (src, side, q) => { const k = side / Math.max(w, h); return save(shrink(src, Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))), q); };
+      // The loupe has to show what the chosen quality did, so on the JPG page its copy is taken from the finished file and saved at full quality.
+      const own = async () => { if (!JPG || !done) return from; const u = URL.createObjectURL(done); try { return await open(u); } catch (e) { return from; } finally { setTimeout(() => URL.revokeObjectURL(u), 60000); } };
+      return { view: w * h > 1.7e7 ? await copy(await own(), 3600, 100) : null, thumb: w * h > 1.1e6 && items.length > 1 ? await copy(from, 640) : null };
+    };
+    // A file that is a JPG already is not saved again, because every saving costs a little detail.
+    const keep = async it => {
+      const img = await picture(it), w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) throw fail('This browser cannot open this file as a picture.');
+      return { blob: new Blob([await it.file.arrayBuffer()], { type: 'image/jpeg' }), w, h, kept: true, ...await copies(img, w, h) };
+    };
     const make = async (it, plan) => {
+      if (plan.keep) return keep(it);
       if (it.svg && it.svg.moves && !it.svg.chosen) { it.svg.chosen = true; await pickMoment(it); }
       const bg = plan.bg, img = await picture(it, plan.w, plan.h), [w, h] = it.svg ? [plan.w, plan.h] : [img.naturalWidth, img.naturalHeight];
       if (!w || !h) throw fail('This browser cannot open this file as a picture.');
       const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const x = c.getContext('2d', { alpha: !bg });
+      const x = c.getContext('2d', { alpha: JPG || !bg });
       // A canvas past the browser's limit stays empty without an error, so one white dot is drawn and read back first.
       try { x.fillStyle = '#fff'; x.fillRect(w - 1, h - 1, 1, 1); if (!x.getImageData(w - 1, h - 1, 1, 1).data[0]) throw 0; x.clearRect(0, 0, w, h); } catch (e) { throw fail(TOO_BIG); }
-      if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+      if (bg && !JPG) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
       x.drawImage(img, 0, 0, w, h);
       // A small copy tells whether the drawing is empty, and whether it is so light that it needs a dark ground to be seen.
-      let d; try { d = shrink(bg ? img : c, 64, 64).getContext('2d').getImageData(0, 0, 64, 64).data; } catch (e) { throw fail(LOCKED); } let clear = 0, lum = 0, solid = 0;
+      let d; try { d = shrink(bg && !JPG ? img : c, 64, 64).getContext('2d').getImageData(0, 0, 64, 64).data; } catch (e) { throw fail(LOCKED); } let clear = 0, lum = 0, solid = 0;
       for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a < .98) clear++; lum += a * (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114); solid += a; }
-      let blob = await png(c); if (!blob) throw fail(TOO_BIG); if (bg) blob = await opaque(c, blob);
-      const seeThrough = !bg && !/^(JPG|BMP)$/.test(it.kind) && (clear > 0 || w * h <= ROOM && hasClear(c));
-      // Browsers cannot show the very largest PNGs, and a full tray of large ones eats memory, so those slides show a smaller copy.
-      const copy = side => { const k = side / Math.max(w, h); return png(shrink(c, Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)))); };
-      const view = w * h > 1.7e7 ? await copy(3600) : null, thumb = w * h > 1.1e6 && items.length > 1 ? await copy(640) : null;
+      const holes = (JPG || !bg) && !/^(JPG|BMP)$/.test(it.kind) && (clear > 0 || w * h <= ROOM && hasClear(c));
+      if (JPG) { x.globalCompositeOperation = 'destination-over'; x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+      let blob = await save(c, plan.q); if (!blob) throw fail(TOO_BIG); if (bg && !JPG) blob = await opaque(c, blob);
+      const seeThrough = !bg && holes, small = await copies(c, w, h, blob);
       c.width = c.height = 0;
-      return { blob, w, h, view, thumb, alpha: !!bg && await hasAlpha(blob), clear: seeThrough, empty: !solid, dark: seeThrough && solid > 0 && lum / solid > 205 };
+      return { blob, w, h, ...small, alpha: !!bg && !JPG && await hasAlpha(blob), clear: seeThrough, filled: JPG && holes ? bg : '', empty: !solid, dark: seeThrough && solid > 0 && lum / solid > 205 };
     };
 
     // ---- The slides ----
     const kb = n => n < 1024 ? n + ' bytes' : n < 1048576 ? Math.round(n / 1024).toLocaleString('en-US') + ' KB' : (n / 1048576).toFixed(1) + ' MB';
-    const outName = it => (it.name.replace(/\.[^.]+$/, '') || 'picture') + '.png';
+    const outName = it => (it.name.replace(/\.[^.]+$/, '') || 'picture') + EXT;
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const forget = it => { [it.url, it.viewUrl, it.thumbUrl].forEach(u => u && URL.revokeObjectURL(u)); it.url = it.viewUrl = it.thumbUrl = ''; };
     const current = it => !it.making && !stale(it);
@@ -533,12 +568,12 @@
     const build = it => {
       const li = it.li = el('li', 'slide'), mount = el('div', 'mount'), head = el('header'), act = el('div', 'act');
       li.dataset.from = it.kind;
-      head.append(el('b', '', it.kind === 'WEBP' ? 'WebP' : it.kind), el('i', '', 'to'), el('b', '', 'PNG')); if (it.sample) head.append(el('em', '', 'Sample'));
+      head.append(el('b', '', it.kind === 'WEBP' ? 'WebP' : it.kind), el('i', '', 'to'), el('b', '', OUT)); if (it.sample) head.append(el('em', '', 'Sample'));
       it.gate = el('div', 'gate'); it.wait = el('div', 'wait', 'Developing...'); it.gate.append(it.wait);
       it.facts = el('p', 'facts'); it.note = el('p', 'note');
       mount.append(head, it.gate, el('p', 'name', it.name), it.facts);
-      it.get = el('a', 'get', 'Download'); it.get.append(el('span', '', 'PNG')); it.copy = el('button', 'copy', 'Copy'); it.copy.type = 'button';
-      it.get.setAttribute('aria-label', 'Download PNG, ' + outName(it)); it.copy.setAttribute('aria-label', 'Copy ' + outName(it));
+      it.get = el('a', 'get', 'Download'); it.get.append(el('span', '', OUT)); it.copy = el('button', 'copy', 'Copy'); it.copy.type = 'button';
+      it.get.setAttribute('aria-label', 'Download ' + OUT + ', ' + outName(it)); it.copy.setAttribute('aria-label', 'Copy ' + outName(it));
       // Pressed while the slide is still being made: the finished one is saved, not the old one.
       it.get.addEventListener('click', async e => { if (current(it)) return; e.preventDefault(); if (it.asked) return; it.asked = true; await fresh(it); it.asked = false; if (!it.error) it.get.click(); });
       const out = el('button', 'out', '\u2715'); out.type = 'button'; out.setAttribute('aria-label', 'Remove ' + it.name);
@@ -549,7 +584,8 @@
         it.copy.textContent = ok ? 'Copied' : 'Blocked'; said.textContent = ok ? outName(it) + ' copied.' : it.error || 'This browser did not allow copying. Use Download.';
         it.t = setTimeout(() => { it.copy.textContent = 'Copy'; tell(); }, 2600);
       });
-      act.append(it.get, it.copy, out); li.append(mount, act, it.note); list.append(li);
+      act.append(it.get, ...(JPG ? [] : [it.copy]), out); // browsers copy pictures as PNG only
+      li.append(mount, act, it.note); list.append(li);
       it.gate.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
       it.gate.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
       it.gate.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && items.length > 1) loupe.remove(); });
@@ -561,8 +597,8 @@
       const img = new Image(); img.alt = 'Preview of ' + outName(it); img.decoding = 'async'; img.src = it.thumbUrl || it.viewUrl || it.url; it.gate.prepend(img);
       it.gate.classList.toggle('dark', it.out.dark); it.gate.classList.toggle('solid', !it.out.clear); // the checks stand for transparency only
       it.get.href = it.url; it.get.download = outName(it); it.copy.disabled = false;
-      it.facts.textContent = it.out.w + ' \u00d7 ' + it.out.h + ' px' + (it.out.clear ? ', transparent' : '') + '\n' + kb(it.blob.size) + (it.svg ? '' : ', was ' + kb(it.file.size));
-      it.note.textContent = [...(it.svg ? it.svg.notes : []), it.moving ? 'This picture moves. The PNG holds its first frame.' : '', it.out.empty ? 'The PNG is empty. This browser drew nothing from the file.' : '', it.out.alpha ? 'At this size the PNG keeps an alpha channel, although nothing in it is transparent.' : ''].filter(Boolean).join(' ');
+      it.facts.textContent = it.out.w + ' \u00d7 ' + it.out.h + ' px' + (it.out.clear ? ', transparent' : '') + '\n' + kb(it.blob.size) + (it.svg || it.out.kept ? '' : ', was ' + kb(it.file.size));
+      it.note.textContent = [...(it.svg ? it.svg.notes : []), it.out.kept ? 'This was a JPG already, so it is passed on unchanged.' : '', it.moving ? 'This picture moves. The ' + OUT + ' holds its first frame.' : '', it.out.filled ? 'A JPG cannot be transparent. The clear parts are ' + ({ '#ffffff': 'white', '#000000': 'black' }[it.out.filled] || 'filled with your color') + ' now.' : '', !it.out.empty ? '' : it.svg ? 'The ' + OUT + ' is empty. This browser drew nothing from the file.' : 'There is nothing to see in this picture, all of it is transparent.', it.out.alpha ? 'At this size the PNG keeps an alpha channel, although nothing in it is transparent.' : ''].filter(Boolean).join(' ');
     };
 
     // ---- The loupe ----
@@ -590,19 +626,19 @@
     };
     const tell = extra => {
       const bad = items.filter(i => i.error).length, good = items.filter(i => i.url && !i.error).length;
-      const t = extra || (busy || items.some(stale) ? 'Developing ' + Math.max(1, items.length - items.filter(stale).length) + ' of ' + items.length : reading && !showingSample ? 'Opening the files...' : warning ? warning : !items.length ? 'The table is empty. Choose a file to start.' : showingSample ? $('slides').dataset.sample : good + (good === 1 ? ' PNG' : ' PNGs') + ' ready' + (bad ? ', ' + bad + ' could not be made' : '') + '.');
+      const t = extra || (busy && items.length || items.some(stale) ? 'Developing ' + Math.max(1, items.length - items.filter(i => stale(i) && !i.making).length) + ' of ' + items.length : reading && !showingSample ? 'Opening the files...' : warning ? warning : !items.length ? 'The table is empty. Choose a file to start.' : showingSample ? $('slides').dataset.sample : good + ' ' + OUT + (good === 1 ? '' : 's') + ' ready' + (bad ? ', ' + bad + ' could not be made' : '') + '.');
       if (said.textContent !== t) said.textContent = t;
     };
     let run = null; const work = () => run || (run = develop().finally(() => { run = null; }));
     const develop = async () => {
       busy = true; mark();
       for (let it; (it = items.find(stale));) {
-        const plan = planOf(it); it.key = plan.key; it.making = true; tell();
+        const plan = planOf(it); it.making = true; tell();
         let out, error = '';
         try { if (it.dead) throw fail(it.error); out = await make(it, plan); } catch (e) { error = e.plain ? e.message : 'Something went wrong with this file.'; }
         it.making = false;
-        if (!items.includes(it) || stale(it)) continue; // removed, or the settings changed meanwhile
-        forget(it); it.error = error; it.out = out; it.blob = out && out.blob; it.url = out ? URL.createObjectURL(out.blob) : ''; [it.viewUrl, it.thumbUrl] = [out && out.view, out && out.thumb].map(b => b ? URL.createObjectURL(b) : '');
+        if (!items.includes(it) || plan.key !== planOf(it).key) continue; // removed, or the settings changed meanwhile
+        forget(it); it.key = plan.key; it.error = error; it.out = out; it.blob = out && out.blob; it.url = out ? URL.createObjectURL(out.blob) : ''; [it.viewUrl, it.thumbUrl] = [out && out.view, out && out.thumb].map(b => b ? URL.createObjectURL(b) : '');
         paint(it); it.after.splice(0).forEach(f => f()); await new Promise(f => setTimeout(f));
       }
       busy = false; mark(); laid(); tell(); rest(); items.forEach(i => { if (current(i)) i.after.splice(0).forEach(f => f()); });
@@ -640,11 +676,11 @@
     };
     const putCode = text => { if (!SVG_TAG.test(text) || !readSvg(text)) return false; put([new File([text], 'drawing.svg', { type: 'image/svg+xml' })]); return true; };
 
-    // ---- All of them in one ZIP (stored, since PNG is compressed already) ----
+    // ---- All of them in one ZIP (stored, since the pictures are compressed already) ----
     const zip = async files => {
       const parts = [], index = [], used = new Set(), d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, date = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(); let at = 0, dir = 0;
       for (const f of files) {
-        let name = f.name; for (let n = 2; used.has(name.toLowerCase()); n++) name = f.name.replace(/\.png$/, ' ' + n + '.png'); used.add(name.toLowerCase());
+        let name = f.name; for (let n = 2; used.has(name.toLowerCase()); n++) name = f.name.slice(0, -4) + ' ' + n + EXT; used.add(name.toLowerCase());
         const label = new TextEncoder().encode(name), data = new Uint8Array(await f.blob.arrayBuffer()); c = crc(data);
         const row = (sig, more, n) => { const v = new DataView(new ArrayBuffer(n)); v.setUint32(0, sig, true); let p = 4; if (more) { v.setUint16(p, 20, true); p += 2; } [20, 0x800, 0, time, date].forEach(z => { v.setUint16(p, z, true); p += 2; }); [c, data.length, data.length].forEach(z => { v.setUint32(p, z, true); p += 4; }); v.setUint16(p, label.length, true); if (more) v.setUint32(42, at, true); return v.buffer; };
         parts.push(row(0x04034b50, false, 30), label, f.blob); index.push(row(0x02014b50, true, 46), label); at += 30 + label.length + data.length; dir += 46 + label.length;
@@ -657,11 +693,11 @@
     $('pick').addEventListener('click', () => $('file').click());
     $('file').addEventListener('change', e => { put(e.target.files); e.target.value = ''; });
     $('zip').addEventListener('click', async () => {
-      const b = $('zip'), mine = table; b.disabled = true;
+      const b = $('zip'), mine = table, had = document.activeElement === b; b.disabled = true;
       while (mine === table && (reading || run || items.some(stale))) { await line; await work(); await new Promise(f => setTimeout(f)); }
       const done = items.filter(i => i.blob).map(i => ({ name: outName(i), blob: i.blob }));
-      if (mine === table && done.length) { const u = URL.createObjectURL(await zip(done)), a = el('a'); a.href = u; a.download = 'png-files.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-      b.disabled = false;
+      if (mine === table && done.length) { const u = URL.createObjectURL(await zip(done)), a = el('a'); a.href = u; a.download = OUT.toLowerCase() + '-files.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+      b.disabled = false; if (had && document.activeElement === document.body) b.focus({ preventScroll: true });
     });
     $('clear').addEventListener('click', () => { sweep(); laid(); tell(); $('pick').focus(); });
     const choose = r => { size = r.value === 'orig' ? { by: 'orig' } : { by: 'long', px: +r.value }; again(); };
@@ -677,7 +713,7 @@
       });
       box.addEventListener('blur', () => { typing = null; warning = ''; laid(); tell(); });
     });
-    document.querySelectorAll('input[name="bg"]').forEach(r => r.addEventListener('change', again));
+    document.querySelectorAll('input[name="bg"], input[name="q"]').forEach(r => r.addEventListener('change', again));
     $('bgc').addEventListener('input', () => { document.querySelector('input[name="bg"][value="color"]').checked = true; tell(); soon(160); });
     $('slip').addEventListener('submit', e => e.preventDefault());
     $('addcode')?.addEventListener('click', () => { const t = $('code'); if (putCode(t.value)) { t.value = ''; $('codenote').textContent = ''; } else $('codenote').textContent = 'There is no SVG in that text. It should start with <svg and end with </svg>.'; });

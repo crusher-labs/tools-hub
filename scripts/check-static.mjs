@@ -70,11 +70,12 @@ for (const tool of tools) {
 const staticLinks = (hubHtml.match(/class="crusher-tool-card hub-card"/g) || []).length;
 assert(staticLinks === tools.length, `index.html has ${staticLinks} tool cards but tools.json lists ${tools.length}`);
 
-// svg-to-png and webp-to-png carry one converter (scripts/sync-png-converter.mjs).
-const converters = await Promise.all(['svg-to-png', 'webp-to-png'].map((slug) => readFile(join(repoRoot, slug, 'index.html'), 'utf8')));
+// svg-to-png, webp-to-png and webp-to-jpg carry one converter (scripts/sync-converter.mjs).
+const converterPages = ['svg-to-png', 'webp-to-png', 'webp-to-jpg'];
+const converters = await Promise.all(converterPages.map((slug) => readFile(join(repoRoot, slug, 'index.html'), 'utf8')));
 for (const part of ['CSS', 'JS']) {
-  const [svg, webp] = converters.map((html) => (html.match(new RegExp(`/\\* CONVERTER-${part}-START[\\s\\S]*?/\\* CONVERTER-${part}-END \\*/`)) || [])[0]);
-  assert(svg && svg === webp, `the CONVERTER-${part} blocks of svg-to-png and webp-to-png differ (edit svg-to-png, then npm run build)`);
+  const [original, ...copies] = converters.map((html) => (html.match(new RegExp(`/\\* CONVERTER-${part}-START[\\s\\S]*?/\\* CONVERTER-${part}-END \\*/`)) || [])[0]);
+  copies.forEach((copy, i) => assert(original && original === copy, `the CONVERTER-${part} blocks of svg-to-png and ${converterPages[i + 1]} differ (edit svg-to-png, then npm run build)`));
 }
 
 // ---- Tool pages audit -----------------------------------------------------

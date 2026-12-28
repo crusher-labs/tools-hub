@@ -211,7 +211,7 @@
     "category": "media",
     "related": [
       "compress-image-to-kb",
-      "webp-to-png",
+      "webp-to-jpg",
       "transparent-png-generator"
     ]
   },
@@ -223,7 +223,7 @@
     "category": "media",
     "related": [
       "image-compressor",
-      "webp-to-png",
+      "webp-to-jpg",
       "aspect-ratio-calculator"
     ]
   },
@@ -366,9 +366,21 @@
     "icon": "image",
     "category": "media",
     "related": [
+      "webp-to-jpg",
       "svg-to-png",
-      "image-compressor",
-      "compress-image-to-kb"
+      "image-compressor"
+    ]
+  },
+  {
+    "name": "WebP to JPG Converter",
+    "description": "Turn WebP pictures into JPGs at the quality you pick, one or a hundred at once, as paper prints on a trimming mat, with one ZIP to download.",
+    "url": "https://tools.muhammadhassaanjaved.com/webp-to-jpg/",
+    "icon": "image",
+    "category": "media",
+    "related": [
+      "webp-to-png",
+      "compress-image-to-kb",
+      "image-compressor"
     ]
   },
   {
