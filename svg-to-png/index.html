@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" data-world="light-table" data-opens="svg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG to PNG Converter - Any Size, Sharp, Transparent</title>
+    <!-- SEO-META-START -->
+    <meta name="description" content="Convert SVG to PNG at the size you need, up to 4096 pixels and beyond, with a transparent or colored background. Paste code or drop files. No upload.">
+    <meta name="theme-color" content="#c9cfd4">
+    <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/svg-to-png/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
+    <meta property="og:title" content="SVG to PNG Converter - Web Utility Tools by CRUSHER">
+    <meta property="og:description" content="Convert SVG to PNG at the size you need, up to 4096 pixels and beyond, with a transparent or colored background. Paste code or drop files. No upload.">
+    <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/svg-to-png/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SVG to PNG Converter - Web Utility Tools by CRUSHER">
+    <meta name="twitter:description" content="Convert SVG to PNG at the size you need, up to 4096 pixels and beyond, with a transparent or colored background. Paste code or drop files. No upload.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/svg-to-png/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the SVG to PNG Converter tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/svg-to-png/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the SVG to PNG Converter tool page"><!-- OG-IMAGE-END -->
+    <!-- SEO-META-END -->
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Public+Sans:wght@400;600;700&display=swap">
+    <style>
+    /* CONVERTER-CSS-START: the same on svg-to-png and webp-to-png (npm run build copies it) */
+    :root { --lit:#fbfdff; --edge:#e3eaf0; --metal:#c9cfd4; --ink:#1a1e23; --muted:#4a545e; --print:#b80f2a; --slip:#fff5d6; --line:#d9c48c; --card:#f5f1e8; --band:#475569; }
+    * { box-sizing:border-box; }
+    html { background:var(--edge); }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:'Public Sans', system-ui, sans-serif;
+      background:repeating-linear-gradient(180deg, rgba(150,178,200,.10) 0 1px, transparent 1px 150px), radial-gradient(1100px 760px at 60% 430px, #fff 0, var(--lit) 55%, transparent 100%) no-repeat, var(--edge); }
+    [hidden] { display:none !important; }
+    :focus-visible { outline:3px solid #0b57d0; outline-offset:2px; }
+
+    /* The aluminium rail along the top of the table. */
+    .rail { background:linear-gradient(180deg, #eef1f3 0, var(--metal) 46%, #b3bbc2 100%); border-bottom:1px solid #8c959d; box-shadow:0 1px 0 #fff inset, 0 5px 14px rgba(40,60,80,.22); }
+    .rail div { max-width:1180px; margin:0 auto; padding:20px 24px 18px; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 30px; }
+    h1 { margin:0; font-family:'Michroma', 'Eurostile Extended', 'Arial Black', sans-serif; font-weight:400; font-size:clamp(20px, 2.5vw, 31px); line-height:1.25; letter-spacing:-.01em; text-shadow:0 1px 0 rgba(255,255,255,.75); text-wrap:balance; }
+    .lede { margin:0; font-size:15.5px; line-height:1.5; color:#2b333b; }
+
+    main { max-width:1180px; margin:0 auto; padding:30px 24px 56px; }
+    .desk { display:grid; grid-template-columns:358px minmax(0,1fr); gap:40px; align-items:start; }
+
+    /* The lab's order slip. */
+    .slip { background:var(--slip); padding:18px 20px 20px; border-top:7px solid var(--print); box-shadow:0 1px 2px rgba(60,50,20,.35), 0 12px 24px -8px rgba(60,70,90,.35); }
+    .pick { display:block; width:100%; min-height:54px; padding:0 14px; border:0; border-radius:3px; background:var(--print); color:#fff; font:700 18px 'Public Sans', system-ui, sans-serif; cursor:pointer; }
+    .pick:hover { background:#8f0a1f; }
+    .slip .tip { margin:9px 0 0; font-size:14px; line-height:1.45; color:#4d4632; }
+    fieldset { margin:16px 0 0; padding:13px 0 0; border:0; border-top:1.5px solid var(--line); min-width:0; }
+    legend { float:left; width:100%; padding:0; margin:0 0 7px; font-weight:700; font-size:14.5px; color:var(--print); }
+    legend + * { clear:both; }
+    .ticks { display:flex; flex-wrap:wrap; align-items:center; gap:0 13px; }
+    #size .ticks { gap:0 14px; } #size .ticks label { min-width:93px; }
+    .ticks label { display:inline-flex; align-items:center; gap:6px; min-height:36px; font-size:15.5px; cursor:pointer; }
+    .ticks input[type="radio"] { width:18px; height:18px; margin:0; accent-color:var(--print); }
+    .ticks input[type="color"] { width:38px; height:32px; margin-left:-4px; padding:2px; border:1.5px solid #8a7a48; border-radius:3px; background:#fff; cursor:pointer; }
+    .wh { display:flex; align-items:end; gap:8px; margin-top:7px; }
+    .wh label { flex:1; font-size:13.5px; font-weight:600; min-width:0; }
+    .wh input { display:block; width:100%; margin-top:3px; min-height:42px; padding:0 9px; border:1.5px solid #8a7a48; border-radius:2px; background:#fffdf5; color:var(--ink); font:600 17px 'Public Sans', system-ui, sans-serif; }
+    .wh > span { padding-bottom:11px; font-size:15px; }
+    .code { margin-top:15px; border-top:1.5px solid var(--line); padding-top:5px; }
+    .code summary { cursor:pointer; padding:8px 0; font-weight:700; font-size:14.5px; color:var(--print); }
+    .code textarea { display:block; width:100%; min-height:104px; padding:8px 10px; border:1.5px solid #8a7a48; border-radius:2px; background:#fffdf5; color:var(--ink); font:13px/1.5 ui-monospace, Consolas, monospace; resize:vertical; }
+    .plain { min-height:42px; padding:0 14px; border:1.5px solid var(--ink); border-radius:3px; background:transparent; color:var(--ink); font:700 15px 'Public Sans', system-ui, sans-serif; cursor:pointer; }
+    .plain:hover { background:var(--ink); color:#fff; }
+    .code .plain { margin-top:8px; }
+
+    /* The slides on the glass. */
+    .tray { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; min-height:44px; margin-bottom:16px; }
+    .tray p { margin:0 auto 0 0; font-size:15.5px; font-weight:600; }
+    .tray p[data-bad] { color:var(--print); }
+    .slides { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(218px, 1fr)); gap:26px 24px; scroll-margin-top:12px; }
+    .slide { min-width:0; display:flex; flex-direction:column; }
+    @media (prefers-reduced-motion: no-preference) { .slide { animation:lay .32s cubic-bezier(.2,.8,.3,1) both; } @keyframes lay { from { opacity:0; transform:translateY(-14px) scale(1.03); } } }
+    .mount { position:relative; flex:1; background:var(--card); border-radius:7px; padding:9px 12px 11px; box-shadow:0 0 0 1px rgba(90,80,60,.28), 0 2px 3px rgba(50,60,75,.28), 0 16px 26px -10px rgba(50,70,95,.42); }
+    .mount header { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; margin:0 0 8px; padding:5px 9px; border-radius:3px; background:var(--band); color:#fff; font:400 11.5px 'Michroma', 'Eurostile Extended', 'Arial Black', sans-serif; }
+    .mount header i { font:600 12px 'Public Sans', sans-serif; } .mount header em { margin-left:auto; font:600 12.5px 'Public Sans', sans-serif; }
+    [data-from="SVG"] { --band:#a83a08; } [data-from="WEBP"] { --band:#0b5394; } [data-from="JPG"] { --band:#7a5200; } [data-from="AVIF"] { --band:#14683a; } [data-from="GIF"] { --band:#6b32b8; } [data-from="PNG"] { --band:#30363d; }
+    .gate { position:relative; aspect-ratio:4 / 3; border-radius:5px; box-shadow:inset 0 0 0 1px rgba(70,70,60,.45), inset 0 2px 7px rgba(50,60,70,.35); background:conic-gradient(#e6ecf1 25%, #fff 0 50%, #e6ecf1 0 75%, #fff 0) 0 0 / 18px 18px; }
+    .gate.dark, .dark .glass { background-image:conic-gradient(#2c333a 25%, #22282e 0 50%, #2c333a 0 75%, #22282e 0); }
+    .gate.solid, .solid .glass { background:#e9eff4; }
+    .gate img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+    .gate .wait { position:absolute; inset:1px; border-radius:4px; display:grid; place-items:center; padding:14px; text-align:center; font-size:14.5px; line-height:1.45; font-weight:600; background:rgba(251,253,255,.92); }
+    .name { margin:9px 2px 0; font-weight:700; font-size:14.5px; line-height:1.35; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .facts { margin:2px 2px 0; white-space:pre-line; font-size:13.5px; line-height:1.45; color:var(--muted); }
+    .note { margin:9px 2px 0; font-size:14px; line-height:1.45; }
+    .note:empty { display:none; }
+    .act { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .slides:not(.one) .get span { display:none; }
+    .act > * { min-height:44px; border-radius:3px; font:700 15px 'Public Sans', system-ui, sans-serif; cursor:pointer; }
+    .get { flex:1 0 auto; display:flex; align-items:center; justify-content:center; gap:.3em; padding:0 10px; background:var(--ink); color:#fff; text-decoration:none; text-align:center; }
+    .get:hover { background:#3b4550; } .get:not([href]) { opacity:.45; cursor:default; }
+    .act button { padding:0 12px; border:1.5px solid var(--ink); background:var(--lit); color:var(--ink); }
+    .act button:hover { background:var(--ink); color:#fff; }
+    .act button:disabled { opacity:.45; cursor:default; background:var(--lit); color:var(--ink); }
+    .act .out { width:44px; padding:0; }
+
+    /* One slide on its own is laid out large. */
+    .slides.one { grid-template-columns:minmax(0, 700px); }
+    .one .mount { padding:13px 18px 15px; } .one .mount header { font-size:13.5px; padding:7px 12px; margin-bottom:11px; }
+    .one .gate { aspect-ratio:auto; height:min(52vh, 430px); min-height:270px; }
+    .one .name { font-size:16px; } .one .facts { font-size:15px; }
+    .one .act { max-width:460px; }
+
+    /* The loupe: the finished PNG at four times the preview. */
+    .loupe { position:absolute; z-index:2; width:158px; height:158px; margin:-79px 0 0 -79px; border-radius:50%; background:#15181b; box-shadow:0 0 0 1px #000, 0 2px 0 1px rgba(255,255,255,.18) inset, 0 12px 22px rgba(20,30,45,.45); pointer-events:none; }
+    .glass { position:absolute; inset:11px; border-radius:50%; overflow:hidden; background:conic-gradient(#e6ecf1 25%, #fff 0 50%, #e6ecf1 0 75%, #fff 0) 0 0 / 18px 18px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.5); }
+    .glass b { position:absolute; inset:0; background-repeat:no-repeat; }
+    .loupe::after { content:'4\00d7'; position:absolute; left:50%; bottom:-1px; transform:translateX(-50%); padding:1px 8px 2px; border-radius:9px; background:#15181b; color:#fff; font:600 12px 'Public Sans', sans-serif; }
+
+    /* Drop anywhere. */
+    body.over::after { content:'Drop to put them on the table'; position:fixed; inset:12px; z-index:9; display:grid; place-items:center; border:4px dashed var(--print); border-radius:12px; background:rgba(255,255,255,.88); font:700 26px 'Public Sans', sans-serif; color:var(--print); text-align:center; }
+
+    .talk { margin-top:56px; padding-top:30px; border-top:2px solid #b9c3cb; display:grid; grid-template-columns:1fr 1fr; gap:14px 52px; }
+    h2 { margin:0; font-family:'Michroma', 'Eurostile Extended', 'Arial Black', sans-serif; font-weight:400; font-size:19px; line-height:1.4; text-wrap:balance; }
+    .talk p { margin:10px 0 0; font-size:16px; line-height:1.65; }
+    .talk a, .foot a { color:#0b4a8f; }
+    .sizes { width:100%; margin-top:12px; border-collapse:collapse; font-size:15.5px; line-height:1.45; }
+    .sizes td, .sizes th { padding:9px 10px 9px 0; border-top:1px solid #b9c3cb; text-align:left; vertical-align:top; font-weight:400; } .sizes td:last-child { font-weight:700; padding-right:0; }
+    .faq { grid-column:1 / -1; margin-top:16px; border-top:1px solid #b9c3cb; }
+    .faq details { border-bottom:1px solid #b9c3cb; }
+    .faq summary { cursor:pointer; padding:13px 0; font-weight:700; font-size:16px; }
+    .faq details p { margin:0 0 15px; max-width:74ch; }
+    .foot { margin-top:26px; font-size:13.5px; line-height:1.6; color:var(--muted); display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 22px; }
+    .foot a { padding:3px 0; }
+    .tool-feedback { margin-top:18px; font-size:14px; }
+    .tool-feedback summary { min-height:30px; }
+    .tool-feedback summary::before { color:var(--print); }
+    @media (forced-colors: active) { .slide, .slip, .mount { border:1px solid; } .get, .pick { border:1px solid; } .loupe { display:none; } }
+    @media (max-width: 860px) {
+      .rail div { padding:12px 14px 11px; } .lede { font-size:14.5px; line-height:1.4; }
+      main { padding:14px 12px 40px; }
+      .desk { grid-template-columns:minmax(0,1fr); gap:18px; }
+      .slip { padding:12px 14px 13px; } .drop { display:none; }
+      fieldset { margin-top:10px; padding-top:9px; } legend { margin-bottom:2px; }
+      .ticks { gap:0 14px; }
+      .code { margin-top:9px; padding-top:1px; }
+      .slides { grid-template-columns:repeat(auto-fill, minmax(158px, 1fr)); gap:18px 12px; }
+      .mount { padding:7px 8px 9px; } .mount header { font-size:10px; padding:4px 7px; } .mount header em { font-size:11.5px; }
+      .slides:not(.one) .act { flex-wrap:wrap; } .slides:not(.one) .get { flex-basis:100%; } .slides:not(.one) .copy { flex:1; }
+      .slides.one { grid-template-columns:minmax(0,1fr); } .one .gate { height:250px; min-height:0; } .one .mount { padding:9px 11px 11px; }
+      .loupe { width:120px; height:120px; margin:-60px 0 0 -60px; } .glass { inset:9px; }
+      .talk { margin-top:34px; grid-template-columns:minmax(0,1fr); gap:26px; }
+      .faq { margin-top:0; }
+      .foot a { padding:8px 0; }
+    }
+    .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
+    .tool-feedback summary::-webkit-details-marker { display:none; }
+    .tool-feedback summary::before { content:'+'; font-weight:700; }
+    .tool-feedback[open] summary::before { content:'\2212'; }
+    .tool-feedback form { display:grid; gap:10px; margin-top:12px; max-width:520px; }
+    .tool-feedback label { display:grid; gap:4px; font-size:12px; }
+    .tool-feedback textarea, .tool-feedback input[type="email"] { font:14px/1.5 inherit; padding:9px 11px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback button { justify-self:start; padding:8px 16px; font:600 13px inherit; cursor:pointer; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback-honey { position:absolute; left:-9999px; top:-9999px; opacity:0; pointer-events:none; }
+    #tool-feedback-status { margin:0; min-height:1.2em; font-size:13px; }
+    #tool-feedback-status[data-kind="error"] { color:var(--print); }
+    /* CONVERTER-CSS-END */
+    </style>
+<!-- JSONLD-START (generated by scripts/apply-jsonld.mjs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tools.muhammadhassaanjaved.com/svg-to-png/#app",
+      "name": "SVG to PNG Converter",
+      "url": "https://tools.muhammadhassaanjaved.com/svg-to-png/",
+      "description": "Turn SVG files or SVG code into sharp PNGs at the size you type, laid out as slides on a light table with a loupe to check the edges.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://tools.muhammadhassaanjaved.com/#website"
+      },
+      "screenshot": "https://tools.muhammadhassaanjaved.com/svg-to-png/og.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web Utility Tools",
+          "item": "https://tools.muhammadhassaanjaved.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SVG to PNG Converter",
+          "item": "https://tools.muhammadhassaanjaved.com/svg-to-png/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tools.muhammadhassaanjaved.com/svg-to-png/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the PNG keep a transparent background?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Everything the SVG leaves empty stays transparent, and the line under the picture says so. If the drawing has its own background shape, that shape is kept. To fill the empty parts, choose White or Color. That also leaves out the alpha channel, which the App Store does not accept in icons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert SVG code instead of a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open \"Paste SVG code\" and paste everything from <svg to </svg>. You can also press Ctrl+V (Cmd+V on a Mac) anywhere on the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the text look different?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An SVG often names a font without carrying it. If that font is not on your device, the browser uses another one. In your drawing program, turn the text into outlines (also called paths) and save the SVG again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is part of my picture missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some SVG files link to a photo or a style sheet kept somewhere else, and browsers do not load those inside a picture. Embed them in the SVG when you save it. The page tells you when it finds such a link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to an animated SVG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get a still picture. It shows the first moment, or the end of the animation where that shows more, as in a logo that fades in. The slide says which one it is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How large can the PNG be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on the browser. Many computers manage 16,384 pixels a side, and iPhones and iPads stop much earlier. If a size is too large, the slide says so."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my files uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The PNG is made by your own browser, and the files stay on your device."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- JSONLD-END -->
+</head>
+<body>
+
+    <header class="rail"><div>
+      <h1>SVG to PNG Converter</h1>
+      <p class="lede">Pick the size in pixels. The shapes are drawn again at that size, so the PNG is sharp.</p>
+    </div></header>
+    <main>
+      <div class="desk">
+        <form class="slip" id="slip" autocomplete="off">
+          <button type="button" class="pick" id="pick">Choose SVG files</button>
+          <input type="file" id="file" multiple hidden accept=".svg,image/svg+xml,image/*">
+          <p class="tip drop">Or drop them on this page. Pasting a file or SVG code works too.</p>
+          <noscript><p class="tip"><b>This page needs JavaScript to make your PNG.</b></p></noscript>
+          <fieldset id="size"><legend>Size of the PNG</legend>
+            <div class="ticks">
+              <label><input type="radio" name="size" value="orig">Original</label>
+              <label><input type="radio" name="size" value="512">512</label>
+              <label><input type="radio" name="size" value="1024">1024</label>
+              <label><input type="radio" name="size" value="2048" checked>2048</label>
+              <label><input type="radio" name="size" value="4096">4096</label>
+            </div>
+            <div class="wh"><label for="w">Width<input type="number" id="w" min="1" max="16384" inputmode="numeric"></label><span aria-hidden="true">&times;</span><label for="h">Height<input type="number" id="h" min="1" max="16384" inputmode="numeric"></label><span>px</span></div>
+          </fieldset>
+          <fieldset><legend>Background</legend>
+            <div class="ticks">
+              <label><input type="radio" name="bg" value="none" checked>Transparent</label>
+              <label><input type="radio" name="bg" value="white">White</label>
+              <label><input type="radio" name="bg" value="color">Color</label>
+              <input type="color" id="bgc" value="#ffd84d" aria-label="Background color">
+            </div>
+          </fieldset>
+          <details class="code" data-control><summary>Paste SVG code</summary>
+            <textarea id="code" spellcheck="false" autocomplete="off" aria-label="SVG code" aria-describedby="codenote" placeholder="&lt;svg ...&gt;"></textarea>
+            <p id="codenote" class="tip" role="status"></p>
+            <button type="button" class="plain" id="addcode">Put it on the table</button>
+          </details>
+        </form>
+        <section aria-label="Your pictures">
+          <div class="tray" id="tray">
+            <p id="said" role="status"></p>
+            <button type="button" class="plain" id="zip" hidden>Download all (ZIP)</button>
+            <button type="button" class="plain" id="clear" hidden>Clear the table</button>
+          </div>
+          <ul class="slides one" id="slides" data-sample="This is a sample. Try the sizes on it."></ul>
+        </section>
+      </div>
+
+      <section class="talk">
+        <div>
+          <h2>From shapes to pixels</h2>
+          <p>An SVG is a list of shapes, so it has no fixed size. A PNG is a grid of pixels, so its size is set once, when you make it. Pick the size here and the shapes are drawn again at that size. A PNG that is enlarged afterwards turns blurry.</p>
+          <p>The ready-made sizes set the longest side. To hit an exact width or height, type it, and the other side follows. The loupe shows the finished PNG at four times the preview, so you can see whether it is sharp enough. Move it with the mouse, or tap the picture.</p>
+          <p>Other pictures work here too: drop a JPG or AVIF and it becomes a PNG at its own size. For WebP files there is a <a href="https://tools.muhammadhassaanjaved.com/webp-to-png/">WebP to PNG</a> page.</p>
+        </div>
+        <div>
+          <h2>Which size to pick</h2>
+          <table class="sizes">
+            <tr><th scope="row">App Store icon. It cannot be transparent, so choose a background.</th><td>1024 &times; 1024</td></tr>
+            <tr><th scope="row">Google Play icon</th><td>512 &times; 512</td></tr>
+            <tr><th scope="row">Logo on a website, for sharp screens</th><td>twice the width it is shown at</td></tr>
+            <tr><th scope="row">Print</th><td>300 pixels for each inch</td></tr>
+          </table>
+        </div>
+        <div class="faq">
+          <details><summary>Does the PNG keep a transparent background?</summary><p>Yes. Everything the SVG leaves empty stays transparent, and the line under the picture says so. If the drawing has its own background shape, that shape is kept. To fill the empty parts, choose White or Color. That also leaves out the alpha channel, which the App Store does not accept in icons.</p></details>
+          <details><summary>Can I convert SVG code instead of a file?</summary><p>Yes. Open "Paste SVG code" and paste everything from &lt;svg to &lt;/svg&gt;. You can also press Ctrl+V (Cmd+V on a Mac) anywhere on the page.</p></details>
+          <details><summary>Why does the text look different?</summary><p>An SVG often names a font without carrying it. If that font is not on your device, the browser uses another one. In your drawing program, turn the text into outlines (also called paths) and save the SVG again.</p></details>
+          <details><summary>Why is part of my picture missing?</summary><p>Some SVG files link to a photo or a style sheet kept somewhere else, and browsers do not load those inside a picture. Embed them in the SVG when you save it. The page tells you when it finds such a link.</p></details>
+          <details><summary>What happens to an animated SVG?</summary><p>You get a still picture. It shows the first moment, or the end of the animation where that shows more, as in a logo that fades in. The slide says which one it is.</p></details>
+          <details><summary>How large can the PNG be?</summary><p>That depends on the browser. Many computers manage 16,384 pixels a side, and iPhones and iPads stop much earlier. If a size is too large, the slide says so.</p></details>
+          <details><summary>Are my files uploaded?</summary><p>No. The PNG is made by your own browser, and the files stay on your device.</p></details>
+        </div>
+      </section>
+      <div class="foot"><span>Set in Michroma and Public Sans.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/webp-to-png/">WebP to PNG Converter</a><a href="https://tools.muhammadhassaanjaved.com/transparent-png-generator/">Transparent PNG Generator</a><a href="https://tools.muhammadhassaanjaved.com/image-compressor/">Image Compressor</a></div><!-- RELATED-TOOLS-END -->
+      <details class="tool-feedback ">
+      <summary>Suggest an improvement</summary>
+      <form id="tool-feedback-form" novalidate>
+        <label><span>What could be better?</span><textarea name="improvement" rows="3" required maxlength="2000" placeholder="Tell me what is missing or what could work better"></textarea></label>
+        <label><span>Your email (optional, only if you want a reply)</span><input type="email" name="replyto" maxlength="200" placeholder="your@email.com"></label>
+        <input type="text" name="botcheck" class="tool-feedback-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send</button>
+        <p id="tool-feedback-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    </main>
+    <script>
+    /* CONVERTER-JS-START: the same on svg-to-png and webp-to-png (npm run build copies it) */
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg', MAX_FILES = 100;
+    const list = $('slides'), said = $('said'), wide = $('w'), high = $('h');
+    const items = [];
+    let size = { by: 'long', px: 2048 }, busy = false, reading = 0, showingSample = false;
+    const mark = () => list.setAttribute('aria-busy', String(busy || reading > 0));
+
+    // ---- Reading a file ----
+    // The first bytes say what a file is. The name may not: many "jpg" files saved from the web are WebP inside.
+    const MIME = { WEBP: 'image/webp', PNG: 'image/png', JPG: 'image/jpeg', GIF: 'image/gif', BMP: 'image/bmp', AVIF: 'image/avif', HEIC: 'image/heic', ICO: 'image/x-icon', TIFF: 'image/tiff' };
+    const kindOf = async file => {
+      const b = new Uint8Array(await file.slice(0, 4096).arrayBuffer()), s = String.fromCharCode(...b), ext = (/\.([a-z0-9]{2,5})$/i.exec(file.name || '') || [])[1] || '';
+      if (s.startsWith('RIFF') && s.slice(8, 12) === 'WEBP') return { kind: 'WEBP', moving: s.slice(12, 16) === 'VP8X' && (b[20] & 2) > 0 };
+      if (s.startsWith('\x89PNG')) return { kind: 'PNG', moving: s.includes('acTL') };
+      if (b[0] === 0xFF && b[1] === 0xD8) return { kind: 'JPG' };
+      if (s.startsWith('GIF8')) { const g = new Uint8Array(await file.slice(0, 4e6).arrayBuffer()); let n = 0; for (let i = 0; i < g.length - 2 && n < 2; i++) if (g[i] === 0x21 && g[i + 1] === 0xF9 && g[i + 2] === 4) n++; return { kind: 'GIF', moving: n > 1 }; }
+      if (s.slice(4, 8) === 'ftyp') return { moving: s.slice(8, 12) === 'avis', kind: /avi[fs]/.test(s.slice(0, 64)) ? 'AVIF' : /hei|hev|mif1/.test(s.slice(0, 64)) ? 'HEIC' : ext.toUpperCase() || 'FILE' };
+      if (s.startsWith('BM')) return { kind: 'BMP' };
+      if (s.startsWith('\0\0\x01\0')) return { kind: 'ICO' };
+      if (/^(II\*\0|MM\0\*)/.test(s)) return { kind: 'TIFF' };
+      if (b[0] === 0x1F && b[1] === 0x8B) return { kind: 'GZ' };
+      if (/^\s*</.test(s.replace(/[\0\xEF\xBB\xBF\xFE\xFF]/g, '')) || file.type === 'image/svg+xml' || /^svg$/i.test(ext)) return { kind: 'SVG' };
+      return { kind: ext.toUpperCase() || 'FILE' };
+    };
+
+    const UNIT = { '': 1, px: 1, pt: 4 / 3, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6, em: 16, rem: 16, ex: 8 };
+    const length = v => { const m = /^\s*\+?(\d*\.?\d+(?:e[-+]?\d+)?)\s*([a-z]*)\s*$/i.exec(v || ''), u = m && UNIT[m[2].toLowerCase()]; return u ? parseFloat(m[1]) * u : 0; };
+    // Older drawing programs save in other encodings, named by the first two bytes or by the XML line.
+    const textOf = async file => {
+      const b = new Uint8Array(await file.arrayBuffer()), named = /^[^<]{0,3}<\?xml[^>]*\sencoding\s*=\s*["']([\w.:-]+)/i.exec(String.fromCharCode(...b.slice(0, 200)));
+      const label = b[0] === 0xFF && b[1] === 0xFE ? 'utf-16le' : b[0] === 0xFE && b[1] === 0xFF ? 'utf-16be' : named && !/^utf-?16/i.test(named[1]) ? named[1] : 'utf-8';
+      try { return new TextDecoder(label).decode(b); } catch (e) { return new TextDecoder().decode(b); }
+    };
+    const SVG_TAG = /<(?:\w+:)?svg[\s>]/i, FAR = /url\((?!\s*['"]?\s*(?:#|data:))/i;
+    const link = e => e.getAttribute('href') || e.getAttributeNS('http://www.w3.org/1999/xlink', 'href') || '';
+    const parse = xml => { const d = new DOMParser().parseFromString(xml, 'image/svg+xml'), r = d.documentElement; return r.localName === 'svg' && r.namespaceURI === NS && !d.querySelector('parsererror') ? r : null; };
+    const isStep = e => /^(animate|animateColor|animateMotion|animateTransform|set)$/.test(e.localName), FRAMES = /@(-webkit-)?keyframes/i;
+    // An animation is moved by its start times only, so the browser itself works out how each moment looks.
+    const at = (a, n) => (a.getAttribute(n) || '').trim();
+    const secs = t => { const m = /^([+-]?[\d.]+)(ms|s|min|h)?$/.exec(t.replace(/\s+/g, '')); return m ? m[1] * ({ ms: .001, min: 60, h: 3600 }[m[2]] || 1) : NaN; };
+    // When a step starts, in seconds. "a.end" means after the step called a. A step that waits for a click has no start.
+    const startOf = (a, all, deep = 0) => {
+      const t = at(a, 'begin').split(';')[0].trim(), n = t ? secs(t) : 0, m = /^([\w-]+)\.(begin|end)\s*([+-].*)?$/.exec(t), b = m && deep < 20 && all.find(e => e.id === m[1]);
+      return b ? startOf(b, all, deep + 1) + (m[2] === 'end' ? (secs(at(b, 'dur')) || 0) * (parseFloat(at(b, 'repeatCount')) || 1) : 0) + (m[3] ? secs(m[3]) || 0 : 0) : n;
+    };
+    const copyOf = (root, delay) => {
+      const r = root.cloneNode(true), all = [...r.querySelectorAll('*')], sheet = all.filter(e => e.localName === 'style' && FRAMES.test(e.textContent)).pop();
+      if (sheet) sheet.textContent += ' *,::before,::after{animation-delay:-' + delay + 's!important}';
+      return { r, steps: all.filter(isStep).map(a => [startOf(a, all), a]).filter(([t]) => !isNaN(t)) };
+    };
+    const during = (root, ago) => { const { r, steps } = copyOf(root, ago); steps.forEach(([t, a]) => a.setAttribute('begin', (t - ago).toFixed(3) + 's')); return r; };
+    // A step that keeps its last value ends just as the drawing opens, the later ones last, because the last one to start wins. A step that does not keep it is long over. Loops go on as they are.
+    const atEnd = root => {
+      const { r, steps } = copyOf(root, 75600);
+      steps.filter(([, a]) => (at(a, 'dur') || a.localName === 'set') && at(a, 'repeatCount') !== 'indefinite' && at(a, 'repeatDur') !== 'indefinite' && !/;.*\.(begin|end)/.test(at(a, 'begin'))).sort((a, b) => a[0] - b[0]).forEach(([, a], n) => {
+        const stays = at(a, 'fill') === 'freeze' || (a.localName === 'set' && isNaN(secs(at(a, 'dur'))));
+        ['repeatCount', 'repeatDur', 'end', 'min', 'max'].forEach(k => a.removeAttribute(k)); a.setAttribute('dur', '1000s'); a.setAttribute('begin', (stays ? -1000 + (n + 1) / 100 : -2000).toFixed(2) + 's');
+      });
+      return r;
+    };
+    // Finds the drawing in the text and works out its own size. The SVG is only ever shown as a picture, never put into this page, so scripts inside it do not run.
+    const readSvg = text => {
+      const xml = text.replace(/^\uFEFF/, '').trim();
+      const root = parse(xml) || parse(xml.replace(/<svg(?=[\s>])/i, '<svg xmlns="' + NS + '"')) || new DOMParser().parseFromString(xml, 'text/html').querySelector('svg');
+      if (!root) return null;
+      if (root.getAttribute('xmlns') && root.getAttribute('xmlns') !== NS) root.removeAttribute('xmlns');
+      const box = (root.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number), ok = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0;
+      let w = length(root.style.width) || length(root.getAttribute('width')), h = length(root.style.height) || length(root.getAttribute('height'));
+      const notes = [];
+      if (!w && !h) { [w, h] = ok ? [box[2], box[3]] : [300, 150]; if (!ok) notes.push('This SVG does not say how large it is, so part of it may be cut off.'); }
+      else if (!w) w = ok ? h * box[2] / box[3] : 300;
+      else if (!h) h = ok ? w * box[3] / box[2] : 150;
+      if (!ok) root.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      if (!ok || Math.abs(box[2] / box[3] / (w / h) - 1) < .002) root.setAttribute('preserveAspectRatio', 'none'); // no hairline at the edge when a side is rounded
+      const all = [...root.querySelectorAll('*')], sheets = all.filter(e => e.localName === 'style');
+      // Colors for a dark screen are switched off, so the PNG is the same on every device.
+      sheets.forEach(e => { const c = e.textContent.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, '(max-width:0px)').replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, '(min-width:0px)'); if (c !== e.textContent) e.textContent = c; });
+      const css = sheets.map(e => e.textContent).join(' ').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@namespace[^;]*;/gi, '');
+      if (/<\?xml-stylesheet/i.test(xml) || /@import/i.test(css) || FAR.test(css) || all.some(e => (/^(image|use|feImage)$/.test(e.localName) && link(e) && !/^\s*(data:|#)/i.test(link(e))) || [...e.attributes].some(a => FAR.test(a.value)))) notes.push('This SVG links to a picture, font or style sheet outside the file. Browsers do not load those here, so that part is missing.');
+      if (all.some(e => e.localName === 'text' && e.textContent.trim()) && !/@font-face[^}]*data:/i.test(css)) notes.push('Text is drawn with the fonts on this device. If a letter looks wrong, turn the text into outlines in your drawing program first.');
+      const moves = all.some(isStep) || FRAMES.test(css);
+      return { root, w, h, notes, moves, web: all.some(e => e.localName === 'foreignObject') };
+    };
+
+    // ---- Making the PNG ----
+    const target = s => {
+      if (size.by === 'orig') return [s.w, s.h];
+      const k = size.px / (size.by === 'w' ? s.w : size.by === 'h' ? s.h : Math.max(s.w, s.h));
+      return [s.w * k, s.h * k];
+    };
+    const whole = pair => pair.map(n => Math.max(1, Math.round(n)));
+    const ground = () => { const v = document.querySelector('input[name="bg"]:checked').value; return v === 'white' ? '#ffffff' : v === 'color' ? $('bgc').value : ''; };
+    // What a slide should be right now. One plan is used from start to end, so a change halfway cannot mix two settings.
+    const planOf = it => { const bg = ground(), [w, h] = it.svg ? whole(target(it.svg)) : [0, 0]; return { bg, w, h, key: [bg, w, h].join('|') }; };
+    const stale = it => it.key !== planOf(it).key;
+    const open = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = no; i.src = src; });
+    const fail = m => Object.assign(new Error(m), { plain: true });
+    const TOO_BIG = 'Too large for this browser. Pick a smaller size.';
+
+    const picture = async (it, w, h, root) => {
+      if (!it.svg) { const u = URL.createObjectURL(MIME[it.kind] ? new Blob([it.file], { type: MIME[it.kind] }) : it.file); try { return await open(u); } catch (e) { throw fail(it.kind === 'HEIC' ? 'This browser cannot open HEIC photos. Safari can.' : 'This browser cannot open this file as a picture.'); } finally { setTimeout(() => URL.revokeObjectURL(u), 60000); } }
+      const r = root || it.svg.root;
+      // The drawing is asked for at its final size, so the browser draws the shapes again instead of stretching a small picture.
+      r.setAttribute('width', w); r.setAttribute('height', h); r.style.setProperty('width', w + 'px', 'important'); r.style.setProperty('height', h + 'px', 'important');
+      const text = new XMLSerializer().serializeToString(r), u = it.svg.web ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text) : URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+      try { const i = await open(u); if (i.decode) await i.decode().catch(() => {}); if (/<image/i.test(text)) await new Promise(f => setTimeout(f, 120)); return i; }
+      catch (e) { throw fail('This SVG has a mistake in it, so the browser cannot draw it.'); }
+      finally { setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    };
+    const shrink = (from, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(from, 0, 0, w, h); return c; };
+    const LOCKED = 'This SVG holds web page content, which this browser will not save as a picture.';
+    const png = c => new Promise((yes, no) => { try { c.toBlob(yes, 'image/png'); } catch (e) { no(fail(LOCKED)); } });
+
+    // How much there is to see: the sum of all differences between neighboring dots of a small copy.
+    const detail = img => {
+      const n = 128, d = shrink(img, n, n).getContext('2d').getImageData(0, 0, n, n).data, v = (x, y, k) => { const i = (y * n + x) * 4; return x < 0 || y < 0 || x >= n || y >= n ? 0 : k > 2 ? d[i + 3] : d[i + k] * d[i + 3] / 255; }; let sum = 0;
+      for (let y = 0; y <= n; y++) for (let x = 0; x <= n; x++) for (let k = 0; k < 4; k++) { const q = v(x, y, k); sum += Math.abs(q - v(x - 1, y, k)) + Math.abs(q - v(x, y - 1, k)); }
+      return sum;
+    };
+    // A drawing that moves often hides a part of itself at first, or all of it. The end of the animation is taken when it shows clearly more, and a moment in between when both are blank.
+    const pickMoment = async it => {
+      const s = it.svg, k = 256 / Math.max(s.w, s.h), seen = async root => { try { return detail(await picture(it, Math.max(1, s.w * k), Math.max(1, s.h * k), root)); } catch (e) { return 0; } };
+      const first = await seen(s.root), end = atEnd(s.root), last = await seen(end); let what = 'its first moment';
+      if (last > first * 1.05) { s.root = end; what = 'the end of the animation'; }
+      else if (!first) { let most = 0, best; for (const t of [.35, .8, 1.55, 3.1]) { const r = during(s.root, t), n = await seen(r); if (n > most) { most = n; best = r; } } if (best) { s.root = best; what = 'one moment of it'; } }
+      s.notes.push('This drawing moves. The PNG shows ' + what + '.');
+    };
+
+    const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+    const crc = data => { let c = -1; for (let i = 0; i < data.length; i++) c = CRC[(c ^ data[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
+    const ROOM = 7e7; // pixels: past this a picture is not read back whole
+    const hasAlpha = async blob => new Uint8Array(await blob.slice(25, 26).arrayBuffer())[0] === 6;
+    // With a background the PNG should have no alpha channel, because the App Store refuses icons that have one. Chrome leaves it out by itself, Firefox and Safari do not, so there the file is written here.
+    const opaque = async (c, blob) => {
+      const w = c.width, h = c.height, n = w * 3;
+      if (!(await hasAlpha(blob)) || typeof CompressionStream === 'undefined' || w * h > ROOM) return blob;
+      const x = c.getContext('2d'), z = new CompressionStream('deflate'), packed = new Response(z.readable).arrayBuffer(), to = z.writable.getWriter(); let up = new Uint8Array(n);
+      for (let y = 0; y < h; y += 256) {
+        const rows = Math.min(256, h - y), d = x.getImageData(0, y, w, rows).data, b = new Uint8Array((n + 1) * rows); let p = 0, j = 0;
+        for (let r = 0; r < rows; r++) {
+          const line = new Uint8Array(n); for (let i = 0; i < n; i += 3, j += 4) { line[i] = d[j]; line[i + 1] = d[j + 1]; line[i + 2] = d[j + 2]; }
+          b[p++] = 4; // each byte is stored as its distance from the best of its three neighbors (the Paeth filter of the PNG standard)
+          for (let i = 0; i < n; i++) { const a = i < 3 ? 0 : line[i - 3], u = up[i], q = i < 3 ? 0 : up[i - 3], pa = Math.abs(u - q), pb = Math.abs(a - q), pc = Math.abs(a + u - 2 * q); b[p++] = line[i] - (pa <= pb && pa <= pc ? a : pb <= pc ? u : q); }
+          up = line;
+        }
+        await to.write(b);
+      }
+      to.close();
+      const chunk = (name, data) => { const b = new Uint8Array(12 + data.length), v = new DataView(b.buffer); v.setUint32(0, data.length); for (let i = 0; i < 4; i++) b[4 + i] = name.charCodeAt(i); b.set(data, 8); v.setUint32(8 + data.length, crc(b.subarray(4, 8 + data.length))); return b; };
+      const head = new Uint8Array(13), v = new DataView(head.buffer); v.setUint32(0, w); v.setUint32(4, h); head[8] = 8; head[9] = 2;
+      return new Blob([Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), chunk('IHDR', head), chunk('IDAT', new Uint8Array(await packed)), chunk('IEND', new Uint8Array(0))], { type: 'image/png' });
+    };
+    // Looks at every pixel, so even one small clear corner counts.
+    const hasClear = c => { const x = c.getContext('2d'); for (let y = 0; y < c.height; y += 512) { const d = x.getImageData(0, y, c.width, Math.min(512, c.height - y)).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; } return false; };
+
+    const make = async (it, plan) => {
+      if (it.svg && it.svg.moves && !it.svg.chosen) { it.svg.chosen = true; await pickMoment(it); }
+      const bg = plan.bg, img = await picture(it, plan.w, plan.h), [w, h] = it.svg ? [plan.w, plan.h] : [img.naturalWidth, img.naturalHeight];
+      if (!w || !h) throw fail('This browser cannot open this file as a picture.');
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { alpha: !bg });
+      // A canvas past the browser's limit stays empty without an error, so one white dot is drawn and read back first.
+      try { x.fillStyle = '#fff'; x.fillRect(w - 1, h - 1, 1, 1); if (!x.getImageData(w - 1, h - 1, 1, 1).data[0]) throw 0; x.clearRect(0, 0, w, h); } catch (e) { throw fail(TOO_BIG); }
+      if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+      x.drawImage(img, 0, 0, w, h);
+      // A small copy tells whether the drawing is empty, and whether it is so light that it needs a dark ground to be seen.
+      let d; try { d = shrink(bg ? img : c, 64, 64).getContext('2d').getImageData(0, 0, 64, 64).data; } catch (e) { throw fail(LOCKED); } let clear = 0, lum = 0, solid = 0;
+      for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; if (a < .98) clear++; lum += a * (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114); solid += a; }
+      let blob = await png(c); if (!blob) throw fail(TOO_BIG); if (bg) blob = await opaque(c, blob);
+      const seeThrough = !bg && !/^(JPG|BMP)$/.test(it.kind) && (clear > 0 || w * h <= ROOM && hasClear(c));
+      // Browsers cannot show the very largest PNGs, and a full tray of large ones eats memory, so those slides show a smaller copy.
+      const copy = side => { const k = side / Math.max(w, h); return png(shrink(c, Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)))); };
+      const view = w * h > 1.7e7 ? await copy(3600) : null, thumb = w * h > 1.1e6 && items.length > 1 ? await copy(640) : null;
+      c.width = c.height = 0;
+      return { blob, w, h, view, thumb, alpha: !!bg && await hasAlpha(blob), clear: seeThrough, empty: !solid, dark: seeThrough && solid > 0 && lum / solid > 205 };
+    };
+
+    // ---- The slides ----
+    const kb = n => n < 1024 ? n + ' bytes' : n < 1048576 ? Math.round(n / 1024).toLocaleString('en-US') + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+    const outName = it => (it.name.replace(/\.[^.]+$/, '') || 'picture') + '.png';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const forget = it => { [it.url, it.viewUrl, it.thumbUrl].forEach(u => u && URL.revokeObjectURL(u)); it.url = it.viewUrl = it.thumbUrl = ''; };
+    const current = it => !it.making && !stale(it);
+    const fresh = it => current(it) ? Promise.resolve() : new Promise(f => it.after.push(f));
+    const build = it => {
+      const li = it.li = el('li', 'slide'), mount = el('div', 'mount'), head = el('header'), act = el('div', 'act');
+      li.dataset.from = it.kind;
+      head.append(el('b', '', it.kind === 'WEBP' ? 'WebP' : it.kind), el('i', '', 'to'), el('b', '', 'PNG')); if (it.sample) head.append(el('em', '', 'Sample'));
+      it.gate = el('div', 'gate'); it.wait = el('div', 'wait', 'Developing...'); it.gate.append(it.wait);
+      it.facts = el('p', 'facts'); it.note = el('p', 'note');
+      mount.append(head, it.gate, el('p', 'name', it.name), it.facts);
+      it.get = el('a', 'get', 'Download'); it.get.append(el('span', '', 'PNG')); it.copy = el('button', 'copy', 'Copy'); it.copy.type = 'button';
+      it.get.setAttribute('aria-label', 'Download PNG, ' + outName(it)); it.copy.setAttribute('aria-label', 'Copy ' + outName(it));
+      // Pressed while the slide is still being made: the finished one is saved, not the old one.
+      it.get.addEventListener('click', async e => { if (current(it)) return; e.preventDefault(); if (it.asked) return; it.asked = true; await fresh(it); it.asked = false; if (!it.error) it.get.click(); });
+      const out = el('button', 'out', '\u2715'); out.type = 'button'; out.setAttribute('aria-label', 'Remove ' + it.name);
+      out.addEventListener('click', () => { const i = items.indexOf(it), next = items[i + 1] || items[i - 1]; items.splice(i, 1); forget(it); if (loupe.parentNode === it.gate) loupe.remove(); li.remove(); laid(); tell(); (next ? next.li.querySelector('.out') : $('pick')).focus(); });
+      it.copy.addEventListener('click', async () => {
+        clearTimeout(it.t); let ok = true;
+        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': current(it) ? it.blob : fresh(it).then(() => it.blob || Promise.reject()) })]); } catch (e) { ok = false; }
+        it.copy.textContent = ok ? 'Copied' : 'Blocked'; said.textContent = ok ? outName(it) + ' copied.' : it.error || 'This browser did not allow copying. Use Download.';
+        it.t = setTimeout(() => { it.copy.textContent = 'Copy'; tell(); }, 2600);
+      });
+      act.append(it.get, it.copy, out); li.append(mount, act, it.note); list.append(li);
+      it.gate.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
+      it.gate.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
+      it.gate.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && items.length > 1) loupe.remove(); });
+    };
+    const paint = it => {
+      const bad = it.error; it.wait.hidden = !bad; if (bad) it.wait.textContent = bad;
+      it.gate.querySelector('img')?.remove();
+      if (bad) { it.get.removeAttribute('href'); it.copy.disabled = true; it.facts.textContent = kb(it.file.size); it.note.textContent = ''; return; }
+      const img = new Image(); img.alt = 'Preview of ' + outName(it); img.decoding = 'async'; img.src = it.thumbUrl || it.viewUrl || it.url; it.gate.prepend(img);
+      it.gate.classList.toggle('dark', it.out.dark); it.gate.classList.toggle('solid', !it.out.clear); // the checks stand for transparency only
+      it.get.href = it.url; it.get.download = outName(it); it.copy.disabled = false;
+      it.facts.textContent = it.out.w + ' \u00d7 ' + it.out.h + ' px' + (it.out.clear ? ', transparent' : '') + '\n' + kb(it.blob.size) + (it.svg ? '' : ', was ' + kb(it.file.size));
+      it.note.textContent = [...(it.svg ? it.svg.notes : []), it.moving ? 'This picture moves. The PNG holds its first frame.' : '', it.out.empty ? 'The PNG is empty. This browser drew nothing from the file.' : '', it.out.alpha ? 'At this size the PNG keeps an alpha channel, although nothing in it is transparent.' : ''].filter(Boolean).join(' ');
+    };
+
+    // ---- The loupe ----
+    const loupe = el('div', 'loupe'), glass = el('div', 'glass'), seen = el('b'); loupe.setAttribute('aria-hidden', 'true'); glass.append(seen); loupe.append(glass);
+    const look = (it, x, y) => {
+      const W = it.gate.clientWidth, H = it.gate.clientHeight, k = Math.min(W / it.out.w, H / it.out.h), w = it.out.w * k, h = it.out.h * k;
+      if (loupe.parentNode !== it.gate) it.gate.append(loupe);
+      loupe.classList.toggle('dark', it.out.dark);
+      const R = glass.clientWidth / 2;
+      loupe.style.left = x + 'px'; loupe.style.top = y + 'px';
+      seen.style.cssText = 'background-image:url("' + (it.viewUrl || it.url) + '");background-size:' + w * 4 + 'px ' + h * 4 + 'px;background-position:' + (R - (x - (W - w) / 2) * 4) + 'px ' + (R - (y - (H - h) / 2) * 4) + 'px;image-rendering:' + (k * 4 * devicePixelRatio > 1.2 ? 'pixelated' : 'auto');
+    };
+    const rest = () => { const it = items[0]; if (items.length !== 1 || !it.url) { loupe.remove(); return; } const W = it.gate.clientWidth, H = it.gate.clientHeight, k = Math.min(W / it.out.w, H / it.out.h); if (loupe.parentNode !== it.gate) it.gate.append(loupe); look(it, W / 2 + it.out.w * k * (it.at ? it.at[0] : .2), Math.min(H - loupe.offsetHeight / 2 + 8, H / 2 + it.out.h * k * (it.at ? it.at[1] : .2))); };
+
+    // ---- Keeping the page in step ----
+    let typing = null, warning = ''; // the box being typed in keeps its text
+    const laid = () => {
+      list.classList.toggle('one', items.length === 1);
+      const drawn = items.filter(i => i.svg), real = items.filter(i => !i.sample);
+      $('size').hidden = items.length ? !drawn.length : document.documentElement.dataset.opens !== 'svg';
+      $('zip').hidden = real.length < 2; $('clear').hidden = !real.length;
+      const s = drawn[0] && whole(target(drawn[0].svg));
+      if (typing !== wide) wide.value = s ? s[0] : size.by === 'w' ? size.px : ''; if (typing !== high) high.value = s ? s[1] : size.by === 'h' ? size.px : '';
+      if (items.length !== 1) loupe.remove();
+    };
+    const tell = extra => {
+      const bad = items.filter(i => i.error).length, good = items.filter(i => i.url && !i.error).length;
+      const t = extra || (busy || items.some(stale) ? 'Developing ' + Math.max(1, items.length - items.filter(stale).length) + ' of ' + items.length : reading && !showingSample ? 'Opening the files...' : warning ? warning : !items.length ? 'The table is empty. Choose a file to start.' : showingSample ? $('slides').dataset.sample : good + (good === 1 ? ' PNG' : ' PNGs') + ' ready' + (bad ? ', ' + bad + ' could not be made' : '') + '.');
+      if (said.textContent !== t) said.textContent = t;
+    };
+    let run = null; const work = () => run || (run = develop().finally(() => { run = null; }));
+    const develop = async () => {
+      busy = true; mark();
+      for (let it; (it = items.find(stale));) {
+        const plan = planOf(it); it.key = plan.key; it.making = true; tell();
+        let out, error = '';
+        try { if (it.dead) throw fail(it.error); out = await make(it, plan); } catch (e) { error = e.plain ? e.message : 'Something went wrong with this file.'; }
+        it.making = false;
+        if (!items.includes(it) || stale(it)) continue; // removed, or the settings changed meanwhile
+        forget(it); it.error = error; it.out = out; it.blob = out && out.blob; it.url = out ? URL.createObjectURL(out.blob) : ''; [it.viewUrl, it.thumbUrl] = [out && out.view, out && out.thumb].map(b => b ? URL.createObjectURL(b) : '');
+        paint(it); it.after.splice(0).forEach(f => f()); await new Promise(f => setTimeout(f));
+      }
+      busy = false; mark(); laid(); tell(); rest(); items.forEach(i => { if (current(i)) i.after.splice(0).forEach(f => f()); });
+    };
+    const again = () => { laid(); work(); };
+
+    const card = async (f, sample) => {
+      const it = { file: f, name: f.name || 'picture', sample: !!sample, at: f.at, after: [], kind: 'FILE' };
+      try {
+        Object.assign(it, await kindOf(f));
+        if (it.kind === 'GZ') { it.file = new File([await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).blob()], it.name); Object.assign(it, await kindOf(it.file)); }
+        if (it.kind === 'SVG') { it.svg = readSvg(await textOf(it.file)); if (!it.svg) throw fail('There is no SVG drawing in this file.'); }
+      } catch (e) { it.svg = null; it.dead = true; it.error = e.plain ? e.message : 'This file could not be opened.'; }
+      return it;
+    };
+    let line = Promise.resolve(), table = 0;
+    const sweep = () => { table++; loupe.remove(); items.splice(0).forEach(i => { forget(i); i.li.remove(); }); };
+    // Files are opened one after the other, so the limit and "Clear the table" also hold when a second drop comes early.
+    const put = async (files, sample) => {
+      files = [...files]; if (!files.length) return;
+      if (!sample && showingSample) { sweep(); showingSample = false; }
+      if (sample) showingSample = true;
+      const mine = table; let over = 0; reading++; mark(); tell();
+      await (line = line.then(async () => {
+        for (const f of files) {
+          if (mine !== table) return;
+          if (items.length >= MAX_FILES) { over++; continue; }
+          const it = await card(f, sample); if (mine !== table) return;
+          items.push(it); build(it);
+        }
+      }));
+      reading--; mark(); laid(); tell(); if (mine !== table) return;
+      if (!sample) { const top = list.getBoundingClientRect().top; if (top > innerHeight * .55 || top < 0) $('tray').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+      await work(); if (over && mine === table) tell('The table holds ' + MAX_FILES + ' files. ' + over + ' did not fit.');
+    };
+    const putCode = text => { if (!SVG_TAG.test(text) || !readSvg(text)) return false; put([new File([text], 'drawing.svg', { type: 'image/svg+xml' })]); return true; };
+
+    // ---- All of them in one ZIP (stored, since PNG is compressed already) ----
+    const zip = async files => {
+      const parts = [], index = [], used = new Set(), d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, date = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(); let at = 0, dir = 0;
+      for (const f of files) {
+        let name = f.name; for (let n = 2; used.has(name.toLowerCase()); n++) name = f.name.replace(/\.png$/, ' ' + n + '.png'); used.add(name.toLowerCase());
+        const label = new TextEncoder().encode(name), data = new Uint8Array(await f.blob.arrayBuffer()); c = crc(data);
+        const row = (sig, more, n) => { const v = new DataView(new ArrayBuffer(n)); v.setUint32(0, sig, true); let p = 4; if (more) { v.setUint16(p, 20, true); p += 2; } [20, 0x800, 0, time, date].forEach(z => { v.setUint16(p, z, true); p += 2; }); [c, data.length, data.length].forEach(z => { v.setUint32(p, z, true); p += 4; }); v.setUint16(p, label.length, true); if (more) v.setUint32(42, at, true); return v.buffer; };
+        parts.push(row(0x04034b50, false, 30), label, f.blob); index.push(row(0x02014b50, true, 46), label); at += 30 + label.length + data.length; dir += 46 + label.length;
+      }
+      const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, dir, true); e.setUint32(16, at, true);
+      return new Blob([...parts, ...index, e.buffer], { type: 'application/zip' });
+    };
+
+    // ---- Controls ----
+    $('pick').addEventListener('click', () => $('file').click());
+    $('file').addEventListener('change', e => { put(e.target.files); e.target.value = ''; });
+    $('zip').addEventListener('click', async () => {
+      const b = $('zip'), mine = table; b.disabled = true;
+      while (mine === table && (reading || run || items.some(stale))) { await line; await work(); await new Promise(f => setTimeout(f)); }
+      const done = items.filter(i => i.blob).map(i => ({ name: outName(i), blob: i.blob }));
+      if (mine === table && done.length) { const u = URL.createObjectURL(await zip(done)), a = el('a'); a.href = u; a.download = 'png-files.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+      b.disabled = false;
+    });
+    $('clear').addEventListener('click', () => { sweep(); laid(); tell(); $('pick').focus(); });
+    const choose = r => { size = r.value === 'orig' ? { by: 'orig' } : { by: 'long', px: +r.value }; again(); };
+    document.querySelectorAll('input[name="size"]').forEach(r => r.addEventListener('change', () => choose(r)));
+    // After Back or a reload some browsers fill the form in again without a change event.
+    addEventListener('pageshow', e => { if (!e.persisted && size.by !== 'w' && size.by !== 'h') { const r = document.querySelector('input[name="size"]:checked') || document.querySelector('input[name="size"][value="2048"]'); r.checked = true; choose(r); } });
+    let timer; const soon = ms => { clearTimeout(timer); timer = setTimeout(again, ms); };
+    [[wide, 'w'], [high, 'h']].forEach(([box, by]) => {
+      box.addEventListener('input', () => {
+        const n = Math.round(+box.value), fits = n >= 1 && n <= 16384; typing = box; warning = fits || box.value === '' ? '' : 'A side can be 1 to 16,384 pixels.';
+        if (fits) { size = { by, px: n }; document.querySelectorAll('input[name="size"]').forEach(r => { r.checked = false; }); laid(); soon(260); }
+        tell();
+      });
+      box.addEventListener('blur', () => { typing = null; warning = ''; laid(); tell(); });
+    });
+    document.querySelectorAll('input[name="bg"]').forEach(r => r.addEventListener('change', again));
+    $('bgc').addEventListener('input', () => { document.querySelector('input[name="bg"][value="color"]').checked = true; tell(); soon(160); });
+    $('slip').addEventListener('submit', e => e.preventDefault());
+    $('addcode')?.addEventListener('click', () => { const t = $('code'); if (putCode(t.value)) { t.value = ''; $('codenote').textContent = ''; } else $('codenote').textContent = 'There is no SVG in that text. It should start with <svg and end with </svg>.'; });
+    addEventListener('paste', e => {
+      const files = [...e.clipboardData.files]; if (files.length) { e.preventDefault(); put(files); return; }
+      if (e.target.closest?.('textarea, .tool-feedback')) return;
+      if (putCode(e.clipboardData.getData('text/plain'))) e.preventDefault();
+    });
+    let depth = 0; const over = on => document.body.classList.toggle('over', on), has = e => [...(e.dataTransfer?.types || [])].some(t => t === 'Files' || t === 'text/uri-list');
+    addEventListener('dragenter', e => { if (has(e)) { depth++; over(true); } }); addEventListener('dragleave', () => { depth = Math.max(0, depth - 1); if (!depth) over(false); });
+    addEventListener('dragover', e => { if (has(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+    addEventListener('drop', e => { if (!has(e)) return; e.preventDefault(); depth = 0; over(false); if (e.dataTransfer.files.length) put(e.dataTransfer.files); else tell('That was a link, not a file. Save the picture first, then drop the file here.'); });
+    addEventListener('resize', () => { if (!busy) rest(); });
+    /* CONVERTER-JS-END */
+
+    // The sample on the table until the visitor brings a file.
+    { const f = new File(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 14 240 292"><g stroke-linejoin="round"><path fill="#c8102e" d="M160 26C68.0 27.8 45.9 156.6 143.0 237.6L144.3 237.6C54.6 156.6 75.0 27.8 160 26Z"/><path fill="#f6a800" d="M160 26C75.0 27.8 54.6 156.6 144.3 237.6L148.0 237.6C79.3 156.6 94.9 27.8 160 26Z"/><path fill="#f7f3e8" d="M160 26C94.9 27.8 79.3 156.6 148.0 237.6L153.5 237.6C116.3 156.6 124.8 27.8 160 26Z"/><path fill="#0b5394" d="M160 26C124.8 27.8 116.3 156.6 153.5 237.6L160.0 237.6C160.0 156.6 160.0 27.8 160 26Z"/><path fill="#f6a800" d="M160 26C160.0 27.8 160.0 156.6 160.0 237.6L166.5 237.6C203.7 156.6 195.2 27.8 160 26Z"/><path fill="#c8102e" d="M160 26C195.2 27.8 203.7 156.6 166.5 237.6L172.0 237.6C240.7 156.6 225.1 27.8 160 26Z"/><path fill="#0b5394" d="M160 26C225.1 27.8 240.7 156.6 172.0 237.6L175.7 237.6C265.4 156.6 245.0 27.8 160 26Z"/><path fill="#f7f3e8" d="M160 26C245.0 27.8 265.4 156.6 175.7 237.6L177.0 237.6C274.1 156.6 252.0 27.8 160 26Z"/></g><path fill="none" stroke="#1a1e23" stroke-width="1.1" d="M160 26C68.0 27.8 45.9 156.6 143.0 237.6M160 26C75.0 27.8 54.6 156.6 144.3 237.6M160 26C94.9 27.8 79.3 156.6 148.0 237.6M160 26C124.8 27.8 116.3 156.6 153.5 237.6M160 26C160.0 27.8 160.0 156.6 160.0 237.6M160 26C195.2 27.8 203.7 156.6 166.5 237.6M160 26C225.1 27.8 240.7 156.6 172.0 237.6M160 26C245.0 27.8 265.4 156.6 175.7 237.6M160 26C252.0 27.8 274.1 156.6 177.0 237.6"/><path fill="#7a4a12" d="M143 237.6h34l-2 7h-30z"/><path fill="none" stroke="#1a1e23" stroke-width=".9" d="M143.0 237.6L147.0 271.6M150.7 237.6L152.8 271.6M169.3 237.6L167.2 271.6M177.0 237.6L173.0 271.6"/><rect x="145" y="271.6" width="30" height="20" rx="2.5" fill="#c98b3c"/><path fill="none" stroke="#7a4a12" stroke-width=".7" d="M148.0 271.6v20M151.0 271.6v20M154.0 271.6v20M157.0 271.6v20M160.0 271.6v20M163.0 271.6v20M166.0 271.6v20M169.0 271.6v20M172.0 271.6v20M145 275.6h30M145 279.6h30M145 283.6h30M145 287.6h30"/><rect x="143.5" y="269.6" width="33" height="4" rx="2" fill="#7a4a12"/></svg>'], 'balloon.svg', { type: 'image/svg+xml' }); f.at = [.29, .07]; put([f], true); }
+
+(function() {
+  const KEY = '30e570c5-aeeb-439d-8a8a-bd2516a5dc5d';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const form = document.getElementById('tool-feedback-form');
+  const status = document.getElementById('tool-feedback-status');
+  if (!form || !status) return;
+  const toolName = (document.title || 'tool').trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    fd.set('access_key', KEY);
+    fd.set('subject', '[' + toolName + '] Improvement suggestion');
+    fd.set('from_name', toolName);
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending';
+    status.textContent = ''; delete status.dataset.kind;
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if (data.success) { form.reset(); status.textContent = 'Thanks, your suggestion is in.'; status.dataset.kind = 'ok'; }
+      else { status.textContent = data.message || 'Sorry, that did not go through. Try again later?'; status.dataset.kind = 'error'; }
+    } catch (err) { status.textContent = 'Network error. Try again?'; status.dataset.kind = 'error'; }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  });
+})();
+    </script>
+</body>
+</html>

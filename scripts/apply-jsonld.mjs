@@ -56,6 +56,7 @@ const stripTags = (s) => s
 function faqFrom(html) {
   const out = [];
   for (const m of html.matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g)) {
+    if (/^<details[^>]*\sdata-control/.test(m[0])) continue; // part of the tool, not a question
     const inner = m[1];
     if (/id="tool-feedback-form"/.test(inner)) continue; // the feedback form is a <details> too
     const q = inner.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);

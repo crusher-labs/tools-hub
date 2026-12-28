@@ -2,13 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://tools.muhammadhassaanjaved.com/svg-to-png/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tools.muhammadhassaanjaved.com/jwt-decoder/</loc>
     <lastmod>2026-10-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools.muhammadhassaanjaved.com/webp-to-png/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +86,7 @@
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/image-compressor/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -122,7 +134,7 @@
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/compress-image-to-kb/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -212,13 +224,13 @@
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/compress-image-to-kb/20kb/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/compress-image-to-kb/50kb/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -230,25 +242,25 @@
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/svg-placeholder-generator/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/transparent-png-generator/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/compress-image-to-kb/100kb/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tools.muhammadhassaanjaved.com/compress-image-to-kb/200kb/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

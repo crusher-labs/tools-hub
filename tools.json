@@ -211,8 +211,8 @@
     "category": "media",
     "related": [
       "compress-image-to-kb",
-      "transparent-png-generator",
-      "video-to-audio-converter"
+      "webp-to-png",
+      "transparent-png-generator"
     ]
   },
   {
@@ -223,8 +223,8 @@
     "category": "media",
     "related": [
       "image-compressor",
-      "aspect-ratio-calculator",
-      "transparent-png-generator"
+      "webp-to-png",
+      "aspect-ratio-calculator"
     ]
   },
   {
@@ -348,15 +348,39 @@
     ]
   },
   {
+    "name": "SVG to PNG Converter",
+    "description": "Turn SVG files or SVG code into sharp PNGs at the size you type, laid out as slides on a light table with a loupe to check the edges.",
+    "url": "https://tools.muhammadhassaanjaved.com/svg-to-png/",
+    "icon": "image",
+    "category": "media",
+    "related": [
+      "webp-to-png",
+      "transparent-png-generator",
+      "image-compressor"
+    ]
+  },
+  {
+    "name": "WebP to PNG Converter",
+    "description": "Turn WebP pictures into PNGs, one or a hundred at once, with transparent areas kept and one ZIP to download.",
+    "url": "https://tools.muhammadhassaanjaved.com/webp-to-png/",
+    "icon": "image",
+    "category": "media",
+    "related": [
+      "svg-to-png",
+      "image-compressor",
+      "compress-image-to-kb"
+    ]
+  },
+  {
     "name": "SVG Placeholder Generator",
     "description": "SVG placeholders at any size, colours and text, hung in a gallery frame that resizes as you type; copy, data URI or download.",
     "url": "https://tools.muhammadhassaanjaved.com/svg-placeholder-generator/",
     "icon": "image",
     "category": "media",
     "related": [
+      "svg-to-png",
       "transparent-png-generator",
-      "aspect-ratio-calculator",
-      "css-gradient-generator"
+      "aspect-ratio-calculator"
     ]
   },
   {
@@ -366,9 +390,9 @@
     "icon": "image",
     "category": "media",
     "related": [
+      "svg-to-png",
       "svg-placeholder-generator",
-      "image-compressor",
-      "color-converter"
+      "image-compressor"
     ]
   },
   {
