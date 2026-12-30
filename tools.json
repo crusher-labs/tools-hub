@@ -32,7 +32,7 @@
     "related": [
       "base64-encoder",
       "morse-code-converter",
-      "hash-generator"
+      "hex-to-decimal"
     ]
   },
   {
@@ -192,6 +192,18 @@
     ]
   },
   {
+    "name": "Hex to Decimal Converter",
+    "description": "Convert hex to decimal on an adding machine: the tape prints what each digit is worth, then the total. Long numbers, lists, signed values and decimal to hex.",
+    "url": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/",
+    "icon": "text",
+    "category": "text",
+    "related": [
+      "binary-converter",
+      "color-converter",
+      "base64-encoder"
+    ]
+  },
+  {
     "name": "HTML Entity Encoder",
     "description": "Encode special characters to HTML entities and decode them back on a 1940s decoder ring, with a searchable code book of every named entity.",
     "url": "https://tools.muhammadhassaanjaved.com/html-entity-encoder/",
@@ -199,7 +211,7 @@
     "category": "text",
     "related": [
       "url-encoder-decoder",
-      "base64-encoder",
+      "hex-to-decimal",
       "markdown-previewer"
     ]
   },

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" data-world="adding-machine">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hex to Decimal Converter With Steps, and Decimal to Hex</title>
+    <!-- SEO-META-START -->
+    <meta name="description" content="Convert hex to decimal and see the sum behind it, digit by digit. Takes 0x, long numbers, lists and signed values, and turns decimal to hex too. Free.">
+    <meta name="theme-color" content="#5b2422">
+    <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/hex-to-decimal/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
+    <meta property="og:title" content="Hex to Decimal Converter - Web Utility Tools by CRUSHER">
+    <meta property="og:description" content="Convert hex to decimal and see the sum behind it, digit by digit. Takes 0x, long numbers, lists and signed values, and turns decimal to hex too. Free.">
+    <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/hex-to-decimal/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hex to Decimal Converter - Web Utility Tools by CRUSHER">
+    <meta name="twitter:description" content="Convert hex to decimal and see the sum behind it, digit by digit. Takes 0x, long numbers, lists and signed values, and turns decimal to hex too. Free.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/hex-to-decimal/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the Hex to Decimal Converter tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/hex-to-decimal/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the Hex to Decimal Converter tool page"><!-- OG-IMAGE-END -->
+    <!-- SEO-META-END -->
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;600;700&family=Krona+One&family=Public+Sans:wght@400;600;700&display=swap">
+    <style>
+    :root { --desk:#5b2422; --mint:#a9c6b6; --ink:#1d2925; --ivory:#f3ecda; --coral:#b93c27; --red:#b3261a; --paper:#fffdf5; --book:#f4ecda; --glow:#a4f6de; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font:16px/1.6 'Public Sans', system-ui, sans-serif; overflow-x:hidden;
+      background:
+        radial-gradient(1100px 700px at 24% 6%, rgba(255,196,160,.16), transparent 70%),
+        repeating-linear-gradient(93deg, rgba(255,220,200,.028) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(3deg, rgba(20,0,0,.05) 0 3px, transparent 3px 11px),
+        var(--desk); }
+    main { max-width:1200px; margin:0 auto; padding:0 24px 56px; }
+    .set { display:grid; grid-template-columns:minmax(0,600px) minmax(0,1fr); gap:0 56px; align-items:start; }
+    .vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    :focus-visible { outline:3px solid #ffd56b; outline-offset:2px; }
+    .bar :focus-visible, .book :focus-visible, #hd-in:focus-visible, .way:has(:focus-visible) { outline-color:#16241e; }
+    #hd-in:focus-visible, .way:has(:focus-visible) { outline-offset:3px; }
+
+    /* The tape: it comes out of the machine, so the newest line is at the bottom. */
+    .tape { position:relative; width:76%; margin:14px auto -6px; filter:drop-shadow(0 6px 9px rgba(20,0,0,.45)); }
+    .roll { background:
+        linear-gradient(90deg, rgba(80,60,30,.14), transparent 5% 95%, rgba(80,60,30,.16)),
+        linear-gradient(rgba(90,70,40,.34), rgba(90,70,40,.06) 26px, transparent 60px calc(100% - 34px), rgba(60,40,20,.22)),
+        var(--paper);
+      -webkit-mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+      mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; }
+    .feed { height:286px; overflow-y:auto; overflow-x:hidden; display:flex; padding:22px 24px 16px; scrollbar-width:thin; scrollbar-color:#b9ae95 transparent; }
+    .feed:focus-visible { outline-offset:-6px; outline-color:var(--coral); }
+    .out .feed { height:auto; min-height:286px; }
+    .print { container-type:inline-size; flex:1; min-width:0; margin-top:auto; font-family:'Azeret Mono', ui-monospace, monospace; font-weight:500; }
+    .print p, .print ol { margin:0; padding:0; list-style:none; }
+    .print i { font-style:normal; text-align:right; }
+    .ent { display:flex; justify-content:space-between; align-items:baseline; gap:14px; font-size:15px; line-height:1.5; }
+    .ent span { overflow-wrap:anywhere; min-width:0; }
+    .ent small, .alt small { flex:none; font-size:13px; color:#5d5644; }
+    .sum { font-size:15.5px; font-size:clamp(11px, calc(100cqi / (var(--n) * .62)), 15.5px); line-height:1.52; }
+    .sum li { display:grid; grid-template-columns:3ch minmax(0,1fr) auto 2ch; }
+    .sum.back li { grid-template-columns:minmax(0,1fr) auto 3ch; }
+    .sum.back b { text-align:right; }
+    .sum b { font-weight:700; }
+    .sum sup { font-size:.86em; line-height:0; margin-left:1px; }
+    .tot { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 .5ch; margin-top:5px !important; border-top:1.5px solid currentColor; font-weight:700; text-align:right; line-height:1.18;
+      font-size:44px; font-size:clamp(16px, calc(90cqi / ((var(--n) + 1.5) * .62)), 58px); }
+    .tot strong { overflow-wrap:anywhere; }
+    .tot i { font-size:min(1em, 34px); }
+    .alt { display:flex; justify-content:space-between; align-items:baseline; gap:14px; font-size:13px; line-height:1.55; }
+    .alt span { text-align:right; overflow-wrap:break-word; min-width:0; }
+    .minus, .bad { color:var(--red); }
+    .alt.minus small { color:inherit; }
+    .alt.minus { font-size:15px; font-weight:700; }
+    .say { font-size:13px; line-height:1.5; color:#5d5644; }
+    .rows li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 14px; font-size:15px; line-height:1.55; border-bottom:1px dotted #b9ae95; }
+    .rows span { overflow-wrap:anywhere; max-width:100%; }
+    .rows b { margin-left:auto; max-width:100%; text-align:right; font-weight:700; overflow-wrap:anywhere; }
+    .rows .bad b { font-weight:500; font-size:13px; overflow-wrap:normal; }
+
+    .bar { position:relative; z-index:1; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:86%; margin:0 auto; padding:9px 10px 12px; border-radius:6px 6px 0 0;
+      background:linear-gradient(#f3f6f4, #aab4af 12%, #cfd6d2 46%, #8f9a95); box-shadow:0 -2px 0 #55605b, 0 -7px 8px -3px rgba(30,20,10,.5); }
+    .bar button { min-height:36px; padding:0 14px; border:0; border-radius:5px; background:#26332e; color:#f6f2e6; font:600 14px/1 'Public Sans', system-ui, sans-serif; cursor:pointer; box-shadow:0 2px 0 #0f1714; }
+    .bar button:hover { background:#3a4b44; }
+    .bar button:active { transform:translateY(2px); box-shadow:none; }
+    .bar button:first-child { background:var(--coral); box-shadow:0 2px 0 #74200f; }
+    .bar button:first-child:hover { background:#a43320; }
+    .bar button:disabled { opacity:1; background:#6d7974; color:#e9ede9; box-shadow:none; cursor:default; transform:none; }
+    .bar [hidden] { display:none; }
+
+    .case { position:relative; padding:16px 22px 26px; border-radius:26px 26px 38px 38px;
+      background:linear-gradient(100deg, rgba(255,255,255,.42), transparent 9% 90%, rgba(20,50,38,.26)), linear-gradient(#bcd5c7, var(--mint) 22% 78%, #8fb09f);
+      box-shadow:inset 0 2px 0 #dcebe2, inset 0 -9px 0 #7b9b8a, 0 16px 0 -5px #2a0f0e, 0 26px 40px rgba(20,0,0,.6); }
+    .plate { display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap; }
+    h1 { margin:0; font-family:'Krona One', 'Arial Black', sans-serif; font-weight:400; font-size:31px; line-height:1.15; letter-spacing:-.01em; color:#16241e; text-shadow:0 1px 0 #d9eae0; }
+    h1 span { font-size:.52em; letter-spacing:.01em; color:#7d2413; margin-left:.25em; }
+    .set-line { display:flex; justify-content:space-between; align-items:center; gap:8px 16px; margin:12px 0 7px; flex-wrap:wrap; }
+    .set-line > label { font-weight:700; font-size:15px; }
+    .way { display:flex; margin:0; padding:3px; border:0; border-radius:8px; background:#22302b; min-inline-size:0; }
+    .way label { position:relative; display:flex; align-items:center; gap:7px; min-height:36px; padding:0 13px 0 10px; border-radius:6px; font-weight:600; font-size:14px; line-height:1.15; color:#cfddd5; cursor:pointer; }
+    .way input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+    .way i { flex:none; width:9px; height:9px; border-radius:50%; background:#4b1d14; box-shadow:inset 0 1px 2px #000; }
+    .way label:has(:checked) { background:#e8efe9; color:#16241e; }
+    .way :checked + i { background:#ff6a3c; box-shadow:0 0 7px #ff7d4f, inset 0 1px 1px #ffd0bd; }
+    .way:has(:focus-visible) { outline-style:solid; outline-width:3px; }
+    .way :focus-visible { outline:0; }
+    #hd-in { display:block; width:100%; min-height:58px; max-height:130px; resize:none; field-sizing:content; padding:11px 16px; border:0; border-radius:8px; background:linear-gradient(#0a1512, #13231e); color:var(--glow); caret-color:var(--glow);
+      font:500 25px/36px 'Azeret Mono', ui-monospace, monospace; text-transform:none; overflow-wrap:anywhere; box-shadow:inset 0 3px 7px #000, 0 1px 0 #dcebe2; scrollbar-width:thin; scrollbar-color:#4d6a60 transparent; }
+    #hd-in::placeholder { color:#79a899; opacity:1; }
+    .note { margin:7px 0 0; font-size:14.5px; line-height:1.45; font-weight:600; color:#7d1a0f; overflow-wrap:anywhere; }
+    .note:empty { display:none; }
+    .note.calm { color:var(--ink); }
+
+    .keys { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px; margin-top:13px; padding:13px; border-radius:14px; background:#1b2723; box-shadow:inset 0 4px 10px #000, 0 1px 0 #dcebe2; }
+    .keys button { min-height:50px; padding:0 2px 3px; border:0; border-radius:9px; color:#1d2925; font:600 21px/1 'Azeret Mono', ui-monospace, monospace; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+      background:radial-gradient(90% 74% at 50% 38%, #fffaf0, #efe6d1 72%, #dccfb3); box-shadow:0 4px 0 #a89a7b, 0 7px 7px #000; }
+    .keys .af { color:#fff6ea; background:radial-gradient(90% 74% at 50% 38%, #c3422c, #b63b27 72%, #a13120); box-shadow:0 4px 0 #6d1d0e, 0 7px 7px #000; }
+    .keys .fn { color:#f2f6f2; font:600 14px/1.1 'Public Sans', system-ui, sans-serif; background:radial-gradient(90% 74% at 50% 38%, #586d63, #4d6258 72%, #42564d); box-shadow:0 4px 0 #26332d, 0 7px 7px #000; }
+    .keys button:active, .keys .down { transform:translateY(4px); box-shadow:0 0 0 #000, 0 2px 3px #000; }
+    .keys .af:disabled { transform:translateY(4px); color:#c99c90; background:#6d3328; box-shadow:none; cursor:default; }
+    .wide { grid-column:span 2; }
+    .tall { grid-row:span 2; }
+
+    /* The instruction book that came with it. */
+    .book { position:relative; margin-top:34px; padding:34px 38px 38px; background:linear-gradient(90deg, rgba(90,60,20,.24), rgba(90,60,20,.05) 14px, transparent 34px), var(--book); border-radius:3px 9px 9px 3px; box-shadow:0 1px 0 #fff8e8 inset, 7px 7px 0 -3px #d9ccb0, 8px 9px 0 -2px #b7a887, 0 18px 34px rgba(20,0,0,.5); }
+    .book::before, .book::after { content:''; position:absolute; left:9px; width:4px; height:32px; border-radius:2px; background:linear-gradient(90deg, #c9cdca, #7e8783); box-shadow:1px 1px 1px rgba(60,40,10,.5); }
+    .book::before { top:110px; }
+    .book::after { bottom:110px; }
+    h2 { margin:32px 0 0; font-family:'Krona One', 'Arial Black', sans-serif; font-weight:400; font-size:19px; line-height:1.3; text-wrap:balance; }
+    .book > h2:first-child { margin-top:0; }
+    .book p { margin:9px 0 0; }
+    .book ol { margin:10px 0 0; padding-left:26px; }
+    .book li { margin-top:4px; }
+    .book li::marker { font-weight:700; color:var(--red); }
+    .book a { color:#7d1a0f; font-weight:600; }
+    .book code, .book .num { font-family:'Azeret Mono', ui-monospace, monospace; font-size:.92em; font-weight:500; overflow-wrap:anywhere; }
+    .slide { margin-top:14px; overflow-x:auto; }
+    .places { width:100%; border-collapse:collapse; font-family:'Azeret Mono', ui-monospace, monospace; font-size:14.5px; line-height:1; font-variant-numeric:tabular-nums; }
+    .places th, .places td { padding:0; text-align:right; border-bottom:1px solid #cdbf9f; }
+    .places thead th { padding:0 7px 7px; font:600 13px/1.3 'Public Sans', system-ui, sans-serif; vertical-align:bottom; border-bottom:2px solid var(--ink); }
+    .places th:first-child { text-align:left; padding-left:4px; }
+    .places tbody th { font-weight:700; }
+    .places td span { display:inline-block; padding:6px 7px; border:2px solid transparent; border-radius:50%; }
+    .places .on span { border-color:var(--red); font-weight:700; }
+    .code { width:100%; margin-top:12px; border-collapse:collapse; font-size:15px; }
+    .code th, .code td { padding:7px 0; text-align:left; vertical-align:top; border-bottom:1px solid #cdbf9f; font-weight:400; }
+    .code th { padding-right:14px; font-weight:600; }
+    .faq { margin-top:32px; border-top:2px solid var(--ink); }
+    .faq details { border-bottom:1px solid #a99a78; }
+    .faq summary { cursor:pointer; padding:12px 0; font-weight:700; }
+    .faq details p { margin:0 0 14px; }
+
+    .foot { margin-top:26px; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 22px; font-size:14px; color:#f6dfd0; }
+    .foot + .foot { margin-top:10px; }
+    .foot a { color:#f6dfd0; padding:3px 0; }
+    .tool-feedback { margin-top:12px; font-size:14px; color:#f6dfd0; }
+    .tool-feedback summary { padding:9px 0; }
+    .tool-feedback ::placeholder { color:#e3c2b1; opacity:1; }
+
+    /* Azeret Mono draws the x of 0x1F4 as a multiplication sign unless its ligatures are off. */
+    .print, #hd-in, .book code, .num { font-variant-ligatures:none; }
+
+    @media (min-width:1101px) and (min-height:920px) { .machine { position:sticky; top:0; } .machine:has(.out) { position:static; } }
+    @media (max-width:1100px) { .set { grid-template-columns:minmax(0,600px); justify-content:center; } main > .foot, .tool-feedback { max-width:600px; margin-left:auto; margin-right:auto; } }
+    @media (max-width:560px) {
+      main { padding:0 8px 40px; }
+      .tape { width:90%; margin-top:8px; }
+      .feed { height:240px; padding:18px 14px 12px; }
+      .out .feed { min-height:240px; }
+      .bar { width:96%; gap:7px; padding:8px 6px 10px; }
+      .bar button { min-height:40px; padding:0 11px; }
+      .case { padding:13px 12px 22px; border-radius:20px 20px 28px 28px; }
+      h1 { font-size:22px; }
+      .set-line { margin:9px 0 7px; }
+      .way { width:100%; order:-1; }
+      .way label { flex:1; min-height:40px; padding:0 8px; justify-content:center; }
+      #hd-in { min-height:52px; max-height:88px; padding:8px 13px; font-size:22px; }
+      .keys { gap:7px; padding:10px; margin-top:11px; }
+      .keys button { min-height:47px; }
+      .keys .fn { font-size:13px; }
+      .book { padding:24px 18px 28px 26px; margin-top:38px; }
+      .book::before, .book::after { left:6px; }
+      .places { font-size:14px; }
+      .places thead th { padding:0 5px 7px; }
+      .places td span { padding:6px 5px; }
+      .foot, .tool-feedback { padding:0 6px; }
+      .foot a { padding:8px 0; }
+    }
+    #hd-in:focus { box-shadow:inset 0 0 0 2px #ffd56b, inset 0 3px 7px #000, 0 1px 0 #dcebe2; }
+    .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
+    .tool-feedback summary::-webkit-details-marker { display:none; }
+    .tool-feedback summary::before { content:'+'; font-weight:700; }
+    .tool-feedback[open] summary::before { content:'\2212'; }
+    .tool-feedback form { display:grid; gap:10px; margin-top:12px; max-width:520px; }
+    .tool-feedback label { display:grid; gap:4px; font-size:12px; }
+    .tool-feedback textarea, .tool-feedback input[type="email"] { font:14px/1.5 inherit; padding:9px 11px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback button { justify-self:start; padding:8px 16px; font:600 13px inherit; cursor:pointer; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback-honey { position:absolute; left:-9999px; top:-9999px; opacity:0; pointer-events:none; }
+    #tool-feedback-status { margin:0; min-height:1.2em; font-size:13px; }
+    #tool-feedback-status[data-kind="error"] { color:#ffb4a8; }
+    </style>
+<!-- JSONLD-START (generated by scripts/apply-jsonld.mjs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/#app",
+      "name": "Hex to Decimal Converter",
+      "url": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/",
+      "description": "Convert hex to decimal on an adding machine: the tape prints what each digit is worth, then the total. Long numbers, lists, signed values and decimal to hex.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://tools.muhammadhassaanjaved.com/#website"
+      },
+      "screenshot": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/og.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web Utility Tools",
+          "item": "https://tools.muhammadhassaanjaved.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hex to Decimal Converter",
+          "item": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tools.muhammadhassaanjaved.com/hex-to-decimal/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is hexadecimal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A way to write numbers with sixteen digits in place of ten: 0 to 9, then A to F for 10 to 15. One hex digit stands for exactly four bits, so two of them write one byte. That is why memory addresses, error codes and colors are written in hex."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 0xFF in decimal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "255, because 15 × 16 + 15 is 255. The 0x only says that the number is hex. Read as a signed 8-bit number, FF is −1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ways of writing a hex number work here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Capital and small letters, 0x or # in front, an h at the end, and underscores between the digits. Spaces work between groups of 2, 4 or 8 digits, as in DE AD BE EF. 0x01F4, 1f4h and 1F4 all give 500."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can the number be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 8,000 hex digits. Every digit of the result is exact, nothing is rounded. The sum is printed for numbers of up to 16 hex digits, which is 64 bits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert a list?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Put each number on its own line, or paste a column from a spreadsheet. Copy then takes all the results, one on each line, and leaves a line empty where a number could not be read. For a list the tape prints the results only, without the sums and the signed readings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about a color code such as #FF8800?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A color code holds three numbers, one for red, one for green and one for blue: FF is 255, 88 is 136 and 00 is 0. The color converter reads all three at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my numbers sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page does the sum on your device. Only the suggestion form at the bottom sends something, and only when you press Send."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- JSONLD-END -->
+</head>
+<body>
+
+    <main>
+      <div class="set">
+        <div class="machine">
+          <div id="hd-tape" class="tape"><div class="roll"><div id="hd-feed" class="feed" role="region" aria-label="Paper tape" tabindex="0"><div id="hd-print" class="print"><p class="ent"><span>1F4</span><small>hex</small></p><ol class="sum" style="--n: 16;"><li><b>1</b><span>1 &times; 256</span><span>256</span><i aria-hidden="true">+</i></li><li><b>F</b><span>15 &times; 16</span><span>240</span><i aria-hidden="true">+</i></li><li><b>4</b><span>4 &times; 1</span><span>4</span><i aria-hidden="true">+</i></li></ol><p class="tot" style="--n: 3;"><strong>500</strong><i aria-hidden="true">*</i></p><p class="alt"><small>Binary</small><span>0001 1111 0100</span></p><p class="alt"><small>Octal</small><span>764</span></p></div></div></div></div>
+          <div class="bar"><button type="button" id="hd-copy" data-name="Copy result">Copy result</button><button type="button" id="hd-steps" data-name="Copy steps">Copy steps</button><button type="button" id="hd-more" aria-controls="hd-feed" aria-expanded="false" hidden>Whole tape</button></div>
+          <div class="case">
+            <div class="plate"><h1>Hex to Decimal <span>Converter</span></h1></div>
+            <div class="set-line">
+              <label for="hd-in" id="hd-label">Hex number</label>
+              <fieldset class="way"><legend class="vh">Direction</legend><label><input type="radio" name="hd-way" value="hex" checked><i></i>Hex to decimal</label><label><input type="radio" name="hd-way" value="dec"><i></i>Decimal to hex</label></fieldset>
+            </div>
+            <textarea id="hd-in" rows="1" placeholder="1F4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-describedby="hd-note"></textarea>
+            <p id="hd-note" class="note"></p>
+            <noscript><p class="note">This page needs JavaScript to convert your number.</p></noscript>
+            <div id="hd-keys" class="keys" role="group" aria-label="Keys of the machine">
+              <button type="button" tabindex="-1" data-k="7">7</button><button type="button" tabindex="-1" data-k="8">8</button><button type="button" tabindex="-1" data-k="9">9</button><button type="button" tabindex="-1" data-k="A" class="af">A</button><button type="button" tabindex="-1" data-k="B" class="af">B</button><button type="button" tabindex="-1" data-k="back" class="fn" aria-label="Back, delete a digit">Back</button>
+              <button type="button" tabindex="-1" data-k="4">4</button><button type="button" tabindex="-1" data-k="5">5</button><button type="button" tabindex="-1" data-k="6">6</button><button type="button" tabindex="-1" data-k="C" class="af">C</button><button type="button" tabindex="-1" data-k="D" class="af">D</button><button type="button" tabindex="-1" data-k="clear" class="fn">Clear</button>
+              <button type="button" tabindex="-1" data-k="1">1</button><button type="button" tabindex="-1" data-k="2">2</button><button type="button" tabindex="-1" data-k="3">3</button><button type="button" tabindex="-1" data-k="E" class="af">E</button><button type="button" tabindex="-1" data-k="F" class="af">F</button><button type="button" tabindex="-1" data-k="next" class="fn tall" aria-label="Next number">Next</button>
+              <button type="button" tabindex="-1" data-k="0" class="wide">0</button><button type="button" tabindex="-1" data-k="00">00</button><button type="button" tabindex="-1" data-k="-" class="wide" aria-label="Minus">&minus;</button>
+            </div>
+          </div>
+          <p id="hd-said" class="vh" role="status"></p>
+        </div>
+
+        <article class="book">
+          <h2>How to convert hex to decimal</h2>
+          <p>Decimal counts in tens, hexadecimal counts in sixteens. The last digit of a hex number counts ones, the digit before it sixteens, then 256s, then 4,096s. Each place is worth 16 times the one to its right.</p>
+          <p>To convert hexadecimal to decimal by hand:</p>
+          <ol>
+            <li>Turn each digit into a number. A is 10, B is 11, C is 12, D is 13, E is 14 and F is 15.</li>
+            <li>Multiply it by what its place is worth.</li>
+            <li>Add the results. For 1F4 that is <span class="num">1&nbsp;&times;&nbsp;256 + 15&nbsp;&times;&nbsp;16 + 4&nbsp;&times;&nbsp;1 = 500</span>.</li>
+          </ol>
+          <p>The tape prints this sum for the number you type. The star marks the total, as it does on an adding machine.</p>
+
+          <h2>Hex to decimal table</h2>
+          <p>Find each digit in the left column, read across to its place in the number, and add what you find. <span id="hd-ex">For 1F4 that is 256 + 240 + 4 = 500.</span></p>
+          <div class="slide"><table class="places">
+            <thead><tr><th scope="col">Digit</th><th scope="col">4th from the right</th><th scope="col">3rd from the right</th><th scope="col">2nd from the right</th><th scope="col">Last digit</th></tr></thead>
+            <tbody id="hd-places">
+            <tr><th scope="row">0</th><td><span>0</span></td><td><span>0</span></td><td><span>0</span></td><td><span>0</span></td></tr>
+            <tr><th scope="row">1</th><td><span>4,096</span></td><td class="on"><span>256</span></td><td><span>16</span></td><td><span>1</span></td></tr>
+            <tr><th scope="row">2</th><td><span>8,192</span></td><td><span>512</span></td><td><span>32</span></td><td><span>2</span></td></tr>
+            <tr><th scope="row">3</th><td><span>12,288</span></td><td><span>768</span></td><td><span>48</span></td><td><span>3</span></td></tr>
+            <tr><th scope="row">4</th><td><span>16,384</span></td><td><span>1,024</span></td><td><span>64</span></td><td class="on"><span>4</span></td></tr>
+            <tr><th scope="row">5</th><td><span>20,480</span></td><td><span>1,280</span></td><td><span>80</span></td><td><span>5</span></td></tr>
+            <tr><th scope="row">6</th><td><span>24,576</span></td><td><span>1,536</span></td><td><span>96</span></td><td><span>6</span></td></tr>
+            <tr><th scope="row">7</th><td><span>28,672</span></td><td><span>1,792</span></td><td><span>112</span></td><td><span>7</span></td></tr>
+            <tr><th scope="row">8</th><td><span>32,768</span></td><td><span>2,048</span></td><td><span>128</span></td><td><span>8</span></td></tr>
+            <tr><th scope="row">9</th><td><span>36,864</span></td><td><span>2,304</span></td><td><span>144</span></td><td><span>9</span></td></tr>
+            <tr><th scope="row">A</th><td><span>40,960</span></td><td><span>2,560</span></td><td><span>160</span></td><td><span>10</span></td></tr>
+            <tr><th scope="row">B</th><td><span>45,056</span></td><td><span>2,816</span></td><td><span>176</span></td><td><span>11</span></td></tr>
+            <tr><th scope="row">C</th><td><span>49,152</span></td><td><span>3,072</span></td><td><span>192</span></td><td><span>12</span></td></tr>
+            <tr><th scope="row">D</th><td><span>53,248</span></td><td><span>3,328</span></td><td><span>208</span></td><td><span>13</span></td></tr>
+            <tr><th scope="row">E</th><td><span>57,344</span></td><td><span>3,584</span></td><td><span>224</span></td><td><span>14</span></td></tr>
+            <tr><th scope="row">F</th><td><span>61,440</span></td><td><span>3,840</span></td><td class="on"><span>240</span></td><td><span>15</span></td></tr>
+            </tbody>
+          </table></div>
+
+          <h2>Hex numbers below zero</h2>
+          <p>Computers often store whole numbers in two&rsquo;s complement: when the first bit is 1, the number is below zero. To read one, subtract 2 to the power of its number of bits. FF has 8 bits and 2 to the power of 8 is 256, so it is <span class="num">255 &minus; 256 = &minus;1</span>.</p>
+          <p>The number alone does not tell you which reading is meant. When 2, 4, 8 or 16 digits start with 8 to F, the tape prints both: the plain value as the total and the signed one in red below it.</p>
+
+          <h2>Decimal to hex</h2>
+          <p>Set the switch to Decimal to hex. The machine divides by 16 until nothing is left, and each remainder is one hex digit, the last digit first. For 500 the remainders are 4, 15 and 1, which gives 1F4.</p>
+          <p>A number below zero comes out in two&rsquo;s complement, in the smallest of 8, 16, 32 or 64 bits that holds it, with the wider ones below.</p>
+
+          <h2>In a spreadsheet or in code</h2>
+          <table class="code">
+            <tr><th scope="row">Excel, Google Sheets</th><td><code>=HEX2DEC("1F4")</code></td></tr>
+            <tr><th scope="row">Python</th><td><code>int("1F4", 16)</code></td></tr>
+            <tr><th scope="row">JavaScript</th><td><code>parseInt("1F4", 16)</code></td></tr>
+            <tr><th scope="row">Bash</th><td><code>echo $((16#1F4))</code></td></tr>
+            <tr><th scope="row">PowerShell</th><td><code>0x1F4</code></td></tr>
+          </table>
+          <p>HEX2DEC takes 10 digits at most, and reads a number of 10 digits that starts with 8 to F as negative. In JavaScript, parseInt is exact up to 9,007,199,254,740,991. For larger numbers use <code>BigInt("0x1F4")</code>. PowerShell reads <code>0xFFFFFFFF</code> as &minus;1, and Bash does the same with 16 digits of F.</p>
+          <p>To see a number as rows of lamps, bit by bit, or to turn text into bits, use the <a href="https://tools.muhammadhassaanjaved.com/binary-converter/">binary converter</a>.</p>
+
+          <div class="faq">
+            <details><summary>What is hexadecimal?</summary><p>A way to write numbers with sixteen digits in place of ten: 0 to 9, then A to F for 10 to 15. One hex digit stands for exactly four bits, so two of them write one byte. That is why memory addresses, error codes and colors are written in hex.</p></details>
+            <details><summary>What is 0xFF in decimal?</summary><p>255, because 15 × 16 + 15 is 255. The 0x only says that the number is hex. Read as a signed 8-bit number, FF is −1.</p></details>
+            <details><summary>Which ways of writing a hex number work here?</summary><p>Capital and small letters, 0x or # in front, an h at the end, and underscores between the digits. Spaces work between groups of 2, 4 or 8 digits, as in DE AD BE EF. 0x01F4, 1f4h and 1F4 all give 500.</p></details>
+            <details><summary>How long can the number be?</summary><p>Up to 8,000 hex digits. Every digit of the result is exact, nothing is rounded. The sum is printed for numbers of up to 16 hex digits, which is 64 bits.</p></details>
+            <details><summary>Can I convert a list?</summary><p>Yes. Put each number on its own line, or paste a column from a spreadsheet. Copy then takes all the results, one on each line, and leaves a line empty where a number could not be read. For a list the tape prints the results only, without the sums and the signed readings.</p></details>
+            <details><summary>What about a color code such as #FF8800?</summary><p>A color code holds three numbers, one for red, one for green and one for blue: FF is 255, 88 is 136 and 00 is 0. The <a href="https://tools.muhammadhassaanjaved.com/color-converter/">color converter</a> reads all three at once.</p></details>
+            <details><summary>Are my numbers sent anywhere?</summary><p>No. The page does the sum on your device. Only the suggestion form at the bottom sends something, and only when you press Send.</p></details>
+          </div>
+        </article>
+      </div>
+      <div class="foot"><span>Set in Azeret Mono, Krona One and Public Sans</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/binary-converter/">Binary Converter</a><a href="https://tools.muhammadhassaanjaved.com/color-converter/">Color Converter</a><a href="https://tools.muhammadhassaanjaved.com/base64-encoder/">Base64 Encoder/Decoder</a></div><!-- RELATED-TOOLS-END -->
+      <details class="tool-feedback ">
+      <summary>Suggest an improvement</summary>
+      <form id="tool-feedback-form" novalidate>
+        <label><span>What could be better?</span><textarea name="improvement" rows="3" required maxlength="2000" placeholder="Tell me what is missing or what could work better"></textarea></label>
+        <label><span>Your email (optional, only if you want a reply)</span><input type="email" name="replyto" maxlength="200" placeholder="your@email.com"></label>
+        <input type="text" name="botcheck" class="tool-feedback-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send</button>
+        <p id="tool-feedback-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    </main>
+    <script>
+    const $ = id => document.getElementById(id);
+    const input = $('hd-in'), label = $('hd-label'), note = $('hd-note'), said = $('hd-said'), print = $('hd-print'), feed = $('hd-feed'), tape = $('hd-tape');
+    const copyBtn = $('hd-copy'), stepsBtn = $('hd-steps'), moreBtn = $('hd-more'), example = $('hd-ex'), keys = $('hd-keys');
+    const HEX = '0123456789ABCDEF', WIDTHS = [8, 16, 32, 64];
+    const MODES = { hex: { label: 'Hex number', sample: '1F4' }, dec: { label: 'Decimal number', sample: '500' } };
+    let mode = 'hex', copyText = '', stepsText = '', clean = true, carried = null;
+
+    const cut = (s, n) => { const r = []; for (let i = s.length; i > 0; i -= n) r.unshift(s.slice(Math.max(0, i - n), i)); return r; };
+    const comma = v => (v < 0n ? '\u2212' : '') + cut(String(v < 0n ? -v : v), 3).join(',');
+    const fours = s => cut(s, 4).join(' ');
+    const toHex = v => (v < 0n ? '-' : '') + (v < 0n ? -v : v).toString(16).toUpperCase();
+    const node = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+
+    // ---- Reading what was typed. One entry = { src, value } or { src, err } or { blank }, with its line,
+    // and tab when it came from a further cell of a spreadsheet row.
+    const MOST_TEXT = 200000, MOST_DIGITS = 8000, TOO_LONG = 'This number is too long. The limit is 8,000 hex digits.';
+    const PREFIX = /^(?:0x|\\x|&h|u\+|#|\$|x)/i;
+    const bare = s => s.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+    const sign = s => { const m = /^([+\-\u2212\u2013])\s*/.exec(s); return m ? [m[1] !== '+', s.slice(m[0].length)] : [false, s]; };
+    const LOOKS = { O: '0 (zero)', o: '0 (zero)', l: '1 (one)', I: '1 (one)' };
+
+    const readHex = (text, joined) => {
+      let [neg, t] = sign(bare(text));
+      const c = /^0x/i.test(t);
+      t = t.replace(PREFIX, '');
+      t = c ? t.replace(/(?:ul{0,2}|l{1,2}u?|n|h)$/i, '') : t.replace(/h$/i, '');
+      t = t.replace(/[\s_]/g, '');
+      if (!t) return { src: bare(text), err: 'Type the digits of the number.' };
+      const wrong = [...t].find(x => !/[0-9a-f]/i.test(x));
+      if (wrong === '.') return { src: bare(text), err: 'Only whole numbers work here, without a point.' };
+      if (wrong) return { src: bare(text), err: `"${wrong}" is not a hex digit. ` + (LOOKS[wrong] ? `Did you mean ${LOOKS[wrong]}?` : 'Hex uses 0 to 9 and A to F.') };
+      if (t.length > MOST_DIGITS) return { src: bare(text).slice(0, 12) + '...', err: TOO_LONG };
+      const bits = /^0b[01]+$/i.test(bare(text));
+      t = t.toUpperCase();
+      const v = BigInt('0x' + t);
+      return { src: t, value: neg ? -v : v, neg: neg && v > 0n, joined, bits };
+    };
+    const readDec = (text, joined) => {
+      let [neg, t] = sign(bare(text));
+      const src = bare(text);
+      if (!t) return { src, err: 'Type the digits of the number.' };
+      if (/^0x/i.test(t)) return { src, err: 'This is a hex number. Set the switch to Hex to decimal.' };
+      if (/,/.test(t) && !/^[1-9]\d{0,2}(?:,\d{2,3})*,\d{3}$/.test(t) && /^[\d,]+$/.test(t)) return { src, err: 'Commas work between thousands, as in 1,234,567. For several numbers, use one line each.' };
+      if (/^\d{3},/.test(t)) joined = joined || 'commas';
+      t = t.replace(/[\s_,]/g, '');
+      const wrong = [...t].find(x => !/\d/.test(x));
+      if (wrong === '.') return { src, err: 'Only whole numbers work here, without a point.' };
+      if (wrong) return { src, err: `"${wrong}" is not a decimal digit. ` + (/[a-f]/i.test(wrong) ? 'To read hex, set the switch to Hex to decimal.' : LOOKS[wrong] ? `Did you mean ${LOOKS[wrong]}?` : 'Decimal uses 0 to 9.') };
+      const v = t.length > MOST_DIGITS * 1.21 ? 1n << 40000n : BigInt(t);
+      if (v >> BigInt(MOST_DIGITS * 4)) return { src: src.slice(0, 12) + '...', err: TOO_LONG };
+      return { src: String(v), value: neg ? -v : v, neg: neg && v > 0n, joined };
+    };
+    // Spaces can group the digits of one number (DE AD BE EF, 1 000 000) or part several numbers (1F4 2A0 7).
+    const oneNumber = parts => {
+      const first = sign(bare(parts[0]))[1].replace(mode === 'hex' ? PREFIX : /^$/, ''), rest = parts.slice(1);
+      if (mode === 'dec') return /^\d{0,3}$/.test(first) && rest.every(p => /^\d{3}$/.test(p));
+      const n = rest[0].length;
+      return [2, 4, 8].includes(n) && first.length <= n && rest.every(p => p.length === n && /^[0-9a-f]+$/i.test(p));
+    };
+    const read = text => text.replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').split(/\r?\n/).flatMap((line, row) => line.split('\t').flatMap((cell, column) => {
+      const one = mode === 'hex' ? readHex : readDec;
+      const found = cell.split(mode === 'hex' ? /[,;]+/ : /;+|,\s+|,$/).filter(p => p.trim()).flatMap(piece => {
+        const head = /^[+\-\u2212\u2013]?\s*(?:0x)?\s*/i.exec(piece.trim())[0], parts = piece.trim().slice(head.length).split(/\s+/);
+        parts[0] = head.replace(/\s/g, '') + parts[0];
+        if (parts.length === 1) return [one(piece, false)];
+        if (oneNumber(parts)) return [one(piece, true)];
+        return parts.map(p => one(p, false));
+      });
+      if (found.length > 1 && !cell.trim().split(/[\s,;]+/).slice(1).every(p => !p || PREFIX.test(p))) found[0].split = found.length;
+      if (!found.length) found.push({ blank: true });
+      found.forEach(i => { i.line = row + 1; });
+      found[0].tab = column > 0;
+      return found;
+    }));
+
+    // ---- What a value becomes. Negative decimals turn into two's complement, the way computers keep them.
+    const convert = it => {
+      if (mode === 'hex') return { show: comma(it.value), copy: String(it.value), minus: it.neg };
+      const v = it.value, w = v < 0n ? WIDTHS.find(n => v >= -(1n << BigInt(n - 1))) : 0;
+      if (!w) return { show: toHex(v).replace('-', '\u2212'), copy: toHex(v), minus: v < 0n, small: v < 0n };
+      const s = toHex(v + (1n << BigInt(w))).padStart(w / 4, '0');
+      return { show: fours(s), copy: s, width: w };
+    };
+
+    // ---- Printing
+    const wbr = s => s.split(/([ ,])/).flatMap(p => p === ',' ? [',', node('wbr')] : [p]);
+    const total = (show, minus) => {
+      const p = node('p', 'tot' + (minus ? ' minus' : ''), node('strong', '', ...wbr(show)), node('i', '', '*'));
+      p.lastChild.setAttribute('aria-hidden', 'true');
+      p.style.setProperty('--n', show.length);
+      return p;
+    };
+    const line = (name, value, cls = '') => node('p', 'alt' + cls, node('small', '', name), node('span', '', value));
+    const entry = (text, unit) => node('p', 'ent', node('span', '', text), node('small', '', unit));
+    const power = (d, k, n) => n <= 5 ? [`${d} \u00d7 ${comma(16n ** BigInt(k))}`] : [`${d} \u00d7 16`, node('sup', '', String(k))];
+
+    const sumUp = (digits, minus) => {
+      const n = digits.length, ol = node('ol', 'sum' + (minus ? ' minus' : '')), text = [];
+      let most = 0;
+      [...digits].forEach((ch, i) => {
+        const d = HEX.indexOf(ch), k = n - 1 - i, part = comma(BigInt(d) * 16n ** BigInt(k)), mark = node('i', '', minus ? '\u2212' : '+');
+        mark.setAttribute('aria-hidden', 'true');
+        const li = node('li', '', node('b', '', ch), node('span', '', ...power(d, k, n)), node('span', '', part), mark);
+        most = Math.max(most, li.textContent.length + 4);
+        text.push(`${ch}: ${minus ? '-' : ''}${d} \u00d7 ${comma(16n ** BigInt(k))} = ${minus ? '-' : ''}${part}`);
+        ol.append(li);
+      });
+      ol.style.setProperty('--n', most);
+      return [ol, text];
+    };
+    const divideDown = v => {
+      const ol = node('ol', 'sum back'), text = [];
+      let most = 0;
+      do {
+        const q = v / 16n, r = Number(v % 16n);
+        const li = node('li', '', node('span', '', `\u00f7 16 = ${comma(q)}`), node('span', '', `rem ${r}`), node('b', '', HEX[r]));
+        most = Math.max(most, li.textContent.length + 4);
+        text.push(`${comma(v)} \u00f7 16 = ${comma(q)}, remainder ${r}${r > 9 ? ` (${HEX[r]})` : ''}`);
+        ol.append(li);
+        v = q;
+      } while (v > 0n);
+      ol.style.setProperty('--n', most);
+      return [ol, text];
+    };
+
+    const single = it => {
+      const unit = mode === 'hex' ? 'hex' : 'decimal';
+      if (it.err) return [entry(it.src, unit), node('p', 'alt bad', 'No total')];
+      const out = convert(it), v = it.value, abs = v < 0n ? -v : v, hex = abs.toString(16).toUpperCase(), short = hex.length <= 16;
+      const kids = [entry((it.neg ? '\u2212' : '') + (mode === 'hex' ? fours(it.src) : comma(BigInt(it.src))), unit)], tail = [];
+      const long = 'The sum is printed for numbers of up to 16 hex digits.';
+      if (mode === 'hex') {
+        if (short) {
+          const [ol, text] = sumUp(hex, it.neg);
+          kids.push(ol);
+          stepsText = [`${it.neg ? '-' : ''}${it.src} (hex) to decimal`, ...text, `Total: ${it.neg ? '-' : ''}${comma(abs)}`].join('\n');
+        } else kids.push(node('p', 'say', long));
+        const w = WIDTHS.find(n => it.src.length * 4 <= n);
+        if (!it.neg && w && v >> BigInt(w - 1)) {
+          const s = comma(v - (1n << BigInt(w)));
+          tail.push(line(`Signed, ${w} bits`, s, ' minus'));
+          stepsText += `\nAs a signed ${w}-bit number: ${comma(v)} \u2212 ${comma(1n << BigInt(w))} = ${s}`;
+        }
+      } else if (short && (v >= 0n || out.width)) {
+        let from = v;
+        const lines = [];
+        if (v < 0n) {
+          const add = 1n << BigInt(out.width);
+          from = v + add;
+          const step = `${comma(v)} + ${comma(add)} = ${comma(from)}`;
+          const p = node('p', 'sum minus', step);
+          p.style.setProperty('--n', step.length);
+          kids.push(p); lines.push(`${step} (${out.width} bits)`);
+        }
+        const [ol, text] = divideDown(from);
+        kids.push(ol);
+        stepsText = [`${comma(v)} (decimal) to hex`, ...lines, ...text, `From the last remainder to the first: ${out.copy}`].join('\n');
+      } else kids.push(node('p', 'say', out.small ? 'Too far below zero for 64 bits, so it keeps its minus sign.' : long));
+      kids.push(total(mode === 'dec' && !out.width ? out.show.replace(/[0-9A-F]+/, fours) : out.show, out.minus));
+      if (out.width) {
+        WIDTHS.filter(n => n >= out.width).forEach(n => tail.push(line(`${n} bits`, fours(toHex(v + (1n << BigInt(n)))))));
+      } else if (short && v >= 0n) {
+        tail.push(line('Binary', fours(v.toString(2).padStart(hex.length * 4, '0'))), line('Octal', v.toString(8)));
+      }
+      return [...kids, ...tail];
+    };
+    const MOST = 300;
+    const list = items => {
+      const ol = node('ol', 'rows'), late = items.slice(MOST).filter(i => i.err).slice(0, MOST);
+      [...items.slice(0, MOST), ...late].forEach(it => {
+        const out = it.err ? null : convert(it), src = it.err ? it.src : (it.neg ? '\u2212' : '') + (mode === 'hex' ? fours(it.src) : comma(BigInt(it.src)));
+        ol.append(node('li', it.err ? 'bad' : '', node('span', '', src), node('b', out && out.minus ? 'minus' : '', ...(out ? wbr(mode === 'dec' && !out.width ? out.show.replace(/[0-9A-F]+/, fours) : out.show) : [it.err]))));
+      });
+      return items.length > MOST ? [node('p', 'say', `The first ${MOST} of ${comma(BigInt(items.length))} numbers${late.length ? ', then the ones that could not be read' : ''}. Copy takes all of them.`), ol] : [ol];
+    };
+
+    // The red rings in the table show the digits of the number, as far as the table reaches.
+    const ring = v => {
+      const fits = v != null && v >= 0n && v < 65536n, digits = (fits ? v : 500n).toString(16).toUpperCase(), n = digits.length;
+      document.querySelectorAll('.places .on').forEach(c => c.classList.remove('on'));
+      const parts = [...digits].map((ch, i) => {
+        const cell = $('hd-places').rows[HEX.indexOf(ch)].cells[5 - n + i];
+        cell.classList.add('on');
+        return cell.textContent;
+      });
+      tell(example, `For ${digits} that is ${parts.join(' + ')}${n > 1 ? ' = ' + comma(BigInt('0x' + digits)) : ''}.`);
+    };
+
+    const tell = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let talk, before = print.textContent;
+    const fitTape = () => {
+      const out = tape.classList.contains('out');
+      moreBtn.hidden = !out && feed.scrollHeight <= feed.clientHeight + 4;
+      tell(moreBtn, out ? 'Shorter tape' : 'Whole tape');
+      moreBtn.setAttribute('aria-expanded', out);
+    };
+    const render = () => {
+      const typed = input.value.trim(), all = input.value.length > MOST_TEXT ? [{ src: '', err: 'This is more than 200,000 characters. Paste it in parts.', line: 1 }] : read(typed ? input.value.trimEnd() : MODES[mode].sample), items = all.filter(i => !i.blank), one = items.length === 1;
+      settle();
+      stepsText = '';
+      // One line for each entry, cells of a row side by side, and nothing where an entry could not be read.
+      copyText = all.map((i, k) => (k && !one ? i.tab ? '\t' : '\n' : '') + (i.blank || i.err ? '' : convert(i).copy)).join('');
+      print.replaceChildren(...(one ? single(items[0]) : list(items)));
+      stepsText = stepsText.replace(/\u2212/g, '-');
+      const good = items.filter(i => !i.err), wrong = items.length - good.length, joined = items.find(i => i.joined), split = items.filter(i => i.split);
+      clean = !wrong;
+      if (wrong) stepsText = '';
+      copyBtn.disabled = !good.length;
+      stepsBtn.hidden = !stepsText;
+      copyBtn.dataset.name = one ? 'Copy result' : `Copy all ${comma(BigInt(good.length))}`;
+      tell(copyBtn, copyBtn.dataset.name);
+      tell(note, [
+        !typed ? '' : one && wrong ? items[0].err : wrong ? `${wrong} of ${comma(BigInt(items.length))} entries could not be read. The first is on line ${items.find(i => i.err).line}.` : '',
+        typed && split.length ? `Line ${split[0].line} was read as ${split[0].split} entries.${split.length > 1 ? ' More lines were split too.' : ''}` : '',
+        typed && one && items[0].bits ? 'Read as a hex number. For binary, use the binary converter.' : '',
+        typed && joined && !joined.err ? `Read as one number, ${joined.neg ? '\u2212' : ''}${joined.src}.${joined.joined === 'commas' ? '' : ' Put separate numbers on separate lines.'}` : ''
+      ].filter(Boolean).join(' '));
+      note.classList.toggle('calm', !wrong);
+      input.setAttribute('aria-invalid', !!typed && wrong > 0);
+      ring(one && !items[0].err ? items[0].value : null);
+      fitTape();
+      feed.scrollTop = feed.scrollHeight;
+      if (print.textContent !== before && !calm.matches && print.animate) print.animate([{ transform: 'translateY(15px)' }, { transform: 'none' }], { duration: 120, easing: 'steps(3)' });
+      before = print.textContent;
+      clearTimeout(talk);
+      talk = setTimeout(() => {
+        if (!typed) return tell(said, '');
+        const r = one && !wrong && convert(items[0]);
+        tell(said, r ? `${items[0].neg ? 'minus ' : ''}${items[0].src} is ${r.show.replace('\u2212', 'minus ')}${note.textContent ? '. ' + note.textContent : ''}` : note.textContent || `${good.length} numbers converted`);
+      }, 700);
+    };
+
+    // ---- Copying
+    let back;
+    const settle = () => { clearTimeout(back); [copyBtn, stepsBtn].forEach(b => { if (b.dataset.name) tell(b, b.dataset.name); }); };
+    const copy = async (btn, text) => {
+      let ok = true;
+      said.textContent = '';
+      try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
+      settle();
+      if (ok) { tell(btn, 'Copied'); tell(said, 'Copied'); }
+      else { const result = btn === copyBtn && print.querySelector('.tot strong'); getSelection().selectAllChildren(result || print); tell(btn, 'Selected'); tell(note, `Copying is blocked here. The ${result ? 'result' : 'tape'} is selected, so copy it by hand.`); note.classList.remove('calm'); tell(said, note.textContent); }
+      back = setTimeout(settle, 1800);
+    };
+    copyBtn.addEventListener('click', () => copy(copyBtn, copyText));
+    stepsBtn.addEventListener('click', () => copy(stepsBtn, stepsText));
+    moreBtn.addEventListener('click', () => { tape.classList.toggle('out'); fitTape(); feed.scrollTop = feed.scrollHeight; });
+
+    // ---- The keys of the machine. They write at the cursor, and on a phone they leave its keyboard closed.
+    let mouse = false;
+    keys.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; if (mouse) e.preventDefault(); });
+    keys.addEventListener('click', e => {
+      const k = e.target.closest('button')?.dataset.k;
+      if (!k) return;
+      let a = input.selectionStart, b = input.selectionEnd;
+      if (k === 'clear') { a = 0; b = input.value.length; }
+      else if (k === 'back' && a === b) a = Math.max(0, a - 1);
+      const text = { clear: '', back: '', next: '\n' }[k] ?? k;
+      if (k === 'next' && !input.value.slice(0, a).split('\n').pop().trim()) return;
+      input.setRangeText(text, a, b, 'end');
+      if (mouse) input.focus();
+      render();
+      input.scrollTop = input.scrollHeight;
+    });
+    const NAMES = { Backspace: 'back', Enter: 'next', '\u2212': '-' };
+    const tapKey = (e, on) => { const k = NAMES[e.key] || e.key.toUpperCase(); for (const b of keys.children) if (b.dataset.k === k) b.classList.toggle('down', on); };
+    input.addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey) tapKey(e, true); });
+    addEventListener('keyup', () => keys.querySelectorAll('.down').forEach(b => b.classList.remove('down')));
+    input.addEventListener('blur', () => keys.querySelectorAll('.down').forEach(b => b.classList.remove('down')));
+
+    // ---- The switch turns the machine round. What was typed stays if it can be read the other way (500), and comes back
+    // when the switch does. Otherwise (1F4) the result becomes the new entry.
+    const setMode = m => {
+      const text = input.value, next = copyText, fine = clean && text.trim();
+      mode = m;
+      if (carried && text === carried.to) { input.value = carried.from; carried = null; }
+      else if (fine && read(text.trimEnd()).some(i => i.err)) { carried = { from: text, to: next }; input.value = next; }
+      else carried = null;
+      tell(label, MODES[m].label);
+      input.placeholder = MODES[m].sample;
+      keys.querySelectorAll('.af').forEach(b => { b.disabled = m === 'dec'; });
+      render();
+    };
+    document.querySelectorAll('[name="hd-way"]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+    input.addEventListener('input', render);
+
+    // ---- Chrome takes many seconds to delete thousands of lines from a text box, so replacing all of a long list is done here.
+    const allOfALongList = () => input.value.length > 2000 && input.selectionStart === 0 && input.selectionEnd === input.value.length;
+    input.addEventListener('paste', e => {
+      const text = e.clipboardData.getData('text/plain');
+      if (text && allOfALongList()) { e.preventDefault(); input.value = text; render(); }
+    });
+    input.addEventListener('beforeinput', e => {
+      const del = e.inputType.startsWith('delete');
+      if (allOfALongList() && e.cancelable && (del || e.inputType === 'insertText' && e.data)) { e.preventDefault(); input.value = del ? '' : e.data; render(); }
+    });
+    let width = 0;
+    new ResizeObserver(() => { if (feed.clientWidth !== width) { width = feed.clientWidth; fitTape(); feed.scrollTop = feed.scrollHeight; } }).observe(feed);
+    document.fonts.ready.then(() => { fitTape(); feed.scrollTop = feed.scrollHeight; });
+    // A browser may bring back the switch and the text after a reload, some only once the page is shown.
+    const sync = () => { const way = document.querySelector('[name="hd-way"]:checked').value; if (way !== mode) { clean = false; setMode(way); } else render(); };
+    sync();
+    addEventListener('pageshow', sync);
+
+(function() {
+  const KEY = '30e570c5-aeeb-439d-8a8a-bd2516a5dc5d';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const form = document.getElementById('tool-feedback-form');
+  const status = document.getElementById('tool-feedback-status');
+  if (!form || !status) return;
+  const toolName = (document.title || 'tool').trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    fd.set('access_key', KEY);
+    fd.set('subject', '[' + toolName + '] Improvement suggestion');
+    fd.set('from_name', toolName);
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending';
+    status.textContent = ''; delete status.dataset.kind;
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if (data.success) { form.reset(); status.textContent = 'Thanks, your suggestion is in.'; status.dataset.kind = 'ok'; }
+      else { status.textContent = data.message || 'Sorry, that did not go through. Try again later?'; status.dataset.kind = 'error'; }
+    } catch (err) { status.textContent = 'Network error. Try again?'; status.dataset.kind = 'error'; }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  });
+})();
+    </script>
+</body>
+</html>
