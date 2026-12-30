@@ -368,7 +368,7 @@
     "related": [
       "webp-to-jpg",
       "svg-to-png",
-      "image-compressor"
+      "jfif-to-jpg"
     ]
   },
   {
@@ -379,8 +379,20 @@
     "category": "media",
     "related": [
       "webp-to-png",
-      "compress-image-to-kb",
-      "image-compressor"
+      "jfif-to-jpg",
+      "compress-image-to-kb"
+    ]
+  },
+  {
+    "name": "JFIF to JPG Converter",
+    "description": "Give JFIF pictures a .jpg name without saving them again, one or a hundred at once, in a photo album with label-maker tape. One ZIP to download.",
+    "url": "https://tools.muhammadhassaanjaved.com/jfif-to-jpg/",
+    "icon": "image",
+    "category": "media",
+    "related": [
+      "webp-to-jpg",
+      "webp-to-png",
+      "compress-image-to-kb"
     ]
   },
   {

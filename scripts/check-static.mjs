@@ -70,8 +70,8 @@ for (const tool of tools) {
 const staticLinks = (hubHtml.match(/class="crusher-tool-card hub-card"/g) || []).length;
 assert(staticLinks === tools.length, `index.html has ${staticLinks} tool cards but tools.json lists ${tools.length}`);
 
-// svg-to-png, webp-to-png and webp-to-jpg carry one converter (scripts/sync-converter.mjs).
-const converterPages = ['svg-to-png', 'webp-to-png', 'webp-to-jpg'];
+// svg-to-png, webp-to-png, webp-to-jpg and jfif-to-jpg carry one converter (scripts/sync-converter.mjs).
+const converterPages = ['svg-to-png', 'webp-to-png', 'webp-to-jpg', 'jfif-to-jpg'];
 const converters = await Promise.all(converterPages.map((slug) => readFile(join(repoRoot, slug, 'index.html'), 'utf8')));
 for (const part of ['CSS', 'JS']) {
   const [original, ...copies] = converters.map((html) => (html.match(new RegExp(`/\\* CONVERTER-${part}-START[\\s\\S]*?/\\* CONVERTER-${part}-END \\*/`)) || [])[0]);

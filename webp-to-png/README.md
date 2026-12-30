@@ -10,7 +10,7 @@ This tool is a **world page**: the page is a physical object from the tool's own
 
 ## Shared converter
 
-`svg-to-png`, `webp-to-png` and `webp-to-jpg` are one converter on three pages. The styles and the script between the `CONVERTER-*-START/END` comments are the same on all of them. Edit them in `svg-to-png/index.html`, then run `npm run build`, which copies them to the other two. `npm run check:static` fails when they differ.
+`svg-to-png`, `webp-to-png`, `webp-to-jpg` and `jfif-to-jpg` are one converter on four pages. The styles and the script between the `CONVERTER-*-START/END` comments are the same on all of them. Edit them in `svg-to-png/index.html`, then run `npm run build`, which copies them to the others. `npm run check:static` fails when they differ.
 
 ## Privacy
 

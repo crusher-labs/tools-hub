@@ -146,21 +146,79 @@
       .foot a { padding:8px 0; }
     }
 
-    /* The JPG page. A JPG lets nothing shine through, so here the pictures are paper prints on the lab's trimming mat. */
-    [data-makes="jpg"] body { --edge:#e4e2dc; background:#e4e2dc; }
-    [data-makes="jpg"] .rail { background:repeating-linear-gradient(90deg, #57616a 0 1px, transparent 1px 50px) 0 100% / 100% 13px no-repeat, repeating-linear-gradient(90deg, #7b858d 0 1px, transparent 1px 10px) 0 100% / 100% 7px no-repeat, linear-gradient(180deg, #f1f3f4 0, var(--metal) 60%, #bcc3c9 100%); }
-    [data-makes="jpg"] .rail div { padding-bottom:26px; }
-    [data-makes="jpg"] .table { padding:20px 24px 28px; border-radius:10px; color:#fff; box-shadow:0 0 0 1px #12382f, 0 14px 26px -10px rgba(20,40,35,.55);
+    /* WebP to JPG. A JPG lets nothing shine through, so here the pictures are paper prints on the lab's trimming mat. */
+    [data-world="trimming-mat"] body { --edge:#e4e2dc; background:#e4e2dc; }
+    [data-world="trimming-mat"] .rail { background:repeating-linear-gradient(90deg, #57616a 0 1px, transparent 1px 50px) 0 100% / 100% 13px no-repeat, repeating-linear-gradient(90deg, #7b858d 0 1px, transparent 1px 10px) 0 100% / 100% 7px no-repeat, linear-gradient(180deg, #f1f3f4 0, var(--metal) 60%, #bcc3c9 100%); }
+    [data-world="trimming-mat"] .rail div { padding-bottom:26px; }
+    [data-world="trimming-mat"] .table { padding:20px 24px 28px; border-radius:10px; color:#fff; box-shadow:0 0 0 1px #12382f, 0 14px 26px -10px rgba(20,40,35,.55);
       background:linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px) 11px 11px / 190px 190px, linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px) 11px 11px / 190px 190px, linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px) 11px 11px / 38px 38px, linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px) 11px 11px / 38px 38px, #1d5547; }
-    [data-makes="jpg"] .table :focus-visible { outline-color:#fff; }
-    [data-makes="jpg"] .table .plain { border-color:#fff; color:#fff; background:#1d5547; } [data-makes="jpg"] .table .plain:hover { background:#fff; color:var(--ink); }
-    [data-makes="jpg"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:26px 22px; }
-    [data-makes="jpg"] .mount { flex:none; display:flex; flex-direction:column; color:var(--ink); background:#fff; border-radius:1px; padding:14px 14px 9px; box-shadow:0 1px 1px rgba(0,0,0,.4), 0 14px 20px -8px rgba(0,0,0,.6); }
-    [data-makes="jpg"] .mount header { order:1; margin:auto 0 0; padding:7px 1px 0; border-radius:0; background:none; color:var(--band); } [data-makes="jpg"] .facts { padding-bottom:8px; } [data-makes="jpg"] .mount header::before { content:''; flex:0 0 100%; margin-bottom:6px; border-top:1px solid #d5d5cf; }
-    [data-makes="jpg"] .gate { border-radius:0; box-shadow:0 0 0 1px rgba(0,0,0,.13); } [data-makes="jpg"] .gate.solid, [data-makes="jpg"] .solid .glass { background:#fff; } [data-makes="jpg"] .gate .wait { border-radius:0; color:var(--ink); }
-    [data-makes="jpg"] .get { background:#ffd54a; color:var(--ink); } [data-makes="jpg"] .get:hover { background:#ffe58f; }
-    [data-makes="jpg"] .act .out { border-color:#fff; }
-    @media (max-width: 860px) { [data-makes="jpg"] .rail div { padding-bottom:20px; } [data-makes="jpg"] .table { padding:12px 12px 18px; } [data-makes="jpg"] .mount { padding:9px 9px 6px; } [data-makes="jpg"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:18px 12px; } [data-makes="jpg"] .slides:not(.one) .get { flex-basis:auto; } [data-makes="jpg"] .mount header em { display:none; } }
+    [data-world="trimming-mat"] .table :focus-visible { outline-color:#fff; }
+    [data-world="trimming-mat"] .table .plain { border-color:#fff; color:#fff; background:#1d5547; } [data-world="trimming-mat"] .table .plain:hover { background:#fff; color:var(--ink); }
+    [data-world="trimming-mat"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:26px 22px; }
+    [data-world="trimming-mat"] .mount { flex:none; display:flex; flex-direction:column; color:var(--ink); background:#fff; border-radius:1px; padding:14px 14px 9px; box-shadow:0 1px 1px rgba(0,0,0,.4), 0 14px 20px -8px rgba(0,0,0,.6); }
+    [data-world="trimming-mat"] .mount header { order:1; margin:auto 0 0; padding:7px 1px 0; border-radius:0; background:none; color:var(--band); } [data-world="trimming-mat"] .facts { padding-bottom:8px; } [data-world="trimming-mat"] .mount header::before { content:''; flex:0 0 100%; margin-bottom:6px; border-top:1px solid #d5d5cf; }
+    [data-world="trimming-mat"] .gate { border-radius:0; box-shadow:0 0 0 1px rgba(0,0,0,.13); } [data-world="trimming-mat"] .gate.solid, [data-world="trimming-mat"] .solid .glass { background:#fff; } [data-world="trimming-mat"] .gate .wait { border-radius:0; color:var(--ink); }
+    [data-world="trimming-mat"] .get { background:#ffd54a; color:var(--ink); } [data-world="trimming-mat"] .get:hover { background:#ffe58f; }
+    [data-world="trimming-mat"] .act .out { border-color:#fff; }
+    @media (max-width: 860px) { [data-world="trimming-mat"] .rail div { padding-bottom:20px; } [data-world="trimming-mat"] .table { padding:12px 12px 18px; } [data-world="trimming-mat"] .mount { padding:9px 9px 6px; } [data-world="trimming-mat"] .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:18px 12px; } [data-world="trimming-mat"] .slides:not(.one) .get { flex-basis:auto; } [data-world="trimming-mat"] .mount header em { display:none; } }
+
+    .tool-feedback ::placeholder { color:inherit; opacity:.8; }
+
+    /* JFIF to JPG. The picture is fine and only its label is wrong, so here it is a print in a photo album that gets a new strip of label tape. */
+    [data-world="photo-album"] {
+      --tape:#b3122a; --leaf:#262322; --chalk:#f6f1e6; --edge:#ebe2cf;
+      font-variant-ligatures:no-common-ligatures; /* "fi" drawn as one letter would hide what .jfif says */
+      body { background:repeating-linear-gradient(92deg, rgba(120,90,40,.05) 0 1px, transparent 1px 5px), var(--edge); }
+      h1, h2, .mount header b, .pick, code, .maker { font-family:'Overpass Mono', ui-monospace, Consolas, monospace; font-weight:700; }
+      .rail { background:repeating-linear-gradient(0deg, rgba(255,255,255,.055) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px), #21465a; border-bottom:0; box-shadow:0 -5px 0 #16313f inset, 0 6px 14px rgba(50,40,20,.35); }
+      .rail div { align-items:center; padding:24px 24px 27px; }
+      h1, .pick, .mount header b { color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34) 0, rgba(255,255,255,.06) 9%, transparent 30% 78%, rgba(0,0,0,.24) 100%), var(--strip, var(--tape)); text-transform:uppercase; text-shadow:0 0 1px #fff, 0 1.5px 1px rgba(40,0,5,.55); }
+      h1 { padding:9px 20px 8px 22px; letter-spacing:.13em; font-size:clamp(18px, 2.3vw, 29px); transform:rotate(-.7deg); box-shadow:0 2px 4px rgba(0,0,0,.5); }
+      .lede { color:#fff; font-size:16.5px; }
+
+      /* The label maker. */
+      .slip { padding:16px 18px 0; border-top:0; border-radius:14px; background:linear-gradient(160deg, #bfe0d6 0, #92c4b7 60%, #78aea1 100%); box-shadow:0 2px 0 rgba(255,255,255,.6) inset, 0 -5px 0 #5d9184 inset, 0 2px 3px rgba(40,50,40,.4), 0 16px 26px -10px rgba(50,50,30,.55); }
+      .pick { min-height:58px; border-radius:2px; letter-spacing:.07em; box-shadow:0 2px 4px rgba(0,30,25,.5); }
+      .pick:hover { --strip:#8f0a1f; }
+      .slip .tip, legend { color:#12342c; } fieldset { border-color:#5d9184; } .ticks input[type="radio"] { accent-color:#12342c; }
+      .maker { display:block; width:calc(100% + 34px); margin:6px 0 0 -34px; overflow:visible; }
+
+      /* The album: a black leaf on two brass posts, with more leaves under it. */
+      .table { padding:24px 28px 32px 74px; color:var(--chalk); border-radius:3px 12px 12px 3px; background:radial-gradient(circle at 26px 74px, #e6c877 0 5px, #9a7a2c 6px 10px, #0d0c0b 11px 12px, transparent 13px), radial-gradient(circle at 26px calc(100% - 74px), #e6c877 0 5px, #9a7a2c 6px 10px, #0d0c0b 11px 12px, transparent 13px), linear-gradient(90deg, #33302e 0 50px, #0f0e0d 51px 53px, transparent 54px), repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 5px), var(--leaf); box-shadow:5px 5px 0 -1px #37322f, 6px 6px 0 -1px #14110f, 10px 10px 0 -2px #37322f, 11px 11px 0 -2px #14110f, 0 20px 30px -8px rgba(50,40,20,.6); }
+      .table :focus-visible { outline-color:#ffd54a; }
+      .table .plain { border-color:var(--chalk); color:var(--chalk); } .table .plain:hover { background:var(--chalk); color:var(--ink); }
+      .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(184px, 1fr)); gap:34px 24px; }
+      .mount { flex:none; display:flex; flex-direction:column; padding:7px 7px 0; border-radius:0; background:none; box-shadow:none; }
+      .gate { order:-1; border-radius:0; border:7px solid #fffdf7; background:#fffdf7; box-shadow:0 1px 2px #000, 0 8px 14px -4px #000; }
+      .gate.solid, .solid .glass { background:#fffdf7; }
+      .gate { display:grid; } .gate .wait { position:relative; inset:0; border-radius:0; background:none; color:var(--ink); } /* a long message makes the print taller */
+      .gate::after { content:''; position:absolute; z-index:1; inset:-14px; pointer-events:none; background:linear-gradient(135deg, #d9c7a0 21px, #a08a5c 22px, transparent 22.5px) 0 0, linear-gradient(225deg, #d9c7a0 21px, #a08a5c 22px, transparent 22.5px) 100% 0, linear-gradient(45deg, #d9c7a0 21px, #a08a5c 22px, transparent 22.5px) 0 100%, linear-gradient(315deg, #d9c7a0 21px, #a08a5c 22px, transparent 22.5px) 100% 100%; background-size:34px 34px; background-repeat:no-repeat; }
+      .mount header { flex-wrap:nowrap; align-items:center; margin:19px 0 2px -7px; padding:0; background:none; }
+      .mount header b { --strip:#2d5878; padding:4px 9px 3px 10px; font-size:16px; letter-spacing:.12em; line-height:1.4; }
+      .mount header i { font-size:14px; }
+      .mount header i + b { --strip:var(--tape); transform:rotate(-3deg); box-shadow:0 2px 4px #000; } .mount header em { display:none; }
+      .facts { color:#d8d0c1; } .name, .facts { margin-left:-7px; } .note { margin-left:0; }
+      .get { background:var(--chalk); color:var(--ink); } .get:hover { background:#fff; }
+      .act .out { border-color:var(--chalk); background:none; color:var(--chalk); } .act .out:hover { background:var(--chalk); color:var(--ink); }
+
+      .talk, .faq, .faq details, .sizes td, .sizes th { border-color:#bda97c; }
+      h2 { font-size:21px; }
+      .sizes th { width:29%; font-weight:700; } .sizes td:last-child { font-weight:400; }
+      code { padding:1px 5px; background:#fffaf0; box-shadow:0 0 0 1px #cbb98e; font-size:.94em; overflow-wrap:anywhere; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+      .tool-feedback summary::before { color:var(--tape); }
+      body.over::after { content:'Drop to put them in the album'; }
+
+      @media (max-width: 860px) {
+        .rail div { padding:15px 14px 18px; } h1 { padding:7px 12px 6px; letter-spacing:.07em; }
+        .slip { padding:14px 14px 18px; } .maker { display:none; }
+        .table { padding:16px 14px 22px 42px; background:radial-gradient(circle at 14px 60px, #e6c877 0 3px, #9a7a2c 4px 6px, #0d0c0b 7px 8px, transparent 9px), radial-gradient(circle at 14px calc(100% - 60px), #e6c877 0 3px, #9a7a2c 4px 6px, #0d0c0b 7px 8px, transparent 9px), linear-gradient(90deg, #33302e 0 27px, #0f0e0d 28px 29px, transparent 30px), var(--leaf); }
+        .slides:not(.one) { grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:26px 18px; }
+        .table .plain { padding:0 11px; } .mount { padding:5px 5px 0; } .gate { border-width:5px; } .gate .wait { padding:12px 9px; font-size:13.5px; line-height:1.35; } .gate::after { inset:-10px; background-size:26px 26px; }
+        .mount header { margin:15px 0 2px -5px; } .name, .facts { margin-left:-5px; } .mount header b { padding:3px 6px 2px 7px; font-size:13.5px; letter-spacing:.08em; }
+        .slides:not(.one) .get { flex-basis:auto; }
+        .sizes th { width:34%; }
+      }
+    }
     .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
     .tool-feedback summary::-webkit-details-marker { display:none; }
     .tool-feedback summary::before { content:'+'; font-weight:700; }
@@ -260,7 +318,7 @@
           "name": "Can I turn a .jfif file into a .jpg?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A .jfif file is a JPG under another name. Drop it here and you get the same picture back, unchanged, with a name that ends in .jpg."
+            "text": "Yes. A .jfif file is a JPG under another name. Drop it here and you get the same picture back, unchanged, with a name that ends in .jpg. The JFIF to JPG page also shows how to rename a whole folder yourself."
           }
         },
         {
@@ -348,7 +406,7 @@
             <button type="button" class="plain" id="zip" hidden>Download all (ZIP)</button>
             <button type="button" class="plain" id="clear" hidden>Clear the table</button>
           </div>
-          <ul class="slides" id="slides" data-sample="These are samples. Your files take their place."></ul>
+          <ul class="slides" id="slides" data-place="table" data-sample="These are samples. Your files take their place."></ul>
         </section>
       </div>
 
@@ -373,14 +431,14 @@
           <details><summary>Can I convert many WebP files at once?</summary><p>Yes, up to 100. Choose or drop them together, then press "Download all (ZIP)". Very large photos take longer and need more memory.</p></details>
           <details><summary>What happens to a transparent background?</summary><p>A JPG cannot be transparent, so the clear parts are filled with white, black or a color you pick. The print says so when that happens.</p></details>
           <details><summary>Is the JPG as good as the WebP?</summary><p>Nearly. Every time a picture is saved as a JPG it loses a little detail, and what the WebP had already dropped does not come back. At 90% the difference is hard to see in a photo.</p></details>
-          <details><summary>Can I turn a .jfif file into a .jpg?</summary><p>Yes. A .jfif file is a JPG under another name. Drop it here and you get the same picture back, unchanged, with a name that ends in .jpg.</p></details>
+          <details><summary>Can I turn a .jfif file into a .jpg?</summary><p>Yes. A .jfif file is a JPG under another name. Drop it here and you get the same picture back, unchanged, with a name that ends in .jpg. The <a href="https://tools.muhammadhassaanjaved.com/jfif-to-jpg/">JFIF to JPG</a> page also shows how to rename a whole folder yourself.</p></details>
           <details><summary>What happens to an animated WebP?</summary><p>You get its first frame. A JPG holds one still picture.</p></details>
           <details><summary>Can I do this without a website?</summary><p>Yes, on many computers. On Windows 11, open the picture in Paint and save it as a JPEG picture, one file at a time. On a Mac, if Preview opens it, choose File, then Export, and pick JPEG.</p></details>
           <details><summary>Are the date and location in my photo kept?</summary><p>No. The JPG holds the picture only, so camera details, the date and the location stay behind in the old file. The exception is a file that was a JPG already: it is passed on unchanged, with everything in it.</p></details>
           <details><summary>Are my files uploaded?</summary><p>No. The JPG is made by your own browser, and the files stay on your device.</p></details>
         </div>
       </section>
-      <div class="foot"><span>Set in Michroma and Public Sans.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/webp-to-png/">WebP to PNG Converter</a><a href="https://tools.muhammadhassaanjaved.com/compress-image-to-kb/">Compress Image to KB</a><a href="https://tools.muhammadhassaanjaved.com/image-compressor/">Image Compressor</a></div><!-- RELATED-TOOLS-END -->
+      <div class="foot"><span>Set in Michroma and Public Sans.</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/webp-to-png/">WebP to PNG Converter</a><a href="https://tools.muhammadhassaanjaved.com/jfif-to-jpg/">JFIF to JPG Converter</a><a href="https://tools.muhammadhassaanjaved.com/compress-image-to-kb/">Compress Image to KB</a></div><!-- RELATED-TOOLS-END -->
       <details class="tool-feedback ">
       <summary>Suggest an improvement</summary>
       <form id="tool-feedback-form" novalidate>
@@ -592,6 +650,7 @@
 
     // ---- The slides ----
     const kb = n => n < 1024 ? n + ' bytes' : n < 1048576 ? Math.round(n / 1024).toLocaleString('en-US') + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+    const isJfif = it => it.kind === 'JPG' && /\.jfif$/i.test(it.name); // the same format under another name
     const outName = it => (it.name.replace(/\.[^.]+$/, '') || 'picture') + EXT;
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const forget = it => { [it.url, it.viewUrl, it.thumbUrl].forEach(u => u && URL.revokeObjectURL(u)); it.url = it.viewUrl = it.thumbUrl = ''; };
@@ -600,7 +659,7 @@
     const build = it => {
       const li = it.li = el('li', 'slide'), mount = el('div', 'mount'), head = el('header'), act = el('div', 'act');
       li.dataset.from = it.kind;
-      head.append(el('b', '', it.kind === 'WEBP' ? 'WebP' : it.kind), el('i', '', 'to'), el('b', '', OUT)); if (it.sample) head.append(el('em', '', 'Sample'));
+      head.append(el('b', '', it.kind === 'WEBP' ? 'WebP' : isJfif(it) ? 'JFIF' : it.kind), el('i', '', 'to'), el('b', '', OUT)); if (it.sample) head.append(el('em', '', 'Sample'));
       it.gate = el('div', 'gate'); it.wait = el('div', 'wait', 'Developing...'); it.gate.append(it.wait);
       it.facts = el('p', 'facts'); it.note = el('p', 'note');
       mount.append(head, it.gate, el('p', 'name', it.name), it.facts);
@@ -618,8 +677,9 @@
       });
       act.append(it.get, ...(JPG ? [] : [it.copy]), out); // browsers copy pictures as PNG only
       li.append(mount, act, it.note); list.append(li);
-      it.gate.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
-      it.gate.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && it.url) { const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left, e.clientY - r.top); } });
+      const over = e => { if (!it.url) return; const r = it.gate.getBoundingClientRect(); look(it, e.clientX - r.left - it.gate.clientLeft, e.clientY - r.top - it.gate.clientTop); }; // the frame of a print is a border
+      it.gate.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') over(e); });
+      it.gate.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') over(e); });
       it.gate.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && items.length > 1) loupe.remove(); });
     };
     const paint = it => {
@@ -630,7 +690,7 @@
       it.gate.classList.toggle('dark', it.out.dark); it.gate.classList.toggle('solid', !it.out.clear); // the checks stand for transparency only
       it.get.href = it.url; it.get.download = outName(it); it.copy.disabled = false;
       it.facts.textContent = it.out.w + ' \u00d7 ' + it.out.h + ' px' + (it.out.clear ? ', transparent' : '') + '\n' + kb(it.blob.size) + (it.svg || it.out.kept ? '' : ', was ' + kb(it.file.size));
-      it.note.textContent = [...(it.svg ? it.svg.notes : []), it.out.kept ? 'This was a JPG already, so it is passed on unchanged.' : '', it.moving ? 'This picture moves. The ' + OUT + ' holds its first frame.' : '', it.out.filled ? 'A JPG cannot be transparent. The clear parts are ' + ({ '#ffffff': 'white', '#000000': 'black' }[it.out.filled] || 'filled with your color') + ' now.' : '', !it.out.empty ? '' : it.svg ? 'The ' + OUT + ' is empty. This browser drew nothing from the file.' : 'There is nothing to see in this picture, all of it is transparent.', it.out.alpha ? 'At this size the PNG keeps an alpha channel, although nothing in it is transparent.' : ''].filter(Boolean).join(' ');
+      it.note.textContent = [...(it.svg ? it.svg.notes : []), !it.out.kept ? (JPG && /\.(jfif|jpe?g)$/i.test(it.name) ? 'This file was ' + (it.kind === 'WEBP' ? 'WebP' : it.kind) + ' inside, so it was saved as a new JPG.' : '') : isJfif(it) ? 'Same file, new name. It was not saved again.' : 'This was a JPG already, so it is passed on unchanged.', it.moving ? 'This picture moves. The ' + OUT + ' holds its first frame.' : '', it.out.filled ? 'A JPG cannot be transparent. The clear parts are ' + ({ '#ffffff': 'white', '#000000': 'black' }[it.out.filled] || 'filled with your color') + ' now.' : '', !it.out.empty ? '' : it.svg ? 'The ' + OUT + ' is empty. This browser drew nothing from the file.' : 'There is nothing to see in this picture, all of it is transparent.', it.out.alpha ? 'At this size the PNG keeps an alpha channel, although nothing in it is transparent.' : ''].filter(Boolean).join(' ');
     };
 
     // ---- The loupe ----
@@ -658,7 +718,7 @@
     };
     const tell = extra => {
       const bad = items.filter(i => i.error).length, good = items.filter(i => i.url && !i.error).length;
-      const t = extra || (busy && items.length || items.some(stale) ? 'Developing ' + Math.max(1, items.length - items.filter(i => stale(i) && !i.making).length) + ' of ' + items.length : reading && !showingSample ? 'Opening the files...' : warning ? warning : !items.length ? 'The table is empty. Choose a file to start.' : showingSample ? $('slides').dataset.sample : good + ' ' + OUT + (good === 1 ? '' : 's') + ' ready' + (bad ? ', ' + bad + ' could not be made' : '') + '.');
+      const t = extra || (busy && items.length || items.some(stale) ? 'Developing ' + Math.max(1, items.length - items.filter(i => stale(i) && !i.making).length) + ' of ' + items.length : reading && !showingSample ? 'Opening the files...' : warning ? warning : !items.length ? 'The ' + list.dataset.place + ' is empty. Choose a file to start.' : showingSample ? $('slides').dataset.sample : good + ' ' + OUT + (good === 1 ? '' : 's') + ' ready' + (bad ? ', ' + bad + ' could not be made' : '') + '.');
       if (said.textContent !== t) said.textContent = t;
     };
     let run = null; const work = () => run || (run = develop().finally(() => { run = null; }));
@@ -682,7 +742,7 @@
       try {
         Object.assign(it, await kindOf(f));
         if (it.kind === 'GZ') { it.file = new File([await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).blob()], it.name); Object.assign(it, await kindOf(it.file)); }
-        if (it.kind === 'SVG') { it.svg = readSvg(await textOf(it.file)); if (!it.svg) throw fail('There is no SVG drawing in this file.'); }
+        if (it.kind === 'SVG') { it.svg = readSvg(await textOf(it.file)); if (!it.svg && !/\.svgz?$/i.test(it.name) && !/svg/.test(f.type)) { it.kind = (/\.([a-z0-9]{2,5})$/i.exec(it.name) || [])[1]?.toUpperCase() || 'FILE'; throw fail('This file is not a picture.'); } if (!it.svg) throw fail('There is no SVG drawing in this file.'); }
       } catch (e) { it.svg = null; it.dead = true; it.error = e.plain ? e.message : 'This file could not be opened.'; }
       return it;
     };
@@ -704,7 +764,7 @@
       }));
       reading--; mark(); laid(); tell(); if (mine !== table) return;
       if (!sample) { const top = list.getBoundingClientRect().top; if (top > innerHeight * .55 || top < 0) $('tray').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
-      await work(); if (over && mine === table) tell('The table holds ' + MAX_FILES + ' files. ' + over + ' did not fit.');
+      await work(); if (over && mine === table) tell('The ' + list.dataset.place + ' holds ' + MAX_FILES + ' files. ' + over + ' did not fit.');
     };
     const putCode = text => { if (!SVG_TAG.test(text) || !readSvg(text)) return false; put([new File([text], 'drawing.svg', { type: 'image/svg+xml' })]); return true; };
 
@@ -746,7 +806,7 @@
       box.addEventListener('blur', () => { typing = null; warning = ''; laid(); tell(); });
     });
     document.querySelectorAll('input[name="bg"], input[name="q"]').forEach(r => r.addEventListener('change', again));
-    $('bgc').addEventListener('input', () => { document.querySelector('input[name="bg"][value="color"]').checked = true; tell(); soon(160); });
+    $('bgc')?.addEventListener('input', () => { document.querySelector('input[name="bg"][value="color"]').checked = true; tell(); soon(160); });
     $('slip').addEventListener('submit', e => e.preventDefault());
     $('addcode')?.addEventListener('click', () => { const t = $('code'); if (putCode(t.value)) { t.value = ''; $('codenote').textContent = ''; } else $('codenote').textContent = 'There is no SVG in that text. It should start with <svg and end with </svg>.'; });
     addEventListener('paste', e => {
