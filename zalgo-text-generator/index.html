@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zalgo Text Generator - Cursed and Glitch Text</title>
+    <title>Zalgo Text Generator - Cursed Glitch Text Generator</title>
     <!-- SEO-META-START -->
-    <meta name="description" content="Turn any text into cursed Zalgo glitch text with stacked Unicode marks on a corrupted signal. Set the intensity, choose above, through and below, copy and paste anywhere. Free, no signup.">
+    <meta name="description" content="Zalgo and glitch text generator. Turn any words into cursed text, set how strong it is and where the marks grow, then copy and paste it anywhere. Free.">
     <meta name="theme-color" content="#050505">
     <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
     <meta property="og:title" content="Zalgo Text Generator - Web Utility Tools by CRUSHER">
-    <meta property="og:description" content="Turn any text into cursed Zalgo glitch text with stacked Unicode marks on a corrupted signal. Set the intensity, choose above, through and below, copy and paste anywhere. Free, no signup.">
+    <meta property="og:description" content="Zalgo and glitch text generator. Turn any words into cursed text, set how strong it is and where the marks grow, then copy and paste it anywhere. Free.">
     <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Zalgo Text Generator - Web Utility Tools by CRUSHER">
-    <meta name="twitter:description" content="Turn any text into cursed Zalgo glitch text with stacked Unicode marks on a corrupted signal. Set the intensity, choose above, through and below, copy and paste anywhere. Free, no signup.">
-    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the ZALGO TEXT tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the ZALGO TEXT tool page"><!-- OG-IMAGE-END -->
+    <meta name="twitter:description" content="Zalgo and glitch text generator. Turn any words into cursed text, set how strong it is and where the marks grow, then copy and paste it anywhere. Free.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the ZALGO TEXT GENERATOR tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/zalgo-text-generator/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the ZALGO TEXT GENERATOR tool page"><!-- OG-IMAGE-END -->
     <!-- SEO-META-END -->
     <link rel="icon" href="data:,">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
@@ -30,13 +30,14 @@
     body { margin:0; min-height:100vh; background:var(--void); color:var(--text); font-family:'Public Sans', system-ui, sans-serif; position:relative; overflow-x:hidden; }
     body::before { content:''; position:fixed; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px); pointer-events:none; z-index:0; }
     .bar1, .bar2 { position:fixed; left:-40px; right:-40px; height:6px; pointer-events:none; z-index:1; opacity:.55; }
-    .bar1 { top:18%; background:var(--acid); animation:slide 7s linear infinite; }
+    .bar1 { top:24px; background:var(--acid); animation:slide 7s linear infinite; }
     .bar2 { top:62%; height:3px; background:var(--mag); animation:slide 11s linear infinite reverse; }
     @keyframes slide { 0% { transform:translateX(-30px); } 50% { transform:translateX(30px); } 100% { transform:translateX(-30px); } }
     main { position:relative; z-index:2; max-width:880px; margin:0 auto; padding:52px 24px 60px; }
     header { text-align:center; margin-bottom:30px; }
     h1 { margin:0; font-family:'Nosifer', Impact, sans-serif; font-weight:400; font-size:clamp(30px, 6vw, 58px); letter-spacing:.02em; color:var(--acid); text-shadow:2px 0 var(--mag), -2px 0 var(--cyan); animation:jitter 4s steps(2) infinite; }
     @keyframes jitter { 0%, 92% { transform:none; } 94% { transform:translateX(-2px) skewX(-4deg); } 96% { transform:translateX(2px) skewX(4deg); } 98% { transform:none; } }
+    h1 span { display:block; margin-top:-.5em; font-size:.52em; }
     .lede { margin:12px auto 0; max-width:60ch; font-size:16px; line-height:1.5; color:var(--muted); }
     .console { border:1px solid var(--edge); background:#0b0b0d; padding:22px; display:grid; gap:16px; box-shadow:0 0 0 1px #000, 0 30px 60px -30px rgba(157,255,0,0.25); }
     .in { width:100%; background:#050505; border:1px solid var(--edge); color:var(--text); font:16px/1.5 'Share Tech Mono', monospace; padding:11px 14px; outline:none; }
@@ -68,7 +69,7 @@
     .foot a { color:var(--acid); }
     .tool-feedback { margin-top:14px; font-size:13px; color:#b9bdb0; }
     .tool-feedback summary::before { color:var(--mag); }
-    @media (max-width: 640px) { main { padding:30px 14px 40px; } .console { padding:14px; } .crt { font-size:22px; padding:26px 14px; } .meterrow { grid-template-columns:1fr; } }
+    @media (max-width: 640px) { main { padding:30px 14px 40px; } .bar1 { top:12px; } .console { padding:14px; } .crt { font-size:22px; padding:26px 14px; } .meterrow { grid-template-columns:1fr; } }
 
     .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
     .tool-feedback summary::-webkit-details-marker { display:none; }
@@ -174,7 +175,7 @@
 
     <div class="bar1" aria-hidden="true"></div><div class="bar2" aria-hidden="true"></div>
     <main>
-      <header><h1>ZALGO TEXT</h1><p class="lede">Cursed, glitchy, melting text made of stacked Unicode marks. Tune the corruption, copy, paste anywhere.</p></header>
+      <header><h1>ZALGO TEXT <span>GENERATOR</span></h1><p class="lede">A glitch text generator for cursed, melting text made of stacked Unicode marks. Tune the corruption, copy, paste anywhere.</p></header>
       <section class="console">
         <input id="z-in" class="in" value="cursed text" maxlength="300" aria-label="Text to corrupt">
         <div class="meterrow"><span>Signal</span><div class="meterwrap"><div class="meter"><i id="z-fill" style="width:30%"></i></div><input id="z-int" type="range" min="1" max="20" value="6" aria-label="Intensity"></div><span id="z-iv">6 / 20</span></div>
@@ -184,9 +185,9 @@
         <div class="acts"><button id="z-copy" class="btn" type="button">Copy cursed text</button><button id="z-re" class="btn sec" type="button">Re-roll</button></div>
       </section>
       <section class="log">
-        <h2>Transmission log</h2>
+        <h2>How this glitch text generator works</h2>
         <p>Zalgo text (also called cursed text or glitch text) stacks Unicode combining marks, the accents meant to sit on a single letter, dozens deep, until the text looks like it is melting or corrupted. Because the output is real Unicode, not an image or a font, it survives copy and paste into Discord, Twitter/X bios, YouTube comments, game chats and most places that accept text.</p>
-        <p>The signal meter controls how many marks stack on each letter; the three channels choose where they grow. Re-roll keeps the settings but picks new random marks. Keep it to short phrases: heavy stacks are hard to read and miserable for screen readers.</p>
+        <p>The signal meter controls how many marks stack on each letter, and the three channels choose where they grow. Re-roll keeps the settings but picks new random marks. Keep it to short phrases: heavy stacks are hard to read and miserable for screen readers.</p>
         <details><summary>Why does it look different in different apps?</summary><p>Every renderer draws combining marks its own way. Some clip the stacks to the line height, some let them overflow.</p></details>
         <details><summary>Will it get me banned anywhere?</summary><p>Some servers filter extreme zalgo because it disrupts chat layout. Mild and Creepy usually pass; He Comes may not.</p></details>
         <details><summary>Where does the name come from?</summary><p>From a 2004 creepypasta meme: Zalgo is a fictional eldritch entity whose arrival corrupts text.</p></details>
