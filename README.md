@@ -1,6 +1,6 @@
 # Tools Hub
 
-The static tools line for Muhammad Hassaan Javed: a directory site plus 44 single-purpose tools, all served from this one repo.
+The static tools line for Muhammad Hassaan Javed: a directory site plus 45 single-purpose tools, all served from this one repo.
 
 Live: <https://tools.muhammadhassaanjaved.com/> (each tool at `/<slug>/`)
 
@@ -25,7 +25,7 @@ Consolidating onto a domain we own solved all three at once, and cost nothing be
 | Command | What |
 | --- | --- |
 | `npm run build` | regenerate the catalog + sitemap, then validate. **Run after any `tools.json` change** |
-| `npm run check:static` | validate the static contract for the hub + all 44 tool pages |
+| `npm run check:static` | validate the static contract for the hub + all 45 tool pages |
 | `npm run sync:converter` | copy the converter from `svg-to-png` to `webp-to-png`, `webp-to-jpg` and `jfif-to-jpg`, which share it |
 | `npm run render:catalog` | rewrite the static catalog in `index.html` from `tools.json` |
 | `npm run render:sitemap` | rebuild `sitemap.xml` from the pages on disk |

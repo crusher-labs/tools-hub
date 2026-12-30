@@ -151,7 +151,7 @@
     "category": "text",
     "related": [
       "bold-text-generator",
-      "small-text-generator",
+      "cursive-text-generator",
       "zalgo-text-generator"
     ]
   },
@@ -164,7 +164,19 @@
     "related": [
       "fancy-text-generator",
       "small-text-generator",
-      "case-converter"
+      "cursive-text-generator"
+    ]
+  },
+  {
+    "name": "Cursive Text Generator",
+    "description": "Cursive letters to copy and paste into bios, captions and names, the cursive alphabet from A to Z, and your words as a picture with joined letters.",
+    "url": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/",
+    "icon": "case",
+    "category": "text",
+    "related": [
+      "bold-text-generator",
+      "text-to-handwriting",
+      "small-text-generator"
     ]
   },
   {
@@ -331,7 +343,7 @@
     "category": "text",
     "related": [
       "fancy-text-generator",
-      "word-character-counter",
+      "cursive-text-generator",
       "lorem-ipsum-generator"
     ]
   },

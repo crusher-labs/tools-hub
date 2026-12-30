@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-world="blackboard">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursive Text Generator - Cursive Font to Copy and Paste</title>
+    <!-- SEO-META-START -->
+    <meta name="description" content="Cursive generator for bios, captions and names. Type your words, copy them in cursive letters, or save them as a picture with joined letters. Free.">
+    <meta name="theme-color" content="#26433a">
+    <link rel="canonical" href="https://tools.muhammadhassaanjaved.com/cursive-text-generator/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Web Utility Tools by CRUSHER">
+    <meta property="og:title" content="Cursive Text Generator - Web Utility Tools by CRUSHER">
+    <meta property="og:description" content="Cursive generator for bios, captions and names. Type your words, copy them in cursive letters, or save them as a picture with joined letters. Free.">
+    <meta property="og:url" content="https://tools.muhammadhassaanjaved.com/cursive-text-generator/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cursive Text Generator - Web Utility Tools by CRUSHER">
+    <meta name="twitter:description" content="Cursive generator for bios, captions and names. Type your words, copy them in cursive letters, or save them as a picture with joined letters. Free.">
+    <!-- OG-IMAGE-START --><meta property="og:image" content="https://tools.muhammadhassaanjaved.com/cursive-text-generator/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Screenshot of the Cursive Text Generator tool page"><meta name="twitter:image" content="https://tools.muhammadhassaanjaved.com/cursive-text-generator/og.jpg"><meta name="twitter:image:alt" content="Screenshot of the Cursive Text Generator tool page"><!-- OG-IMAGE-END -->
+    <!-- SEO-META-END -->
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Dancing+Script&family=Great+Vibes&family=Pinyon+Script&family=Playwrite+US+Trad&display=swap">
+    <style>
+
+    :root { --wall:#dcd4bb; --wall2:#cfc6a9; --slate:#26433a; --chalk:#f4f1e4; --yellow:#f6dd7e; --oak:#a9773f; --oak2:#7d5227; --card:#16181a; --ink:#24302a; --deep:#1f4a3c;
+      --lines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 260' preserveAspectRatio='none'%3E%3Cg stroke='%23f4f1e4' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0 74.6H20' stroke-opacity='.2'/%3E%3Cpath d='M4 123.1H16' stroke-opacity='.36'/%3E%3Cpath d='M0 176.2H20' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E"); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:'Andika', system-ui, sans-serif; line-height:1.6; background:radial-gradient(1100px 520px at 50% 60px, #ebe4cf, transparent 75%), linear-gradient(180deg, var(--wall), var(--wall2)); overflow-x:hidden; }
+    main { max-width:1220px; margin:0 auto; padding:20px 20px 44px; }
+    button, input, textarea { font:inherit; color:inherit; }
+    a { color:var(--deep); }
+    :focus-visible { outline:3px solid #1f5fae; outline-offset:2px; }
+    .vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .hand { font-family:'Playwrite US Trad', 'Segoe Script', 'Snell Roundhand', cursive; font-weight:400; }
+
+    /* Alphabet cards: black with white letters, posted above the board */
+    .cards { margin:0; padding:0; border:0; min-width:0; }
+    .rail { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(43px, 1fr); gap:2px; overflow-x:auto; padding:6px 4px 12px; scrollbar-width:thin; scrollbar-color:var(--oak) transparent; }
+    .rail label { position:relative; display:block; cursor:pointer; background:var(--card); color:#fff; text-align:center; font-size:15.5px; line-height:2.6em; padding:5px 0 7px; box-shadow:0 5px 8px -5px rgba(0,0,0,.6); background-image:var(--lines); background-size:1em 2.6em; background-repeat:repeat-x; background-position:0 5px; white-space:nowrap; }
+    .rail input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+    .rail label:hover { background-color:#2b2f32; }
+    .rail label:has(:checked) { color:var(--yellow); box-shadow:inset 0 -4px 0 var(--yellow), 0 5px 8px -5px rgba(0,0,0,.6); }
+    .rail label:has(:focus-visible) { outline:3px solid #1f5fae; outline-offset:-1px; z-index:1; }
+
+    /* The board */
+    .board { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) 292px; gap:0 38px; padding:22px 34px 26px; color:var(--chalk); border:15px solid; border-color:#b98549 #96652f #8a5b2a #ab7840; border-bottom-width:9px; border-radius:3px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), inset 0 6px 22px rgba(0,0,0,.4), 0 24px 34px -24px rgba(40,25,5,.8);
+      background:radial-gradient(420px 90px at 72% 30%, rgba(244,241,228,.07), transparent 70%), radial-gradient(520px 110px at 24% 74%, rgba(244,241,228,.06), transparent 70%), radial-gradient(300px 70px at 50% 96%, rgba(244,241,228,.08), transparent 70%), var(--slate); }
+    .board :focus-visible { outline-color:var(--yellow); }
+    h1 { margin:0; font-size:clamp(23px, 3.7vw, 43px); line-height:1.75; letter-spacing:0; filter:url(#ct-chalk); }
+    .under { display:block; width:min(100%, 560px); height:12px; margin:-6px 0 12px; filter:url(#ct-chalk); }
+    .write label, .day h2 { display:block; margin:0; font-size:15px; font-weight:700; color:var(--yellow); }
+    #ct-in { display:block; width:100%; margin:2px 0 0; padding:0; border:0; border-radius:0; resize:vertical; background:transparent var(--lines) 0 0 / 1em 2.6em repeat local; font-size:clamp(20px, 2.5vw, 27px); line-height:2.6; min-height:5.2em; max-height:13em; caret-color:var(--yellow); field-sizing:content; }
+    #ct-in::placeholder { color:var(--chalk); opacity:.8; }
+    .note { margin:4px 0 0; font-size:14px; color:var(--yellow); } .note:empty { display:none; }
+    .lines { list-style:none; margin:12px 0 0; padding:0; }
+    .lines li { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:0 18px; align-items:center; padding:8px 0 7px; border-bottom:1px solid rgba(244,241,228,.28); }
+    .nm { grid-column:1; font-size:13.5px; line-height:1.35; color:#cfdcd2; }
+    .ln { grid-column:1; margin:0; min-width:0; font:400 clamp(23px, 2.7vw, 31px)/1.45 'Segoe UI Symbol', 'STIX Two Math', 'Noto Sans Math', 'Andika', sans-serif; }
+    .tx { white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+    .ln.long { font-size:19px; max-height:190px; overflow-y:auto; }
+    .cp { grid-column:2; grid-row:1 / 3; min-width:92px; }
+    .chalkb { padding:8px 16px; min-height:44px; border:1.6px solid var(--chalk); border-radius:225px 14px 255px 14px / 14px 255px 14px 225px; background:transparent; color:var(--chalk); font-weight:700; font-size:15px; cursor:pointer; }
+    .chalkb:hover { background:rgba(244,241,228,.13); }
+    .got .tx { color:var(--yellow); } .got .chalkb, .chalkb.got { border-color:var(--yellow); color:var(--yellow); }
+
+    /* The letter of the day */
+    .write { grid-column:1; grid-row:1; } .day { grid-column:2; grid-row:1; }
+    .day { align-self:start; margin-top:14px; padding:14px 18px 18px; border:1.6px solid rgba(244,241,228,.6); border-radius:14px 225px 14px 255px / 255px 14px 225px 14px; }
+    .big { margin:-.3em 0 0; font-size:92px; line-height:2.6; height:2.42em; background:var(--lines) 0 0 / .4em 2.6em repeat-x; text-align:center; white-space:nowrap; filter:url(#ct-chalk); }
+    .four { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+    .four .chalkb { padding:2px 0; min-height:54px; font:400 27px/1.3 'Segoe UI Symbol', 'STIX Two Math', 'Noto Sans Math', sans-serif; }
+    .day p.say { margin:10px 0 0; font-size:14px; line-height:1.45; color:#dbe5dc; min-height:2.9em; }
+
+    /* Chalk tray */
+    .tray { position:relative; display:flex; align-items:flex-end; gap:16px; height:44px; margin:0 -8px; padding:0 40px 13px; border-radius:2px 2px 5px 5px; background:linear-gradient(180deg, transparent 0 21px, #c9955a 21px 25px, #9d6b34 25px 38px, #6d451d 38px); box-shadow:0 13px 12px -9px rgba(50,30,5,.6); }
+    .tray i { width:62px; height:10px; border-radius:3px 5px 5px 3px; background:var(--c); box-shadow:inset 0 -3px 3px rgba(0,0,0,.18); } .tray i:nth-child(2) { width:40px; } .tray i:nth-child(3) { width:52px; transform:rotate(-3deg); }
+    #ct-erase { margin-left:auto; height:44px; min-width:132px; padding:0 18px 9px; border:0; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg, #e3bd86 0 30px, #2c2a28 30px); color:#2b1a08; font-weight:700; font-size:14px; line-height:1; cursor:pointer; }
+    #ct-erase:hover { background:linear-gradient(180deg, #f0cf9e 0 30px, #2c2a28 30px); }
+
+    /* The picture, pinned to the wall */
+    h2.hand { margin:0 0 8px; font-size:22px; line-height:1.8; color:var(--deep); }
+    .pic { display:grid; grid-template-columns:minmax(0, 1fr) 372px; gap:14px 38px; margin:34px 0 0; }
+    .pic header { grid-column:1 / -1; } .pic header p { margin:0; max-width:74ch; }
+    .sheet { position:relative; display:grid; place-items:center; min-height:250px; padding:30px 22px 22px; background:#fffdf6; box-shadow:0 16px 22px -16px rgba(50,35,10,.75), 0 0 0 1px rgba(60,45,15,.1); }
+    .sheet::before, .sheet::after { content:''; position:absolute; top:9px; width:13px; height:13px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ff9b8c, #c23320 60%, #7d1b0f); box-shadow:1px 3px 3px rgba(0,0,0,.35); } .sheet::before { left:12px; } .sheet::after { right:12px; }
+    .sheet canvas { display:block; max-width:100%; max-height:400px; width:auto; height:auto; }
+    .sheet.clear canvas { background:repeating-conic-gradient(#e9e6dc 0 25%, #fffdf6 0 50%) 0 0 / 18px 18px; } .sheet.clear.pale canvas { background:repeating-conic-gradient(#59635d 0 25%, #6b756f 0 50%) 0 0 / 18px 18px; }
+    .opts fieldset { margin:0 0 12px; padding:0; border:0; min-width:0; } .opts legend { padding:0; font-weight:700; font-size:15px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:5px; }
+    .row label { position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 13px; border:1.5px solid #6f6a55; border-radius:4px; background:#f7f2e2; cursor:pointer; font-size:15px; }
+    .row input[type="radio"] { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+    .row label:has(:checked) { background:var(--deep); border-color:var(--deep); color:#fff; } .row label:has(:focus-visible) { outline:3px solid #1f5fae; outline-offset:2px; }
+    .row label b { width:18px; height:18px; border-radius:50%; background:var(--c); border:1px solid rgba(0,0,0,.45); box-shadow:0 0 0 1.5px #fff; }
+    .hands label { font-size:21px; line-height:1.3; } .hands .s { font-size:15px; } .seen .d { font-family:'Dancing Script', cursive; } .seen .v { font-family:'Great Vibes', cursive; } .seen .p { font-family:'Pinyon Script', cursive; }
+    #ct-own { width:48px; height:44px; padding:4px; border:0; background:none; cursor:pointer; }
+    .go { display:flex; flex-wrap:wrap; gap:10px; }
+    .solid { min-height:48px; padding:8px 20px; border:0; border-radius:4px; background:var(--deep); color:#fff; font-weight:700; cursor:pointer; } .solid:hover { background:#2a604e; } .solid.two { background:transparent; color:var(--deep); box-shadow:inset 0 0 0 2px var(--deep); } .solid.two:hover { background:rgba(31,74,60,.1); } .solid:disabled { background:#8b8a78; color:#fff; cursor:not-allowed; }
+    #ct-psay { margin:8px 0 0; font-size:14.5px; min-height:1.6em; }
+
+    /* On the wall below */
+    .read { margin-top:36px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:26px 48px; }
+    .read p { margin:0 0 10px; } .read section, .read .faq { min-width:0; }
+    .abc { list-style:none; margin:0 0 10px; padding:0; } .abc li { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:0 12px; align-items:center; padding:6px 0; border-top:1px solid rgba(60,50,20,.3); }
+    .abc .nm { color:#4b4a37; } .abc .ln { font-size:20px; line-height:1.4; } .abc .got .tx, .abc .got .tx { color:#8c2a12; }
+    .abc .cp { min-height:44px; min-width:84px; border:1.5px solid var(--deep); border-radius:4px; background:transparent; color:var(--deep); font-weight:700; font-size:14.5px; cursor:pointer; } .abc .cp:hover { background:rgba(31,74,60,.1); }
+    .faq { grid-column:1 / -1; } .faq details { border-top:1px solid rgba(60,50,20,.35); } .faq summary { cursor:pointer; padding:11px 0; font-weight:700; } .faq details p { max-width:86ch; }
+    .foot { margin-top:24px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; font-size:14.5px; } .foot.related-tools { margin-top:8px; }
+    .tool-feedback { margin-top:16px; font-size:14px; }
+    @media (max-width:1000px) {
+      .board { grid-template-columns:minmax(0, 1fr); padding:16px 22px 22px; } .write, .day { grid-column:1; grid-row:auto; } .day + .write { margin-top:14px; } .day { display:grid; grid-template-columns:minmax(0, 210px) minmax(0, 1fr); gap:0 20px; margin-top:20px; } .day h2, .day .say { grid-column:1 / -1; } .big { font-size:62px; } .four { align-self:center; grid-template-columns:repeat(2, 1fr); }
+      .pic { grid-template-columns:minmax(0, 1fr); }
+    }
+    @media (max-width:700px) {
+      main { padding:10px 10px 36px; } .board { border-width:10px; border-bottom-width:7px; padding:10px 13px 18px; } .under { margin:-4px 0 6px; height:9px; }
+      .lines li { gap:0 10px; } .cp { min-width:76px; } .chalkb.cp { padding:8px 10px; }
+      .tray { padding:0 14px 13px; gap:9px; margin:0 -4px; } .tray i { width:38px; } .tray i:nth-child(2) { width:24px; } .tray i:nth-child(3) { width:30px; }
+      .read { grid-template-columns:minmax(0, 1fr); } .sheet { padding:28px 12px 14px; min-height:180px; } .foot a { padding:5px 0; }
+      .day { padding:12px 14px 14px; grid-template-columns:minmax(0, 160px) minmax(0, 1fr); gap:0 14px; } .big { font-size:46px; }
+    }
+    @media (max-width:360px) { .day { grid-template-columns:minmax(0, 1fr); } .four { grid-template-columns:repeat(4, 1fr); } }
+    @media (forced-colors:active) {
+      .rail label, .row label { border:1px solid ButtonBorder; } .row label b { forced-color-adjust:none; } .big, h1, .under { filter:none; }
+      .rail label:has(:checked), .row label:has(:checked) { forced-color-adjust:none; background:Highlight; border-color:Highlight; color:HighlightText; }
+    }
+    .tool-feedback summary { cursor:pointer; list-style:none; display:inline-flex; gap:8px; align-items:center; }
+    .tool-feedback summary::-webkit-details-marker { display:none; }
+    .tool-feedback summary::before { content:'+'; font-weight:700; }
+    .tool-feedback[open] summary::before { content:'\2212'; }
+    .tool-feedback form { display:grid; gap:10px; margin-top:12px; max-width:520px; }
+    .tool-feedback label { display:grid; gap:4px; font-size:12px; }
+    .tool-feedback textarea, .tool-feedback input[type="email"] { font:14px/1.5 inherit; padding:9px 11px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback button { justify-self:start; padding:8px 16px; font:600 13px inherit; cursor:pointer; border:1px solid currentColor; background:transparent; color:inherit; border-radius:4px; }
+    .tool-feedback-honey { position:absolute; left:-9999px; top:-9999px; opacity:0; pointer-events:none; }
+    #tool-feedback-status { margin:0; min-height:1.2em; font-size:13px; }
+    #tool-feedback-status[data-kind="error"] { color:#8c2a12; }
+    </style>
+<!-- JSONLD-START (generated by scripts/apply-jsonld.mjs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/#app",
+      "name": "Cursive Text Generator",
+      "url": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/",
+      "description": "Cursive letters to copy and paste into bios, captions and names, the cursive alphabet from A to Z, and your words as a picture with joined letters.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Runs entirely in the browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Muhammad Hassaan Javed",
+        "url": "https://muhammadhassaanjaved.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://tools.muhammadhassaanjaved.com/#website"
+      },
+      "screenshot": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/og.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web Utility Tools",
+          "item": "https://tools.muhammadhassaanjaved.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursive Text Generator",
+          "item": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tools.muhammadhassaanjaved.com/cursive-text-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I put cursive in my Instagram or TikTok bio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type your words on the board, press Copy beside a line and paste it into the bio. Bold cursive is the easiest to read at the size of a bio. It works in the name field too, but not in the @username, which takes only plain letters, numbers, periods and underscores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there cursive numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Unicode, the list of characters that phones and computers share, has cursive letters but no cursive digits. Numbers stay plain in light cursive and turn into bold ones in bold cursive. The picture has numbers in the same handwriting as the letters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do some letters look different from the rest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In light cursive, eleven letters (B, E, F, H, I, L, M, R, e, g and o) are older than the others and sit in another part of Unicode. An app can take them from a different font, and then they look thicker, thinner or rounder. In bold cursive all 52 letters belong to one set, so it looks more even."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I see boxes instead of letters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That device has no font for these characters, which happens on older phones and computers. Send the picture instead. It looks the same everywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can everybody read cursive text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not everybody. A screen reader may spell the letters out one by one or skip them, and a search may not find them. Use cursive for a name or a short line, and keep links, @names, #tags and anything important in plain letters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "May I use the picture on an invitation or a logo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The four handwritings are open fonts (Playwrite US Trad, Dancing Script, Great Vibes and Pinyon Script), and their license allows pictures made with them for any use, also in things you sell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my words sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The letters and the picture are made on your device. Only the suggestion form at the bottom sends something, and only when you press Send."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- JSONLD-END -->
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ct-chalk" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.6"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+    <main>
+      <fieldset class="cards">
+        <legend class="vh">Cursive alphabet cards, choose a letter to copy</legend>
+        <div class="rail"><label class="hand"><input type="radio" name="ct-letter" value="A" autocomplete="off" checked>Aa</label><label class="hand"><input type="radio" name="ct-letter" value="B" autocomplete="off">Bb</label><label class="hand"><input type="radio" name="ct-letter" value="C" autocomplete="off">Cc</label><label class="hand"><input type="radio" name="ct-letter" value="D" autocomplete="off">Dd</label><label class="hand"><input type="radio" name="ct-letter" value="E" autocomplete="off">Ee</label><label class="hand"><input type="radio" name="ct-letter" value="F" autocomplete="off">Ff</label><label class="hand"><input type="radio" name="ct-letter" value="G" autocomplete="off">Gg</label><label class="hand"><input type="radio" name="ct-letter" value="H" autocomplete="off">Hh</label><label class="hand"><input type="radio" name="ct-letter" value="I" autocomplete="off">Ii</label><label class="hand"><input type="radio" name="ct-letter" value="J" autocomplete="off">Jj</label><label class="hand"><input type="radio" name="ct-letter" value="K" autocomplete="off">Kk</label><label class="hand"><input type="radio" name="ct-letter" value="L" autocomplete="off">Ll</label><label class="hand"><input type="radio" name="ct-letter" value="M" autocomplete="off">Mm</label><label class="hand"><input type="radio" name="ct-letter" value="N" autocomplete="off">Nn</label><label class="hand"><input type="radio" name="ct-letter" value="O" autocomplete="off">Oo</label><label class="hand"><input type="radio" name="ct-letter" value="P" autocomplete="off">Pp</label><label class="hand"><input type="radio" name="ct-letter" value="Q" autocomplete="off">Qq</label><label class="hand"><input type="radio" name="ct-letter" value="R" autocomplete="off">Rr</label><label class="hand"><input type="radio" name="ct-letter" value="S" autocomplete="off">Ss</label><label class="hand"><input type="radio" name="ct-letter" value="T" autocomplete="off">Tt</label><label class="hand"><input type="radio" name="ct-letter" value="U" autocomplete="off">Uu</label><label class="hand"><input type="radio" name="ct-letter" value="V" autocomplete="off">Vv</label><label class="hand"><input type="radio" name="ct-letter" value="W" autocomplete="off">Ww</label><label class="hand"><input type="radio" name="ct-letter" value="X" autocomplete="off">Xx</label><label class="hand"><input type="radio" name="ct-letter" value="Y" autocomplete="off">Yy</label><label class="hand"><input type="radio" name="ct-letter" value="Z" autocomplete="off">Zz</label></div>
+      </fieldset>
+      <div class="board">
+        <section class="write">
+          <h1 class="hand">Cursive Text Generator</h1>
+          <svg class="under" viewBox="0 0 560 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C90 3 210 9 330 5S500 7 557 3" fill="none" stroke="#f6dd7e" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <label for="ct-in">Your words</label>
+          <textarea id="ct-in" class="hand" rows="2" maxlength="2000" placeholder="Type or paste your text" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="ct-note"></textarea>
+          <p id="ct-note" class="note" role="status"></p>
+          <noscript><p class="note">This page needs JavaScript to change your text.</p></noscript>
+          <ol id="ct-list" class="lines">
+            <li data-style="bold"><span class="nm">Bold cursive</span><p class="ln"><span class="tx" dir="auto">𝓦𝓻𝓲𝓽𝓮 𝓲𝓷 𝓬𝓾𝓻𝓼𝓲𝓿𝓮</span></p><button type="button" class="cp chalkb" aria-label="Copy bold cursive">Copy</button></li>
+            <li data-style="light"><span class="nm">Cursive</span><p class="ln"><span class="tx" dir="auto">𝒲𝓇𝒾𝓉ℯ 𝒾𝓃 𝒸𝓊𝓇𝓈𝒾𝓋ℯ</span></p><button type="button" class="cp chalkb" aria-label="Copy cursive">Copy</button></li>
+            <li data-style="mixed"><span class="nm">Cursive with bold capitals</span><p class="ln"><span class="tx" dir="auto">𝓦𝓇𝒾𝓉ℯ 𝒾𝓃 𝒸𝓊𝓇𝓈𝒾𝓋ℯ</span></p><button type="button" class="cp chalkb" aria-label="Copy cursive with bold capitals">Copy</button></li>
+            <li data-style="hearts"><span class="nm">Cursive with hearts</span><p class="ln"><span class="tx" dir="auto">♡ 𝓦𝓻𝓲𝓽𝓮 𝓲𝓷 𝓬𝓾𝓻𝓼𝓲𝓿𝓮 ♡</span></p><button type="button" class="cp chalkb" aria-label="Copy cursive with hearts">Copy</button></li>
+            <li data-style="stars"><span class="nm">Cursive with stars</span><p class="ln"><span class="tx" dir="auto">✧ 𝒲𝓇𝒾𝓉ℯ 𝒾𝓃 𝒸𝓊𝓇𝓈𝒾𝓋ℯ ✧</span></p><button type="button" class="cp chalkb" aria-label="Copy cursive with stars">Copy</button></li>
+          </ol>
+          <p id="ct-said" class="vh" role="status"></p>
+        </section>
+        <section id="ct-day" class="day">
+          <h2>Pick a letter</h2>
+          <p id="ct-big" class="big hand">Aa</p>
+          <div class="four"><button type="button" class="chalkb" aria-label="Copy bold cursive capital A">𝓐</button><button type="button" class="chalkb" aria-label="Copy bold cursive small a">𝓪</button><button type="button" class="chalkb" aria-label="Copy cursive capital A">𝒜</button><button type="button" class="chalkb" aria-label="Copy cursive small a">𝒶</button></div>
+          <p id="ct-dsay" class="say">Tap a letter to copy it. The cards above change it.</p>
+        </section>
+      </div>
+      <div class="tray"><i style="--c:#fbf9f0"></i><i style="--c:#f6dd7e"></i><i style="--c:#f3b3b0"></i><button type="button" id="ct-erase">Erase</button></div>
+
+      <section class="pic">
+        <header>
+          <h2 class="hand">Joined letters, as a picture</h2>
+          <p>Copied cursive letters stand side by side and cannot join. In this picture of your words they do. It is good for a story, a signature, a card or a logo.</p>
+        </header>
+        <div id="ct-sheet" class="sheet clear"><canvas id="ct-canvas" width="900" height="220" role="img" aria-label="Your words in joined cursive"></canvas></div>
+        <div id="ct-opts" class="opts">
+          <fieldset><legend>Handwriting</legend><div class="row hands"><label class="s hand"><input type="radio" name="ct-hand" value="school" autocomplete="off" checked>School</label><label class="d"><input type="radio" name="ct-hand" value="dancing" autocomplete="off">Dancing</label><label class="v"><input type="radio" name="ct-hand" value="vibes" autocomplete="off">Great Vibes</label><label class="p"><input type="radio" name="ct-hand" value="pinyon" autocomplete="off">Pinyon</label></div></fieldset>
+          <fieldset><legend>Ink</legend><div class="row"><label><input type="radio" name="ct-ink" value="#1b1b1f" autocomplete="off" checked><b style="--c:#1b1b1f"></b>Black</label><label><input type="radio" name="ct-ink" value="#1f3fa8" autocomplete="off"><b style="--c:#1f3fa8"></b>Blue</label><label><input type="radio" name="ct-ink" value="#b3202c" autocomplete="off"><b style="--c:#b3202c"></b>Red</label><label><input type="radio" name="ct-ink" value="#a8791e" autocomplete="off"><b style="--c:#a8791e"></b>Gold</label><label><input type="radio" name="ct-ink" value="#ffffff" autocomplete="off"><b style="--c:#ffffff"></b>White</label><label><input type="radio" name="ct-ink" value="own" autocomplete="off">Own color</label><input type="color" id="ct-own" value="#c2408f" aria-label="Pick your own color" autocomplete="off"></div></fieldset>
+          <fieldset><legend>Background</legend><div class="row"><label><input type="radio" name="ct-back" value="none" autocomplete="off" checked>None</label><label><input type="radio" name="ct-back" value="#ffffff" autocomplete="off"><b style="--c:#ffffff"></b>White</label><label><input type="radio" name="ct-back" value="#26433a" autocomplete="off"><b style="--c:#26433a"></b>Blackboard</label></div></fieldset>
+          <div class="go"><button type="button" id="ct-save" class="solid">Save picture</button><button type="button" id="ct-pcopy" class="solid two" hidden>Copy picture</button></div>
+          <p id="ct-psay"></p>
+        </div>
+      </section>
+
+      <div class="read">
+        <section>
+          <h2 class="hand">Cursive letters, A to Z</h2>
+          <ul class="abc">
+            <li><span class="nm">Bold cursive capitals</span><p class="ln"><span class="tx">𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩</span></p><button type="button" class="cp" aria-label="Copy all bold cursive capitals">Copy</button></li>
+            <li><span class="nm">Bold cursive small letters</span><p class="ln"><span class="tx">𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃</span></p><button type="button" class="cp" aria-label="Copy all bold cursive small letters">Copy</button></li>
+            <li><span class="nm">Cursive capitals</span><p class="ln"><span class="tx">𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵</span></p><button type="button" class="cp" aria-label="Copy all cursive capitals">Copy</button></li>
+            <li><span class="nm">Cursive small letters</span><p class="ln"><span class="tx">𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏</span></p><button type="button" class="cp" aria-label="Copy all cursive small letters">Copy</button></li>
+          </ul>
+          <p>For one letter, tap its card above the board. The cards show the slanted, joined style of traditional American school handwriting.</p>
+        </section>
+        <section>
+          <h2 class="hand">Cursive font or cursive text?</h2>
+          <p>In Word, Google Docs or a design app, use a cursive font. In Google Docs open the font list, choose More fonts and search for Dancing Script or Great Vibes. Windows comes with Segoe Script. Your words stay normal letters there, and a real font can join them.</p>
+          <p>A bio, a caption or a chat has no font list. That is what a cursive generator is for: it swaps each letter for a cursive character, and characters survive copy and paste. They were added to Unicode for mathematics, where each one stands alone, so they are not drawn to join.</p>
+          <p>For other lettering, see the <a href="https://tools.muhammadhassaanjaved.com/bold-text-generator/">bold text generator</a> and the <a href="https://tools.muhammadhassaanjaved.com/fancy-text-generator/">fancy text generator</a>. To turn a whole letter or an essay into pen on ruled paper, use <a href="https://tools.muhammadhassaanjaved.com/text-to-handwriting/">text to handwriting</a>.</p>
+        </section>
+        <section class="faq">
+          <h2 class="hand">Questions</h2>
+            <details><summary>How do I put cursive in my Instagram or TikTok bio?</summary><p>Type your words on the board, press Copy beside a line and paste it into the bio. Bold cursive is the easiest to read at the size of a bio. It works in the name field too, but not in the @username, which takes only plain letters, numbers, periods and underscores.</p></details>
+            <details><summary>Are there cursive numbers?</summary><p>No. Unicode, the list of characters that phones and computers share, has cursive letters but no cursive digits. Numbers stay plain in light cursive and turn into bold ones in bold cursive. The picture has numbers in the same handwriting as the letters.</p></details>
+            <details><summary>Why do some letters look different from the rest?</summary><p>In light cursive, eleven letters (B, E, F, H, I, L, M, R, e, g and o) are older than the others and sit in another part of Unicode. An app can take them from a different font, and then they look thicker, thinner or rounder. In bold cursive all 52 letters belong to one set, so it looks more even.</p></details>
+            <details><summary>Why do I see boxes instead of letters?</summary><p>That device has no font for these characters, which happens on older phones and computers. Send the picture instead. It looks the same everywhere.</p></details>
+            <details><summary>Can everybody read cursive text?</summary><p>Not everybody. A screen reader may spell the letters out one by one or skip them, and a search may not find them. Use cursive for a name or a short line, and keep links, @names, #tags and anything important in plain letters.</p></details>
+            <details><summary>May I use the picture on an invitation or a logo?</summary><p>Yes. The four handwritings are open fonts (Playwrite US Trad, Dancing Script, Great Vibes and Pinyon Script), and their license allows pictures made with them for any use, also in things you sell.</p></details>
+            <details><summary>Are my words sent anywhere?</summary><p>No. The letters and the picture are made on your device. Only the suggestion form at the bottom sends something, and only when you press Send.</p></details>
+        </section>
+      </div>
+      <div class="foot"><span>Set in Playwrite US Trad and Andika</span><a href="https://tools.muhammadhassaanjaved.com/">All tools</a><!-- AUTHOR-LINK-START --><a href="https://muhammadhassaanjaved.com/" rel="author">Built by Muhammad Hassaan Javed</a><!-- AUTHOR-LINK-END --></div><!-- RELATED-TOOLS-START --><div class="foot related-tools"><span>Related tools</span><a href="https://tools.muhammadhassaanjaved.com/bold-text-generator/">Bold Text Generator</a><a href="https://tools.muhammadhassaanjaved.com/text-to-handwriting/">Text to Handwriting</a><a href="https://tools.muhammadhassaanjaved.com/small-text-generator/">Small Text Generator</a></div><!-- RELATED-TOOLS-END -->
+      <details class="tool-feedback ">
+      <summary>Suggest an improvement</summary>
+      <form id="tool-feedback-form" novalidate>
+        <label><span>What could be better?</span><textarea name="improvement" rows="3" required maxlength="2000" placeholder="Tell me what is missing or what could work better"></textarea></label>
+        <label><span>Your email (optional, only if you want a reply)</span><input type="email" name="replyto" maxlength="200" placeholder="your@email.com"></label>
+        <input type="text" name="botcheck" class="tool-feedback-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send</button>
+        <p id="tool-feedback-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    </main>
+    <script>
+    const $ = id => document.getElementById(id);
+    const SAMPLE = 'Write in cursive';
+    const input = $('ct-in'), note = $('ct-note'), said = $('ct-said'), list = $('ct-list'), day = $('ct-day');
+
+    // Eleven letters of light cursive were in Unicode before the rest and sit elsewhere.
+    const OLDER = { B: 0x212C, E: 0x2130, F: 0x2131, H: 0x210B, I: 0x2110, L: 0x2112, M: 0x2133, R: 0x211B, e: 0x212F, g: 0x210A, o: 0x2134 };
+    const from = (cap, low, digit) => ch => {
+      const c = ch.codePointAt(0);
+      return String.fromCodePoint(c > 96 ? low + c - 97 : c > 64 ? cap + c - 65 : digit ? digit + c - 48 : c);
+    };
+    const bold = from(0x1D4D0, 0x1D4EA, 0x1D7CE), plainLight = from(0x1D49C, 0x1D4B6, 0);
+    const light = ch => OLDER[ch] ? String.fromCodePoint(OLDER[ch]) : plainLight(ch);
+    const mixed = ch => /[A-Z]/.test(ch) ? bold(ch) : light(ch);
+
+    // Keycap emoji (a digit with U+20E3) are left alone. An accented letter becomes the cursive letter plus its accent.
+    const PIECES = /[0-9]\uFE0F?\u20E3|\p{L}|[0-9]/gu;
+    const convert = (text, one) => text.replace(PIECES, p => {
+      if (p.includes('\u20E3')) return p;
+      if (/^[A-Za-z0-9]$/.test(p)) return one(p);
+      const parts = p.normalize('NFD');
+      return /^[A-Za-z]\p{M}+$/u.test(parts) ? one(parts[0]) + parts.slice(1) : p;
+    });
+    const between = (mark, one) => text => convert(text, one).split('\n').map(l => l.trim() ? mark + ' ' + l.trim() + ' ' + mark : l).join('\n');
+    const STYLES = {
+      bold: t => convert(t, bold),
+      light: t => convert(t, light),
+      mixed: t => convert(t, mixed),
+      hearts: between('\u2661', bold),
+      stars: between('\u2727', light)
+    };
+
+    const tell = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+    // Pasted letters that are styled already (cursive, bold, gothic) count as the plain letters they stand for.
+    const STYLED = /[\u{1D400}-\u{1D7FF}\u2102\u210A-\u210E\u2110-\u2112\u2115\u2119-\u211D\u2124\u2128\u212C\u212D\u212F-\u2131\u2133\u2134]/gu;
+    const text = () => (input.value.trim() ? input.value : SAMPLE).replace(STYLED, c => { const n = c.normalize('NFKC'); return /^[A-Za-z0-9]$/.test(n) ? n : c; });
+
+    // Everything that can be copied: a button, the element that shows the text, and what the button says at rest.
+    let calm = () => {};
+    const BLOCKED = 'Copying is blocked here. The text is selected, so copy it by hand.';
+    const copyable = (btn, holder, shown, label, name, get, word) => btn.addEventListener('click', async () => {
+      calm(); said.textContent = '';
+      const value = get(), what = name(), before = label.textContent;
+      let ok = true;
+      try { await navigator.clipboard.writeText(value); } catch (e) { ok = false; }
+      calm();
+      holder.classList.add('got');
+      if (word) btn.textContent = ok ? 'Copied' : 'Selected';
+      if (!ok) getSelection().selectAllChildren(shown);
+      said.textContent = ok ? what + ' copied' : BLOCKED;
+      if (!ok || !word) label.textContent = said.textContent;
+      const timer = setTimeout(() => calm(), ok ? 1800 : 6000);
+      calm = () => { clearTimeout(timer); holder.classList.remove('got'); if (word) btn.textContent = word; label.textContent = before; calm = () => {}; };
+    });
+
+    const rows = [...list.children].map(li => ({ li, tx: li.querySelector('.tx'), make: STYLES[li.dataset.style] }));
+    const line = (li, get) => { const nm = li.querySelector('.nm'), name = nm.textContent; copyable(li.querySelector('.cp'), li, li.querySelector('.tx'), nm, () => name, get, 'Copy'); };
+    rows.forEach(r => line(r.li, () => r.make(text())));
+    document.querySelectorAll('.abc li').forEach(li => line(li, () => li.querySelector('.tx').textContent));
+
+    const notes = () => {
+      const t = text(), out = [];
+      if (input.value.length >= input.maxLength - 1) out.push('The board holds 2,000 characters. Anything longer is cut.');
+      // Small numbers, circled letters and emoji are not worth a note.
+      const other = [...new Set(t.match(/\p{L}|\p{N}/gu) || [])].filter(c => !/^[A-Za-z]/.test(c.normalize('NFD')) && (/[\u00AA\u00BA\uFF10-\uFF5A]/.test(c) || !/^[A-Za-z0-9]$/.test(c.normalize('NFKC'))) && !/\p{Extended_Pictographic}/u.test(c));
+      if (other.length) out.push('No cursive form for ' + other.slice(0, 12).join(', ') + (other.length > 12 ? ' and ' + (other.length - 12) + ' more' : '') + '. Cursive covers A to Z, with or without accents.');
+      if (/[0-9](?!\uFE0F?\u20E3)/.test(t)) out.push('There are no cursive numbers. They stay plain, or turn bold in bold cursive.');
+      tell(note, out.join(' '));
+    };
+    const render = () => {
+      calm();
+      const t = text(), long = t.length > 260 || t.split('\n').length > 5;
+      rows.forEach(r => { tell(r.tx, r.make(t)); r.tx.parentNode.classList.toggle('long', long); });
+      notes(); picture();
+    };
+
+    // The eraser wipes the board, and gives the words back whenever the board is empty.
+    const erase = $('ct-erase'); let wiped = '';
+    const eraser = () => tell(erase, wiped && !input.value ? 'Bring it back' : 'Erase');
+    erase.addEventListener('click', () => {
+      if (input.value) { wiped = input.value; input.value = ''; } else if (wiped) { input.value = wiped; wiped = ''; }
+      eraser(); render(); input.focus();
+    });
+    input.addEventListener('input', () => { eraser(); render(); });
+
+    // The alphabet cards choose the letter in the corner of the board.
+    const four = [...day.querySelectorAll('.four button')], KIND = [['bold cursive capital', bold, 1], ['bold cursive small', bold, 0], ['cursive capital', light, 1], ['cursive small', light, 0]];
+    const board = day.parentNode;
+    const showLetter = L => {
+      calm();
+      tell($('ct-big'), L + L.toLowerCase());
+      four.forEach((b, i) => { const [n, one, cap] = KIND[i], ch = cap ? L : L.toLowerCase(); b.textContent = one(ch); b.setAttribute('aria-label', 'Copy ' + n + ' ' + ch); });
+      tell($('ct-dsay'), 'Tap a letter to copy it. The cards above change it.');
+      // Whoever picks a letter gets it right under the cards. On a wide board it stays in its corner.
+      if (board.firstElementChild !== day) board.prepend(day);
+    };
+    document.querySelectorAll('input[name="ct-letter"]').forEach(r => r.addEventListener('change', () => showLetter(r.value)));
+    four.forEach(b => copyable(b, b, b, $('ct-dsay'), () => b.getAttribute('aria-label').replace('Copy ', '').replace(/^b|^c/, m => m.toUpperCase()), () => b.textContent));
+
+    // The picture. A hand is a font, its line step, and nothing more.
+    const HANDS = { school: ["'Playwrite US Trad'", 1.95], dancing: ["'Dancing Script'", 1.3], vibes: ["'Great Vibes'", 1.3], pinyon: ["'Pinyon Script'", 1.3] };
+    const canvas = $('ct-canvas'), sheet = $('ct-sheet'), psay = $('ct-psay'), save = $('ct-save'), pcopy = $('ct-pcopy'), opts = $('ct-opts'), own = $('ct-own');
+    // 16 million pixels is what an iPhone can draw.
+    const WIDE = 2400, TALL = 3600, MOST = 16e6, SIZES = [180, 130, 92, 64, 44];
+    let seen = false, turn = 0, wait = 0, ready = false, warned = '';
+    // The size of the picture is only shown. What went wrong, or was saved, is also read out.
+    const report = (s, loud) => { tell(psay, s); if (loud && s !== warned) said.textContent = s; warned = loud ? s : ''; };
+    const pick = n => opts.querySelector('input[name="' + n + '"]:checked').value;
+    const wrap = (c, t) => {
+      const out = [];
+      for (const para of t.replace(/\t/g, '    ').split('\n')) {
+        let line = '';
+        for (const word of para.trimEnd().match(/[^\s-]*-+|[^\s-]+\s*|\s+/g) || []) {
+          if (c.measureText((line + word).trimEnd()).width <= WIDE) { line += word; continue; }
+          if (line) { out.push(line.trimEnd()); line = ''; }
+          for (const ch of word.match(/\P{M}\p{M}*|\p{M}+/gu)) { if (line && c.measureText(line + ch).width > WIDE) { out.push(line); line = ''; } line += ch; }
+        }
+        out.push(line.trimEnd());
+      }
+      out.whole = t.split(/[\s-]+/).every(w => c.measureText(w + '-').width <= WIDE);
+      while (out.length > 1 && !out[0]) out.shift();
+      while (out.length > 1 && !out[out.length - 1]) out.pop();
+      return out;
+    };
+    const light255 = hex => { const v = [1, 3, 5].map(i => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    const draw = async () => {
+      const mine = ++turn, t = text(), [family, step] = HANDS[pick('ct-hand')], ink = pick('ct-ink') === 'own' ? own.value : pick('ct-ink'), back = pick('ct-back');
+      ready = false;
+      let faces = [];
+      try { faces = await document.fonts.load('180px ' + family, 'Aa' + t); } catch (e) {}
+      if (mine !== turn) return false;
+      const c = canvas.getContext('2d');
+      let size, lines;
+      for (size of SIZES) { c.font = size + 'px ' + family; lines = wrap(c, t); if (lines.whole && lines.length * size * step <= TALL) break; }
+      const most = Math.floor(TALL / (size * step)), long = lines.length > most;
+      if (long) lines = lines.slice(0, most);
+      const rtl = lines.map(l => /^[^\p{L}]*[\u0590-\u08FF\uFB1D-\uFEFC]/u.test(l)), way = i => { c.direction = rtl[i] ? 'rtl' : 'ltr'; c.textAlign = 'left'; };
+      const m = lines.map((l, i) => { way(i); return c.measureText(l); }), pad = Math.round(size * .28);
+      const left = Math.max(0, ...m.map(x => x.actualBoundingBoxLeft)), right = Math.max(1, ...m.map(x => x.actualBoundingBoxRight));
+      const up = Math.max(...m.map((x, i) => x.actualBoundingBoxAscent - i * size * step)), down = Math.max(...m.map((x, i) => x.actualBoundingBoxDescent + i * size * step));
+      const w = Math.ceil(left + right) + 2 * pad, h = Math.max(1, Math.ceil(up + down)) + 2 * pad, huge = w * h > MOST || Math.max(w, h) > 16000, full = long || huge;
+      canvas.width = huge ? 600 : w; canvas.height = huge ? 160 : h;
+      if (back !== 'none') { c.fillStyle = back; c.fillRect(0, 0, canvas.width, canvas.height); }
+      c.font = size + 'px ' + family; c.fillStyle = ink; c.textBaseline = 'alphabetic';
+      if (!huge) lines.forEach((l, i) => { way(i); c.fillText(l, pad + left + (rtl[i] ? right - m[i].actualBoundingBoxRight : 0), pad + up + i * size * step); });
+      const a = light255(ink), b = back === 'none' ? null : light255(back);
+      sheet.classList.toggle('clear', back === 'none'); sheet.classList.toggle('pale', back === 'none' && a > .45);
+      canvas.setAttribute('aria-label', 'Your words in joined cursive: ' + (t.length > 120 ? t.slice(0, 120) + '...' : t));
+      ready = !full; save.disabled = pcopy.disabled = full;
+      const trouble = full ? (huge ? 'This text is too tall for a picture. Shorten it or save it in parts.' : 'Too many lines for one picture. It holds ' + most + ' lines at this length, so shorten the text or save it in parts.')
+        : !faces.length ? 'This handwriting did not load, so the picture shows another font. Check your connection and choose it again.'
+        : b !== null && (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 1.6 ? 'This color hardly shows on that background.' : '';
+      report(trouble || w + ' x ' + h + ' pixels, PNG' + (back === 'none' ? ', no background' : ''), !!trouble);
+      return true;
+    };
+    const picture = () => { if (!seen) return; clearTimeout(wait); wait = setTimeout(draw, 120); };
+    // A setting changed in the meantime starts a newer drawing. Then this one is made again.
+    const blob = async () => { do clearTimeout(wait); while (!await draw()); return ready ? new Promise(r => canvas.toBlob(r, 'image/png')) : null; };
+    opts.addEventListener('change', picture);
+    own.addEventListener('input', () => { opts.querySelector('input[value="own"]').checked = true; opts.style.setProperty('--own', own.value); picture(); });
+    save.addEventListener('click', async () => {
+      const b = await blob(); if (!b) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cursive-text.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+      report('Saved as cursive-text.png', true);
+    });
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      pcopy.hidden = false;
+      pcopy.addEventListener('click', async () => {
+        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob().then(b => b || Promise.reject()) })]); report('Picture copied', true); }
+        catch (e) { if (ready) report('Copying is blocked here. Save the picture instead.', true); }
+      });
+    }
+    const look = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { look.disconnect(); seen = true; opts.classList.add('seen'); draw(); } }, { rootMargin: '500px' });
+    look.observe(sheet);
+    eraser(); render();
+
+(function() {
+  const KEY = '30e570c5-aeeb-439d-8a8a-bd2516a5dc5d';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const form = document.getElementById('tool-feedback-form');
+  const status = document.getElementById('tool-feedback-status');
+  if (!form || !status) return;
+  const toolName = (document.title || 'tool').trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    fd.set('access_key', KEY);
+    fd.set('subject', '[' + toolName + '] Improvement suggestion');
+    fd.set('from_name', toolName);
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending';
+    status.textContent = ''; delete status.dataset.kind;
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if (data.success) { form.reset(); status.textContent = 'Thanks, your suggestion is in.'; status.dataset.kind = 'ok'; }
+      else { status.textContent = data.message || 'Sorry, that did not go through. Try again later?'; status.dataset.kind = 'error'; }
+    } catch (err) { status.textContent = 'Network error. Try again?'; status.dataset.kind = 'error'; }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  });
+})();
+    </script>
+</body>
+</html>
